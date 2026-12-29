@@ -1,0 +1,40 @@
+--- a/dunia.js
++++ b/dunia.js
+@@ -40,7 +40,7 @@
+   ruko(-7.3, -30, 2.9, 4.6, '#c8a05a', 'BAKSO PAK JO'); ruko(-3.9, -30, 2.9, 6.0, '#9a5a9a', 'WARNET 24 JAM'); ruko(-0.7, -30.2, 3.0, 4.4, '#a8a86a', 'FOTOKOPI'); ruko(2.6, -30, 3.0, 5.0, '#4a7a9a', 'PANGKAS'); ruko(-10.6, -30, 3.2, 5.4, '#b86a6a', 'LAUNDRY');
+   ruko(5.4, -20, 2.6, 6.4, '#3a58a8', 'APOTEK'); ruko(8.2, -19, 2.7, 5.2, '#c87a3a', 'RM PADANG'); ruko(10.8, -14, 2.4, 6.0, '#8a4a6a', 'PULSA');
+   // layar iklan
+-  papanNama('KOPI\nSUSU', 1.7, 1.15, '#0a3a5a', '#bff4ff', 3.5, 5.0, -18.6, 1.3); halo(null, '#60c8ff', 3.2, 3.5, 5.0, -18.3, 0.3, 0.7);
++  papanNama('KOPI\nSUSU', 1.7, 1.15, '#0a3a5a', '#bff4ff', 3.5, 5.0, -18.6, 0.85); halo(null, '#60c8ff', 1.9, 3.5, 5.0, -18.3, 0.16, 0.7);
+ 
+   // ---------- jalan raya dan kendaraan ----------
+   const aspal = std({ color: '#1a1a24', roughness: 0.28, metalness: 0.35 }); const jl = add(null, new THREE.PlaneGeometry(120, 11), aspal, 0, 0.004, -17.5, false); jl.rotation.x = -Math.PI / 2;
+@@ -76,11 +76,11 @@
+   lampu(null, '#ffc060', 1.0, 1.2, 2.3, -4.0, 3); lampu(null, '#80d0ff', 4, 3.6, 3.2, -4.0, 4); pohon(1.0, -5.2, 2.0, 1.15); pohon(2.7, -4.6, 2.35, 1.1); pohon(-7.5, -10, 2.4, 1.3);
+ 
+   // ---------- warkop ----------
+-  const w = grup(null, 0.93, 0, -2.8); w.scale.setScalar(0.76);
++  const w = grup(null, 0.72, 0, -2.8); w.scale.setScalar(0.76);
+   const k = kayu('#b06a40'), tua = kayu('#6a3a2a');
+   for (let i = 0; i < 10; i++) box(w, 0.215, 0.82, 0.07, i % 2 ? k : tua, -0.98 + i * 0.218, 0.43, 0.3, 0.012);
+   box(w, 2.34, 0.09, 0.66, kayu('#d8905a'), 0, 0.89, 0.14); box(w, 2.3, 0.07, 0.1, tua, 0, 0.06, 0.34);
+-  papanNama('WARKOP BU SARI\nKOPI · ES TEH · MI', 1.55, 0.46, '#1d5c40', '#fff2c8', 0.02, 0.52, 0.355, 0.2, w);
++  papanNama('WARKOP SARI\nKOPI · ES TEH', 1.25, 0.46, '#1d5c40', '#fff2c8', -0.38, 0.52, 0.355, 0.2, w);
+   for (const a of [-1.15, 1.15]) for (const b of [0.42, -0.95]) box(w, 0.09, 2.4, 0.09, tua, a, 1.2, b, 0.012);
+   box(w, 2.3, 1.75, 0.06, kayu('#7a3a28'), 0, 0.98, -0.98);
+   for (const y of [1.3, 1.72]) { box(w, 2.14, 0.045, 0.26, k, 0, y, -0.85); for (let i = 0; i < 12; i++) { const h = 0.17 + acak() * 0.12, c = pilih(['#d8352a', '#f0b81e', '#2f80c8', '#3a9a4a', '#f4efe4', '#e8661c']); const m = std({ color: c, roughness: 0.18, emissive: c, emissiveIntensity: 0.12 }); cyl(w, 0.06, h, m, -0.95 + i * 0.173, y + 0.025 + h / 2, -0.83, 14); cyl(w, 0.062, 0.025, cat('#e8e4dc', 0.3), -0.95 + i * 0.173, y + 0.035 + h, -0.83, 14); } }
+@@ -97,11 +97,11 @@
+   // uap
+   const uap = []; for (const a of [-0.52, -0.22, 0.92]) for (let i = 0; i < 4; i++) { const s = halo(w, '#fff0e0', 0.2, a, 1.3, 0.26, 0.16, 0); uap.push([s, a, i]); }
+   // bangku
+-  const bk = grup(null, 1.5, 0, -1.95); box(bk, 0.85, 0.07, 0.3, k, 0, 0.44, 0); for (const a of [-0.36, 0.36]) box(bk, 0.07, 0.44, 0.24, tua, a, 0.22, 0); kontak(bk, 0, 0.02, 0, 1.1, 0.5);
++  const bk = grup(null, 1.29, 0, -1.95); box(bk, 0.85, 0.07, 0.3, k, 0, 0.44, 0); for (const a of [-0.36, 0.36]) box(bk, 0.07, 0.44, 0.24, tua, a, 0.22, 0); kontak(bk, 0, 0.02, 0, 1.1, 0.5);
+ 
+   // ---------- tokoh ----------
+-  const aku = E.karakter({ rambut: 'keriting', baju: '#c8382f', motif: 'kotak', dalaman: '#35333a', kalung: true, kulit: '#c4834f', celana: '#877d4c' });
+-  const ibu = E.karakter({ rambut: 'hijab', kerudung: '#e0a030', baju: '#6a5a9c', celemek: '#f4efe2', kulit: '#d89a6a', tinggi: 1.55 });
++  const aku = E.karakter({ rambut: 'pendek', warnaRambut: '#171210', ikatKepala: true, kancing: true, baju: '#f7f3ea', kulit: '#b97a4e', celana: '#27377a', sepatu: '#2b2730', tinggi: 2.0 });
++  const ibu = E.karakter({ rambut: 'hijab', kerudung: '#2a7a8c', baju: '#6a5a9c', celemek: '#f4efe2', kulit: '#c4834f', tinggi: 1.55 });
+   const bapak = E.karakter({ rambut: 'botak', warnaRambut: '#e8e4da', baju: '#2f7f64', celana: '#3a3a52', kulit: '#d89060', tinggi: 1.35 });
+   ibu.grup.children[1].visible = false; ibu.grup.children[0].material.color.set('#e0d4cc'); ibu.grup.children[0].material.emissiveIntensity = 0.11; bapak.grup.children[1].visible = false;
+ 
