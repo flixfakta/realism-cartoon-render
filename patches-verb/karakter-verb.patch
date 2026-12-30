@@ -11,10 +11,10 @@
 -  g.translate(0, -naik);
 +  for (const k of [-1, 1]) { const angkat = Math.max(0, ay * k) * 42 * (s.langkahPanjang || 1);
 +    // duduk: paha condong ke depan (lutut keluar+turun), betis tegak ke kaki menapak
-+    pipa([[x + k * 44, 540 + duduk * 26], [x + k * (50 + duduk * 30), 620 + duduk * 10], [x + k * (50 + duduk * 26), 700 - angkat]], 50 + duduk * 8, o.celana);
-+    oval(x + k * (60 + duduk * 20), 718 - angkat, 46, 25, o.sepatu);
-+    lurus([x + k * (60 + duduk * 20) - 34, 732 - angkat], [x + k * (60 + duduk * 20) + 34, 732 - angkat], 9, '#f4f0ea'); }
-+  g.translate(0, -naik + duduk * 34); // badan+kepala turun saat duduk, pantat ke bangku
++    pipa([[x + k * 44, 540 + duduk * 34], [x + k * (50 + duduk * 44), 620 + duduk * 22], [x + k * (50 + duduk * 38), 700 - angkat]], 50 + duduk * 10, o.celana);
++    oval(x + k * (60 + duduk * 30), 718 - angkat, 46, 25, o.sepatu);
++    lurus([x + k * (60 + duduk * 30) - 34, 732 - angkat], [x + k * (60 + duduk * 30) + 34, 732 - angkat], 9, '#f4f0ea'); }
++  g.translate(0, -naik + duduk * 48); // badan+kepala turun saat duduk, pantat ke bangku
    // badan
    const badan = [[x - 82 + condong - napas * 3, 372], [x + 82 + condong + napas * 3, 372], [x + 104 + condong * 0.25, 565], [x - 104 + condong * 0.25, 565]]; bentuk(badan, o.baju);
    if (o.motif === 'kotak') { g.save(); g.beginPath(); badan.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.clip(); for (let i = -3; i <= 3; i++) lurus([x + i * 34, 360], [x + i * 40, 580], 13, 'rgba(36,14,20,.5)'); for (let y = 405; y < 570; y += 40) lurus([x - 120, y], [x + 120, y], 13, 'rgba(36,14,20,.5)'); g.restore(); }
@@ -50,7 +50,7 @@
 +      lurus([cx - 29, py - 56], [cx + 29, py - 56], 10, '#2a1408');
 +      lurus([cx - 33, py - 66], [cx + 33, py - 66], 7, '#e8d8c0'); }
 +    else { oval(cx, py, 38, 30, '#c8863a'); oval(cx - 17, py - 17, 18, 14, '#d89a4a', 0); oval(cx + 16, py - 13, 15, 13, '#b8742e', 0); } }
-+  g.translate(0, naik - duduk * 34);
++  g.translate(0, naik - duduk * 48);
  }
  
  const BAWAAN = { kulit: '#c28a62', baju: '#c8382f', celana: '#6f6a45', sepatu: '#2b2730', rambut: 'pendek', warnaRambut: '#4a2a20', kerudung: '#e0912f', motif: '', dalaman: '', celemek: '', kumis: '', kalung: false, kacamata: false, gelas: false, tinggi: 1.9 };

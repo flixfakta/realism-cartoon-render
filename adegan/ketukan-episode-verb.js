@@ -445,7 +445,7 @@ export function bangun(E) {
   E.box(meja, 2.75, 0.07, 0.05, kayuTua, 0, 0.18, 0.34, 0.008);
   E.kontak(meja, 0, 0.015, 0, 3.1, 1.15);
   // bangku panjang depan + belakang meja
-  for (const z of [0.22, -2.08]) {
+  for (const z of [0.30, -2.08]) {
     const yBangku = z > 0 ? 0.34 : 0.46; // bangku pelanggan setinggi pantat kartu duduk
     E.box(null, 2.5, 0.06, 0.3, kayuMeja2, 0, yBangku, z, 0.008);
     for (const x of [-1.1, 0, 1.1]) E.box(null, 0.08, yBangku - 0.02, 0.24, kayuTua, x, (yBangku - 0.02) / 2, z, 0.01);
@@ -600,7 +600,7 @@ export function bangun(E) {
     g.beginPath(); g.ellipse(128, 158, 58, 68, 0, 0.4, 2.4); g.stroke(); // kilau basah tepi
   });
   const telapak = E.add(null, new THREE.PlaneGeometry(0.42, 0.42),
-    new THREE.MeshBasicMaterial({ map: telapakT, transparent: true, depthWrite: false }), -0.5, 0.378, 0.22, false);
+    new THREE.MeshBasicMaterial({ map: telapakT, transparent: true, depthWrite: false }), -0.5, 0.378, 0.30, false);
   telapak.rotation.x = -Math.PI / 2; telapak.rotation.z = 0.25;
   E.tembus.push(telapak); telapak.visible = false;
 
