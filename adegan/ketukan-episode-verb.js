@@ -32,7 +32,7 @@ export function bangun(E) {
 
   // ---------- bahan kayu ----------
   const papanWarna = ['#5e4030', '#654632', '#54382a', '#6a4a34', '#5a3e2c'];
-  const kayuTua = E.kayu('#453022'), kayuMeja = E.kayu('#74522f'), kayuMeja2 = E.kayu('#66482a');
+  const kayuTua = E.std({ color: '#453022', roughness: 1 }), kayuMeja = E.std({ color: '#74522f', roughness: 1 }), kayuMeja2 = E.std({ color: '#66482a', roughness: 1 }); // matte: tepi tipis kayu berbump berkilau jadi deretan titik putih di shot lebar
 
   // ---------- lantai papan kayu (pas di bawah bangunan, tidak meluber) ----------
   for (let i = 0; i < 11; i++) {
@@ -63,8 +63,8 @@ export function bangun(E) {
 
   // ---------- atap: langit-langit seng miring + balok kasau ----------
   const atap = E.grup(null, 0.1, 2.84, -1.35); atap.rotation.x = 0.2;
-  const seng = E.std({ color: '#8a6a52', roughness: 0.42, metalness: 0.5 });
-  const seng2 = E.std({ color: '#9c7c60', roughness: 0.38, metalness: 0.55 });
+  const seng = E.std({ color: '#8a6a52', roughness: 0.9, metalness: 0.05 });
+  const seng2 = E.std({ color: '#9c7c60', roughness: 0.9, metalness: 0.05 });
   E.box(atap, 4.6, 0.05, 2.9, seng, 0, 0, 0, 0);
   for (let i = 0; i < 34; i++) {
     const c = E.cyl(atap, 0.035, 2.92, i % 5 === 2 ? seng2 : seng, -2.18 + i * 0.132, -0.045, 0, 8);
