@@ -1,0 +1,32 @@
+diff --git a/cuaca.js b/cuaca.js
+index 7cd3ee6..77c3cab 100644
+--- a/cuaca.js
++++ b/cuaca.js
+@@ -9,5 +9,27 @@ export const CUACA = {
+   hujan:   { muka: 5, atas: '#151a40', bawah: '#5a4478', surya: [0.15, 0.12, 0.3], awan: 0.7, wAwan: '#383060', bintang: 0, mat: ['#8e98ee', 1.25], hemi: ['#7a78d0', '#2e1c28', 0.75], isi: ['#c0a8e0', 0.45], kabut: '#322a5a', tebal: 0.018, eks: 1.08, env: 0.6, lampu: 1.2, jendela: 1, hujan: 0.65, riak: 0.6, basah: 0.97, angin: 0.2, grade: ['#3838a0', '#ffc080', 1.08] },
+   badai:   { muka: 5, atas: '#080c1c', bawah: '#303a52', surya: [0, 0, 0], awan: 1.0, wAwan: '#222a40', bintang: 0, mat: ['#7f92c8', 0.8], hemi: ['#6a7aa8', '#181418', 0.65], isi: ['#90a0c8', 0.4], kabut: '#232c42', tebal: 0.03, eks: 1.08, env: 0.45, lampu: 1.1, jendela: 0.6, hujan: 1, riak: 1, basah: 1, angin: 1, petir: true, grade: ['#203860', '#c0d0ff', 0.82] },
+   kabut:   { muka: 1, atas: '#8c98a8', bawah: '#c8ccd2', surya: [0.6, 0.55, 0.45], awan: 0.2, wAwan: '#d8dce0', bintang: 0, mat: ['#f0e8dc', 1.1], hemi: ['#d8e0e8', '#6a6460', 1.2], isi: ['#f0ece8', 0.55], kabut: '#b4bcc6', tebal: 0.042, eks: 0.9, env: 0.65, lampu: 0.9, jendela: 0.5, hujan: 0, riak: 0, basah: 0.55, angin: 0.05, grade: ['#607080', '#f0e4d0', 0.82], tabir: 0.2, kabutLayar: '#c4ccd4' },
++  // horor: malam teal-hitam pekat, saturasi rendah, satu lampu praktis redup,
++  // jendela/papan neon kota mati, hujan deras, kabut tebal menelan latar.
++  horor:   { muka: 0.42, atas: '#041014', bawah: '#0e2628', surya: [0, 0, 0], awan: 0.9, wAwan: '#0c1a1c', bintang: 0, mat: ['#5a7a86', 0.35], hemi: ['#2a4a52', '#0a0c0c', 0.32], isi: ['#3a5a62', 0.12], kabut: '#061416', tebal: 0.038, eks: 0.9, env: 0.16, lampu: 0.5, jendela: 0.04, hujan: 1, riak: 1, basah: 1, angin: 0.32, grade: ['#0e2e33', '#8a7a62', 0.52] },
++  // warkop9: interior kayu hangat referensi 9, malam hujan di luar bukaan.
++  // Hujan digambar sendiri di bukaan saja (hujan:0 supaya tidak menembus atap).
++  warkop9: { muka: 0.85, atas: '#0a1430', bawah: '#1c2c52', surya: [0, 0, 0], awan: 0.85, wAwan: '#16223e', bintang: 0, mat: ['#7a8fc0', 0.4], hemi: ['#5a6a9a', '#3a2418', 0.5], isi: ['#ffd9b0', 0.5], kabut: '#141c30', tebal: 0.01, eks: 1.02, env: 0.35, lampu: 1.15, jendela: 0.85, hujan: 0, riak: 0, basah: 0.85, angin: 0.2, grade: ['#2a3048', '#ffcf96', 0.96] },
++  // warkop9terang: warkop9 diterangkan atas verdict bos "terlalu gelap".
++  // Langit biru malam terbaca, cahaya bulan biru mengangkat permukaan atap
++  // seng, hemi/isi/muka/env dinaikkan, bayangan diangkat lewat grade,
++  // bohlam hangat tetap sumber utama. Masih malam hujan, bukan siang/neon.
++  warkop9terang: { muka: 1.2, atas: '#1a2c58', bawah: '#38548f', surya: [0.1, 0.13, 0.28], awan: 0.8, wAwan: '#2a3d66', bintang: 0, mat: ['#93a8d8', 1.05], hemi: ['#8a9cc8', '#5a3d28', 0.95], isi: ['#ffd9b0', 0.95], kabut: '#26365c', tebal: 0.008, eks: 1.18, env: 0.62, lampu: 1.35, jendela: 0.9, hujan: 0, riak: 0, basah: 0.9, angin: 0.2, grade: ['#3d4c74', '#ffd9a3', 1.0] },
++  // warkopHoror: verdict bos 30 Des "belum cocok untuk cerita horor".
++  // Satu kolam cahaya bohlam praktis, latar jatuh ke teal-biru malam hujan,
++  // saturasi rendah, kabut lebih tebal. muka (cahaya wajah) tetap cukup
++  // supaya subjek/aksi terbaca di HP -- bos menolak terlalu gelap.
++  warkopHoror: { muka: 1.5, atas: '#06121e', bawah: '#14303a', surya: [0.02, 0.04, 0.1], awan: 0.9, wAwan: '#0e222c', bintang: 0, mat: ['#6a8aa8', 0.5], hemi: ['#3d5c6a', '#1a1410', 0.6], isi: ['#8aa4b8', 0.45], kabut: '#0a1e26', tebal: 0.02, eks: 1.12, env: 0.34, lampu: 1.05, jendela: 0.55, hujan: 0, riak: 0, basah: 1, angin: 0.3, grade: ['#163845', '#e0ba90', 0.68] },
++  // warkopHororTerang (v3): bos "Terlalu gelap gak sih?" atas v2. Titik
++  // tengah referensi hikarsa: latar anyaman/kayu redup tetap terbaca, satu
++  // kolam lampu kap dominan, saturasi rendah, malam teal-biru. Hemi tanah
++  // cokelat + isi hangat-netral mengangkat dinding/rak/sachet/jalan basah;
++  // bukan terang merata cozy v1, bukan hitam kosong v2.
++  warkopHororTerang: { muka: 1.3, atas: '#12283e', bawah: '#2a5066', surya: [0.05, 0.08, 0.18], awan: 0.88, wAwan: '#203c4e', bintang: 0, mat: ['#86a6c4', 0.9], hemi: ['#6d8d9c', '#453222', 1.15], isi: ['#cdb69c', 0.85], kabut: '#1a3644', tebal: 0.01, eks: 1.22, env: 0.65, lampu: 1.18, jendela: 0.78, hujan: 0, riak: 0, basah: 1, angin: 0.3, grade: ['#35586a', '#ecca a4'.replace(' ',''), 0.76] },
+ };
+ export const NAMA = Object.keys(CUACA);
