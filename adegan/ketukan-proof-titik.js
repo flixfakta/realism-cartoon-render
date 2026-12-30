@@ -158,9 +158,9 @@ export function bangun(E) {
     E.halo(g, '#ffab50', 0.55, px - 0.42, 1.32, d / 2 + 0.22, 0.22, 0.7);
     jendelaRumah(g, -w * 0.27, h * 0.58, d / 2 + 0.02, nyalaKiri);
     if (w > 2.4) jendelaRumah(g, w * 0.02, h * 0.62, d / 2 + 0.02, nyalaKiri);
-    for (let i = 0; i <= 6; i++) E.box(g, 0.075, 0.62, 0.075, E.cat('#4a3826', 0.95), -w / 2 + 0.15 + i * ((w - 0.3) / 6), 0.31, d / 2 + 0.85, 0.008); // pagar kasar tebal: tepi tipis kayuTua berkilau jadi deretan titik putih via DOF
-    E.box(g, w - 0.2, 0.09, 0.07, E.cat('#4a3826', 0.95), 0, 0.52, d / 2 + 0.85, 0.005);
-    E.box(g, w - 0.2, 0.09, 0.07, E.cat('#4a3826', 0.95), 0, 0.26, d / 2 + 0.85, 0.005);
+    for (let i = 0; i <= 6; i++) E.box(g, 0.075, 0.62, 0.075, E.std({ color: '#4a3826', roughness: 1 }), -w / 2 + 0.15 + i * ((w - 0.3) / 6), 0.31, d / 2 + 0.85, 0.008); // pagar tebal tanpa bump: tepi tipis berkilau jadi deretan titik putih via DOF
+    E.box(g, w - 0.2, 0.09, 0.07, E.std({ color: '#4a3826', roughness: 1 }), 0, 0.52, d / 2 + 0.85, 0.005);
+    E.box(g, w - 0.2, 0.09, 0.07, E.std({ color: '#4a3826', roughness: 1 }), 0, 0.26, d / 2 + 0.85, 0.005);
     for (let i = 0; i < 4; i++) {
       const s = E.bola(g, 0.24 + acak() * 0.14, i % 2 ? daunGelap : daunGelap2, -w / 2 + 0.3 + acak() * (w - 0.6), 0.2, d / 2 + 0.62);
       s.scale.y = 0.62;
