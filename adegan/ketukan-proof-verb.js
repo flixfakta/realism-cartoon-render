@@ -730,15 +730,15 @@ export function bangun(E) {
     // pelanggan duduk di z=0,34 kaki menapak lantai di depan bangku, jarak
     // antar-kartu >= lebar kartu. Galih z=-1,45 bebas bangku belakang.
     // Jalur jalan di depan bangku (z>=0,62) tidak menembus meja/bangku.
-    let l = { pos: [1.32, 0, 0.34], jalan: false };
-    if (s >= 4.95) l = gerakKe(s, 4.95, 6.2, [1.32, 0, 0.34], [2.02, 0, 0.6], 0.25);
-    let r = { pos: [-1.28, 0, 0.34], jalan: false };
-    if (s >= 32.05) r = gerakKe(s, 32.05, 33.5, [-1.28, 0, 0.34], [1.32, 0, 0.34], 0.3);
-    let d = { pos: [0.22, 0, 0.34], jalan: false };
-    if (s >= 28.18 && s < 31.9) d = gerakKe(s, 28.55, 29.7, [0.22, 0, 0.34], [1.32, 0, 0.34], 0.72);
-    else if (s >= 31.9 && s < 80.0) d = gerakKe(s, 32.05, 33.5, [1.32, 0, 0.34], [-1.28, 0, 0.34], 0.85);
-    else if (s >= 80.0 && s < 86.26) d = gerakKe(s, 79.0, 80.3, [-1.28, 0, 0.34], [0.25, 0, 0.82], 0.45);
-    else if (s >= 86.26 && s < 92.56) d = gerakKe(s, 86.26, 88.6, [0.25, 0, 0.82], [-1.28, 0, 0.34], 0.45);
+    let l = { pos: [1.32, 0, 0.46], jalan: false };
+    if (s >= 4.95) l = gerakKe(s, 4.95, 6.2, [1.32, 0, 0.46], [2.02, 0, 0.6], 0.25);
+    let r = { pos: [-1.28, 0, 0.46], jalan: false };
+    if (s >= 32.05) r = gerakKe(s, 32.05, 33.5, [-1.28, 0, 0.46], [1.32, 0, 0.46], 0.3);
+    let d = { pos: [0.22, 0, 0.46], jalan: false };
+    if (s >= 28.18 && s < 31.9) d = gerakKe(s, 28.55, 29.7, [0.22, 0, 0.46], [1.32, 0, 0.46], 0.72);
+    else if (s >= 31.9 && s < 80.0) d = gerakKe(s, 32.05, 33.5, [1.32, 0, 0.46], [-1.28, 0, 0.46], 0.85);
+    else if (s >= 80.0 && s < 86.26) d = gerakKe(s, 79.0, 80.3, [-1.28, 0, 0.46], [0.25, 0, 0.82], 0.45);
+    else if (s >= 86.26 && s < 92.56) d = gerakKe(s, 86.26, 88.6, [0.25, 0, 0.82], [-1.28, 0, 0.46], 0.45);
     else if (s >= 92.56) d = gerakKe(s, 92.56, 94.2, [-2.7, 0, 1.3], [-0.95, 0, 0.98]);
     let g = { pos: [-0.36, 0, -1.45], jalan: false };
     if (s >= 49.3 && s < 53.4) g = s < 52.6 ? gerakKe(s, 49.3, 50.1, [-0.36, 0, -1.45], [0.02, 0, -1.42]) : gerakKe(s, 52.6, 53.4, [0.02, 0, -1.42], [-0.36, 0, -1.45]);
