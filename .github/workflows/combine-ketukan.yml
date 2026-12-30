@@ -1,0 +1,36 @@
+name: Combine Ketukan Atap (dari artifact shard run 52738462840)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ketukan-shard-*
+          path: frame/ketukan-episode
+          merge-multiple: true
+          run-id: 52738462840
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Encode MP4 720p
+        run: |
+          ls frame/ketukan-episode | wc -l
+          test "$(ls frame/ketukan-episode | wc -l)" = "3046"
+          mkdir -p hasil
+          ffmpeg -v error -y -framerate 30 -i frame/ketukan-episode/%04d.jpg -i audio/ketukan-episode.wav \
+            -t 101.52 -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k \
+            -movflags +faststart hasil/ketukan-atap-warkop-720p.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration -of default=nw=1 hasil/ketukan-atap-warkop-720p.mp4
+          ls -lh hasil/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ketukan-atap-warkop-720p
+          path: hasil/ketukan-atap-warkop-720p.mp4
+          if-no-files-found: error
