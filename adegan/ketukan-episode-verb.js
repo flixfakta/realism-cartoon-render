@@ -446,8 +446,9 @@ export function bangun(E) {
   E.kontak(meja, 0, 0.015, 0, 3.1, 1.15);
   // bangku panjang depan + belakang meja
   for (const z of [0.22, -2.08]) {
-    E.box(null, 2.5, 0.06, 0.3, kayuMeja2, 0, 0.46, z, 0.008);
-    for (const x of [-1.1, 0, 1.1]) E.box(null, 0.08, 0.44, 0.24, kayuTua, x, 0.22, z, 0.01);
+    const yBangku = z > 0 ? 0.34 : 0.46; // bangku pelanggan setinggi pantat kartu duduk
+    E.box(null, 2.5, 0.06, 0.3, kayuMeja2, 0, yBangku, z, 0.008);
+    for (const x of [-1.1, 0, 1.1]) E.box(null, 0.08, yBangku - 0.02, 0.24, kayuTua, x, (yBangku - 0.02) / 2, z, 0.01);
     E.kontak(null, 0, 0.015, z, 2.7, 0.55);
   }
 
@@ -599,7 +600,7 @@ export function bangun(E) {
     g.beginPath(); g.ellipse(128, 158, 58, 68, 0, 0.4, 2.4); g.stroke(); // kilau basah tepi
   });
   const telapak = E.add(null, new THREE.PlaneGeometry(0.42, 0.42),
-    new THREE.MeshBasicMaterial({ map: telapakT, transparent: true, depthWrite: false }), -0.5, 0.512, 0.22, false);
+    new THREE.MeshBasicMaterial({ map: telapakT, transparent: true, depthWrite: false }), -0.5, 0.378, 0.22, false);
   telapak.rotation.x = -Math.PI / 2; telapak.rotation.z = 0.25;
   E.tembus.push(telapak); telapak.visible = false;
 
@@ -881,6 +882,19 @@ export function bangun(E) {
             if (poseKini('kiri') === 'turun') lenganKiri = [[130, 452], [118 + ayun, 532 - Math.abs(ayun) * 0.35]];
             if (poseKini('kanan') === 'turun') lenganKanan = [[130, 452], [118 - ayun, 532 - Math.abs(ayun) * 0.35]];
           }
+          // duduk/berdiri: pelanggan duduk di bangku, berdiri bertahap di kata
+          // berdiri/pindah/bertukar, duduk lagi sesudah sampai. Galih selalu berdiri.
+          const transisi = (t0, t1, dari, ke) => dari + (ke - dari) * mulus01((s - t0) / (t1 - t0));
+          let duduk = 0;
+          if (kunci === 'l') duduk = s < 4.95 ? 1 : transisi(4.95, 5.65, 1, 0);
+          else if (kunci === 'r') duduk = s < 32.05 ? 1 : s < 33.5 ? transisi(32.05, 32.6, 1, 0) : transisi(33.5, 34.15, 0, 1);
+          else if (kunci === 'd') duduk = s < 28.55 ? 1
+            : s < 29.7 ? transisi(28.55, 29.1, 1, 0)
+            : s < 32.05 ? transisi(29.7, 30.35, 0, 1)
+            : s < 33.5 ? transisi(32.05, 32.6, 1, 0)
+            : s < 79.0 ? transisi(33.5, 34.15, 0, 1)
+            : transisi(79.0, 79.55, 1, 0);
+          if (P.besok && kunci === 'd') duduk = 0;
           // verb-sync: blend lengan/wajah/kepala ke aksi kata kerja
           let wajahAksi = null, dongakAksi = null, lihatAksi = null, condongAksi = 0, kepalaYAksi = 0, mulutAksi = null, miringAksi = 0;
           for (const a of AKSI) {
@@ -932,7 +946,7 @@ export function bangun(E) {
             bicara: bicara(o),
             lihat: lihatAksi || [lihatLalu[0] + (lihatKini[0] - lihatLalu[0]) * kKepala, lihatLalu[1] + (lihatKini[1] - lihatLalu[1]) * kKepala],
             dongak: dongakLalu + (dongakKini - dongakLalu) * kKepala + kj * 5 + (dongakAksi || 0),
-            gerak: { condong, napas, kedip, langkah, langkahPanjang: P0.jalan ? 0.75 + kecepatan * 0.35 : 1,
+            gerak: { condong, napas, kedip, duduk, langkah, langkahPanjang: P0.jalan ? 0.75 + kecepatan * 0.35 : 1,
               kepalaGeser: [Math.sin(s * 0.6 + fase * 1.4) * 2.4, napas * 2 - kj * 4 + kepalaYAksi], lenganKiri, lenganKanan, mulut: mulutAksi || mulutDi(kunci, s) },
           });
         };
