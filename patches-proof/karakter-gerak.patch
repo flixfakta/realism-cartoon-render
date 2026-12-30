@@ -1,0 +1,60 @@
+diff --git a/karakter.js b/karakter.js
+index bd92ee6..c50ea2c 100644
+--- a/karakter.js
++++ b/karakter.js
+@@ -11,11 +11,12 @@ export function gambar(g, o, s) {
+   const pipa = (titik, lebar, warna) => { g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[lebar + 14, INK], [lebar, warna]]) { g.beginPath(); g.moveTo(...titik[0]); g.quadraticCurveTo(...titik[1], ...titik[2]); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } };
+   const lurus = (a, b, w, c) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.stroke(); };
+   const x = 256, naik = Math.abs(Math.sin(s.langkah)) * 12 * (s.jalan ? 1 : 0), ay = s.jalan ? Math.sin(s.langkah) : 0;
++  const condong = s.condong || 0, napas = s.napas || 0, kedip = s.kedip || 0;
+   // kaki
+-  for (const k of [-1, 1]) { const angkat = Math.max(0, ay * k) * 42; pipa([[x + k * 44, 540], [x + k * 50, 620], [x + k * 50, 700 - angkat]], 50, o.celana); oval(x + k * 60, 718 - angkat, 46, 25, o.sepatu); lurus([x + k * 60 - 34, 732 - angkat], [x + k * 60 + 34, 732 - angkat], 9, '#f4f0ea'); }
++  for (const k of [-1, 1]) { const angkat = Math.max(0, ay * k) * 42 * (s.langkahPanjang || 1); pipa([[x + k * 44, 540], [x + k * 50, 620], [x + k * 50, 700 - angkat]], 50, o.celana); oval(x + k * 60, 718 - angkat, 46, 25, o.sepatu); lurus([x + k * 60 - 34, 732 - angkat], [x + k * 60 + 34, 732 - angkat], 9, '#f4f0ea'); }
+   g.translate(0, -naik);
+   // badan
+-  const badan = [[x - 82, 372], [x + 82, 372], [x + 104, 565], [x - 104, 565]]; bentuk(badan, o.baju);
++  const badan = [[x - 82 + condong - napas * 3, 372], [x + 82 + condong + napas * 3, 372], [x + 104 + condong * 0.25, 565], [x - 104 + condong * 0.25, 565]]; bentuk(badan, o.baju);
+   if (o.motif === 'kotak') { g.save(); g.beginPath(); badan.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.clip(); for (let i = -3; i <= 3; i++) lurus([x + i * 34, 360], [x + i * 40, 580], 13, 'rgba(36,14,20,.5)'); for (let y = 405; y < 570; y += 40) lurus([x - 120, y], [x + 120, y], 13, 'rgba(36,14,20,.5)'); g.restore(); }
+   if (o.dalaman) bentuk([[x - 34, 374], [x + 34, 374], [x + 42, 562], [x - 42, 562]], o.dalaman);
+   if (o.kancing) { lurus([x, 378], [x, 562], 5, 'rgba(42,22,28,.55)'); for (const y of [412, 458, 504, 548]) oval(x, y, 9, 9, '#1c1418', 3); }
+@@ -24,14 +25,15 @@ export function gambar(g, o, s) {
+   // lengan
+   for (const [k, pose] of [[-1, s.kiri], [1, s.kanan]]) {
+     const w = Math.sin(s.ayun * 8) * 26;
+-    const [siku, ujung] = { turun: [[122, 455], [118, 535]], pinggang: [[190, 460], [96, 505]], lambai: [[178, 410], [170 + w, 285]], pegang: [[150, 505], [70, 462]], tunjuk: [[160, 430], [232, 380]], bawah: [[140, 500], [108, 612]], kepala: [[205, 340], [128, 235]], tepuk: [[150, 472], [30, 460]], ketuk: [[200, 398], [205, 442]], ketukNaik: [[198, 386], [202, 398]], seruput: [[170, 435], [124, 364]], tuang: [[195, 435], [208, 425]], letak: [[170, 480], [150, 560]], bawa: [[150, 505], [62, 470]], tahan: [[185, 430], [205, 360]] }[pose] || [[122, 455], [118, 535]];
++    const kontinu = k < 0 ? s.lenganKiri : s.lenganKanan;
++    const [siku, ujung] = kontinu || { turun: [[122, 455], [118, 535]], pinggang: [[190, 460], [96, 505]], lambai: [[178, 410], [170 + w, 285]], pegang: [[150, 505], [70, 462]], tunjuk: [[160, 430], [232, 380]], bawah: [[140, 500], [108, 612]], kepala: [[205, 340], [128, 235]], tepuk: [[150, 472], [30, 460]], ketuk: [[200, 398], [205, 442]], ketukNaik: [[198, 386], [202, 398]], seruput: [[170, 435], [124, 364]], tuang: [[195, 435], [208, 425]], letak: [[170, 480], [150, 560]], bawa: [[150, 505], [62, 470]], tahan: [[185, 430], [205, 360]] }[pose] || [[122, 455], [118, 535]];
+     const ayunJ = s.jalan && pose === 'turun' ? Math.sin(s.langkah) * -k : 0, ux = ujung[0] + ayunJ * 16 + (pose === 'tepuk' ? Math.abs(w) * 0.95 : 0), uy = ujung[1] - Math.abs(ayunJ) * 14 - ayunJ * 16;
+-    pipa([[x + k * 74, 394], [x + k * (siku[0] + ayunJ * 8), siku[1]], [x + k * ux, uy]], 40, o.baju); oval(x + k * ux, uy, pose.startsWith('ketuk') ? 31 : 27, pose.startsWith('ketuk') ? 29 : 27, o.kulit);
++    pipa([[x + condong + k * 74, 394], [x + k * (siku[0] + ayunJ * 8), siku[1]], [x + k * ux, uy]], 40, o.baju); oval(x + k * ux, uy, pose.startsWith('ketuk') ? 31 : 27, pose.startsWith('ketuk') ? 29 : 27, o.kulit);
+     if (pose === 'ketuk') { for (const d of [-16, 0, 16]) lurus([x + k * ux + d, uy - 24], [x + k * ux + d, uy + 8], 6, 'rgba(42,22,28,.65)'); for (const [dx, dy] of [[-52, 34], [0, 46], [52, 34]]) lurus([x + k * ux + dx * 0.55, uy + dy * 0.55], [x + k * ux + dx, uy + dy], 8, '#d7e6ee'); }
+     if ((pose === 'pegang' || pose === 'seruput' || pose === 'bawa') && o.gelas) { bentuk([[x + k * ujung[0] - 24, ujung[1] - 62], [x + k * ujung[0] + 24, ujung[1] - 62], [x + k * ujung[0] + 18, ujung[1] + 14], [x + k * ujung[0] - 18, ujung[1] + 14]], '#c8792c'); lurus([x + k * ujung[0] + 4, ujung[1] - 62], [x + k * ujung[0] + 18 * k, ujung[1] - 100], 9, '#e8403a'); }
+   }
+   // kepala
+-  g.save(); g.translate(x, 362); g.rotate(s.miring); g.translate(-x, -362 - (s.dongak || 0));
++  g.save(); g.translate(x + condong, 362); g.rotate(s.miring); g.translate(-x - condong + (s.kepalaGeser ? s.kepalaGeser[0] : 0), -362 - (s.dongak || 0) + (s.kepalaGeser ? s.kepalaGeser[1] : 0));
+   if (o.rambut === 'panjang') oval(x, 270, 142, 150, o.warnaRambut);
+   if (o.rambut === 'hijab') oval(x, 268, 148, 152, o.kerudung);
+   if (o.rambut !== 'hijab') for (const k of [-1, 1]) oval(x + k * 116, 262, 24, 30, o.kulit);
+@@ -40,7 +42,7 @@ export function gambar(g, o, s) {
+   const e = s.wajah, mata = e === 'kaget' || e === 'takut' || e === 'ngeri' || e === 'panik' ? 'bulat' : e === 'senyum' || e === 'tawa' ? 'lengkung' : 'titik';
+   const lihat = s.lihat || [0, 0];
+   for (const k of [-1, 1]) { const mx = x + k * 44;
+-    if (mata === 'bulat') { oval(mx, 252, 25, 29, '#ffffff', 6); oval(mx + lihat[0], 254 + lihat[1], e === 'ngeri' || e === 'panik' ? 6 : e === 'takut' ? 8 : 10, e === 'ngeri' || e === 'panik' ? 7 : e === 'takut' ? 9 : 11, INK, 0); } else if (mata === 'lengkung') { g.beginPath(); g.arc(mx, 260, 18, Math.PI * 1.1, Math.PI * 1.9); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); } else oval(mx, 256, 11, 14, INK, 0);
++    if (mata === 'bulat') { oval(mx, 252, 25, Math.max(2, 29 * (1 - kedip * 0.92)), '#ffffff', 6); if (kedip < 0.65) oval(mx + lihat[0], 254 + lihat[1], e === 'ngeri' || e === 'panik' ? 6 : e === 'takut' ? 8 : 10, e === 'ngeri' || e === 'panik' ? 7 : e === 'takut' ? 9 : 11, INK, 0); if (kedip > 0.35) lurus([mx - 22, 252], [mx + 22, 252], 8, INK); } else if (mata === 'lengkung') { g.beginPath(); g.arc(mx, 260, 18, Math.PI * 1.1, Math.PI * 1.9); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); } else if (kedip > 0.5) lurus([mx - 18, 256], [mx + 18, 256], 8, INK); else oval(mx, 256, 11, Math.max(2, 14 * (1 - kedip)), INK, 0);
+     if (e === 'ngeri' || e === 'panik') lurus([mx - k * 25, 192], [mx + k * 25, 222], 12, INK);
+     else if (e === 'takut') lurus([mx - k * 24, 198], [mx + k * 24, 218], 11, INK);
+     else if (e === 'waspada') lurus([mx - k * 24, 206], [mx + k * 24, 220], 11, INK);
+@@ -97,9 +99,10 @@ export function buatKarakter(THREE, opsi) {
+     geo.setIndex(idx);
+   }
+   return { grup,
+-    set({ pos, wajah = 'santai', kiri = 'turun', kanan = 'turun', jalan = false, s = 0, miring = 0, bicara = 0, lihat = [0, 0], dongak = 0 }) {
++    set({ pos, wajah = 'santai', kiri = 'turun', kanan = 'turun', jalan = false, s = 0, miring = 0, bicara = 0, lihat = [0, 0], dongak = 0, gerak = null }) {
+       if (pos) grup.position.set(...pos);
+-      const st = { wajah, kiri, kanan, jalan, bicara, lihat, dongak, langkah: jalan ? Math.round(s * 6.6 * 12) / 12 : 0, ayun: kiri === 'lambai' || kanan === 'lambai' || kiri === 'tepuk' || kanan === 'tepuk' ? Math.round(s * 30) / 30 : 0, miring: Math.round(miring * 100) / 100 };
++      const bulat = (v) => Math.round(v * 200) / 200;
++      const st = { wajah, kiri, kanan, jalan, bicara: bulat(bicara), lihat: lihat.map(bulat), dongak: bulat(dongak), langkah: gerak && gerak.langkah !== undefined ? bulat(gerak.langkah) : (jalan ? s * 6.6 : 0), ayun: kiri === 'lambai' || kanan === 'lambai' || kiri === 'tepuk' || kanan === 'tepuk' ? s : 0, miring: bulat(miring), condong: bulat((gerak && gerak.condong) || 0), napas: bulat((gerak && gerak.napas) || 0), kedip: bulat((gerak && gerak.kedip) || 0), kepalaGeser: gerak && gerak.kepalaGeser ? gerak.kepalaGeser.map(bulat) : [0, 0], langkahPanjang: bulat((gerak && gerak.langkahPanjang) || 1), lenganKiri: gerak && gerak.lenganKiri ? gerak.lenganKiri.map((q) => q.map(bulat)) : null, lenganKanan: gerak && gerak.lenganKanan ? gerak.lenganKanan.map((q) => q.map(bulat)) : null };
+       const k = JSON.stringify(st); if (k !== kunci) { kunci = k; lukis(st); } },
+     hadap(cam) { kartu.rotation.y = Math.atan2(cam.position.x - grup.position.x, cam.position.z - grup.position.z); } };
+ }
