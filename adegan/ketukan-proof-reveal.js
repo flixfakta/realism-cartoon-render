@@ -702,10 +702,10 @@ export function bangun(E) {
     { t: [52.74, 55.36], cam: C.gelas2, gelas2: 1, debu: 1 },
     { t: [55.36, 57.68], cam: [[0.62, 1.82, 3.95], [1.48, 1.1, 0.2], 50, 3.9], r: { wajah: 'waspada', miring: 0.06, lihat: [8, 6] }, gelas2: 1, debu: 1 },
     { t: [57.68, 59.66], cam: [[-0.75, 1.12, 2.45], [-0.25, 1.75, -1.3], 47, 4.0], g: { wajah: 'ngeri', lihat: [2, -14] }, gelas2: 1, debu: 1 },
-    { t: [59.66, 62.54], cam: [[-0.52, 1.32, 1.02], [-0.5, 0.4, 0.28], 38, 1.25], telapak: 1, gelas2: 1, debu: 1 },
-    { t: [62.54, 65.58], cam: [[2.65, 1.3, 3.35], [-0.25, 1.95, -1.25], 48, 4.4], g: { wajah: 'ngeri', dongak: 10, lihat: [0, -13] }, l: { wajah: 'panik', kiri: 'kepala', dongak: 9, lihat: [-4, -12] }, r: { wajah: 'kaget', dongak: 9, lihat: [0, -12] }, d: { wajah: 'kaget', dongak: 10, lihat: [0, -13] }, kilat: 0.32, telapak: 1, gelas2: 1 },
+    { t: [59.66, 62.54], cam: [[-0.58, 1.62, 1.5], [-0.48, 0.42, 0.26], 40, 1.7], telapak: 1, gelas2: 1, debu: 1 },
+    { t: [62.54, 65.58], cam: [[-2.85, 2.0, 4.3], [0.35, 1.75, -1.1], 48, 5.6], g: { wajah: 'ngeri', dongak: 10, lihat: [0, -13] }, l: { wajah: 'panik', kiri: 'kepala', dongak: 9, lihat: [-4, -12] }, r: { wajah: 'kaget', dongak: 9, lihat: [0, -12] }, d: { wajah: 'kaget', dongak: 10, lihat: [0, -13] }, kilat: 0.32, telapak: 1, gelas2: 1 },
     { t: [65.58, 69.06], cam: [[-0.25, 2.55, 2.55], [0.92, 3.02, -1.3], 42, 4.0], sosok: 1, kilat: 0.18, d: { wajah: 'kaget', dongak: 10, lihat: [0, -13] }, g: { wajah: 'ngeri', dongak: 9, lihat: [4, -12] } },
-    { t: [69.06, 71.18], cam: [[0.3, 2.3, -1.5], [0.3, 2.3, -2.56], 36, 1.06], g: { wajah: 'kaget', lihat: [8, -6] }, d: { wajah: 'datar', lihat: [8, -6] } },
+    { t: [69.06, 71.18], cam: [[0.16, 2.34, -1.42], [0.3, 2.3, -2.56], 38, 1.15], g: { wajah: 'kaget', lihat: [8, -6] }, d: { wajah: 'datar', lihat: [8, -6] } },
     { t: [71.18, 73.82], cam: [[-2.0, 1.5, 2.55], [-1.26, 1.14, 0.3], 42, 2.6], d: { wajah: 'datar', dongak: 6, lihat: [4, -10] } },
     { t: [73.82, 76.76], cam: [[-0.05, 3.25, 1.85], [0.92, 3.08, -1.3], 42, 3.4], sosok: 1, sengAngkat: 1, kilat: 0.16, sepia: 1 },
     { t: [76.76, 80.0], cam: [[-2.35, 1.85, 3.15], [0.72, 2.62, -1.25], 46, 4.8], sosok: 1, d: { wajah: 'datar', dongak: 10, lihat: [0, -13] } },
@@ -794,6 +794,7 @@ export function bangun(E) {
         // hujan jatuh per butir, wrap sendiri-sendiri di bawah->atas (tidak ada
         // lompatan pola serempak tiap 0,35 dtk seperti geser grup lama)
         for (const b of butirHujan) b.r.position.y = 0.25 + (((b.y0 - s * 1.9) % 3.4) + 3.4) % 3.4;
+        bohlam[1].visible = !(s >= 69.06 && s < 71.18); // bohlam depan foto disembunyikan saat insert foto
         bohlam.forEach((g, i) => { g.rotation.z = Math.sin(s * 0.9 + i * 2.1) * (s >= 59 && s < 79.5 ? 0.055 : 0.022); g.rotation.x = Math.cos(s * 0.7 + i * 1.7) * 0.012; });
         kap.rotation.z = Math.sin(s * 0.75) * 0.02 + kejut(s, PUKUL_ATAP) * 0.015; kap.rotation.x = Math.cos(s * 0.6) * 0.012;
         // ===== LAPIS GERAK HIDUP (proof) =====
@@ -985,13 +986,13 @@ export function bangun(E) {
           const kJongkok = easeOut(jepit((s - 66.05) / 0.45, 0, 1));
           const kBetul = amplop(['x', 74.8, 75.16, 76.6, {}]);
           const kMinta = amplop(['x', 78.35, 78.72, 79.9, {}]);
-          sosok.grup.scale.set(1.22, 1.22 - 0.34 * Math.max(kJongkok, kBetul * 0.6), 1.22);
+          sosok.grup.scale.set(1.22, 1.22 - 0.18 * Math.max(kJongkok, kBetul * 0.6), 1.22);
           sosok.grup.children[0].material.color.set('#8a94a2'); sosok.grup.children[0].material.emissiveIntensity = 0.2;
           sosok.set({ pos: [0.95, 2.93 - kMinta * 0.1, -1.3 + kMinta * 0.12], s, wajah: 'datar',
             kiri: kBetul > 0.4 ? 'pegang' : 'turun',
             kanan: kBetul > 0.4 ? 'pegang' : kMinta > 0.4 ? 'tahan' : 'ketuk',
             lihat: [0, 10], dongak: 0,
-            gerak: { condong: 14 * kJongkok + kMinta * 10, napas: 0.4, kedip: 0, langkah: 0, kepalaGeser: [0, kBetul * 8],
+            gerak: { condong: 14 * kJongkok + kMinta * 10, napas: 0.4, kedip: 0, langkah: 0, duduk: 0.9 * Math.max(kJongkok, kBetul * 0.7), kepalaGeser: [0, kBetul * 8],
               lenganKiri: null, lenganKanan: kBetul > 0.4 || kMinta > 0.4 ? null
                 : [[185, 455], [150, 545 - amplop(['x', 67.35, 67.74, 68.9, {}]) * 25]], mulut: null } });
         }
@@ -1036,7 +1037,7 @@ export function bangun(E) {
           b.position.y = 2.35 - k * k * 1.32;
           b.visible = k > 0 && k < 1;
         });
-        telapak.visible = s >= 60.9 && !P.besok; telapak.scale.setScalar(s >= 59.66 && s < 62.54 ? 1.65 : 1);
+        telapak.visible = s >= 60.9 && !P.besok; telapak.scale.setScalar(s >= 59.66 && s < 62.54 ? 1.3 : 1);
         // menuang: ketel di tangan Galih miring + aliran ke gelas kedua
         const kTuang = Math.max(amplop(['x', 50.05, 50.34, 51.75, {}]), amplop(['x', 91.0, 91.30, 92.45, {}]));
         aliran.visible = kTuang > 0.55;
