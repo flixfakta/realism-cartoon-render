@@ -1,0 +1,26 @@
+--- a/karakter.js
++++ b/karakter.js
+@@ -50,7 +50,13 @@
+     else if (e === 'bingung') lurus([mx - 23, 212 - (k > 0 ? 14 : 0)], [mx + 23, 212 - (k > 0 ? 14 : 0)], 10, INK);
+     else { const m = e === 'sedih' ? k * 13 : e === 'sinis' ? -k * 11 : 0; lurus([mx - 23, 212 + m], [mx + 23, 212 - m], 10, INK); } }
+   g.lineWidth = 9; g.strokeStyle = INK; g.beginPath();
+-  if (s.bicara) oval(x, 325, 19 + s.bicara * 4, 6 + s.bicara * 9, '#5a1c28'); else if (e === 'ngeri') { oval(x, 332, 11, 13, '#3a0e18'); } else if (e === 'panik') { oval(x, 330, 17, 20, '#4a1420'); } else if (e === 'waspada' || e === 'datar') { lurus([x - 24, 326], [x + 24, 326], 9, INK); } else if (e === 'takut') { oval(x, 330, 15, 6, '#4a1420'); lurus([x - 15, 330], [x + 15, 330], 4, 'rgba(20,8,10,.8)'); } else if (e === 'kaget') oval(x, 326, 18, 23, '#5a1c28'); else if (e === 'tawa') { g.arc(x, 308, 40, 0, Math.PI); g.closePath(); g.fillStyle = '#5a1c28'; g.fill(); g.stroke(); }
++  // lipsync terukur: s.mulut=[bukaan,lebar] dari envelope VO + vokal suku kata.
++  // lebar 1=melebar (i/e), 0=bulat (o/u); bukaan 0=mulut tertutup rapat.
++  if (s.mulut) { const [buka, lebar] = s.mulut;
++    if (buka > 0.03) { oval(x, 326, 11 + lebar * 19, 2.5 + buka * 16, '#5a1c28');
++      if (lebar > 0.72 && buka > 0.18) lurus([x - 20, 320], [x + 20, 320], 7, '#f4efe2'); }
++    else lurus([x - 23, 326], [x + 23, 326], 9, INK); }
++  else if (s.bicara) oval(x, 325, 19 + s.bicara * 4, 6 + s.bicara * 9, '#5a1c28'); else if (e === 'ngeri') { oval(x, 332, 11, 13, '#3a0e18'); } else if (e === 'panik') { oval(x, 330, 17, 20, '#4a1420'); } else if (e === 'waspada' || e === 'datar') { lurus([x - 24, 326], [x + 24, 326], 9, INK); } else if (e === 'takut') { oval(x, 330, 15, 6, '#4a1420'); lurus([x - 15, 330], [x + 15, 330], 4, 'rgba(20,8,10,.8)'); } else if (e === 'kaget') oval(x, 326, 18, 23, '#5a1c28'); else if (e === 'tawa') { g.arc(x, 308, 40, 0, Math.PI); g.closePath(); g.fillStyle = '#5a1c28'; g.fill(); g.stroke(); }
+   else if (e === 'bingung') { g.moveTo(x - 30, 326); g.quadraticCurveTo(x - 10, 310, x, 324); g.quadraticCurveTo(x + 14, 338, x + 30, 320); g.stroke(); }
+   else if (e === 'sedih') { g.arc(x, 345, 30, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); } else { g.arc(x, 296, 36, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); }
+   if (!['takut','ngeri','panik','waspada','datar','bingung','sedih','kaget','tawa'].includes(e)) for (const k of [-1, 1]) oval(x + k * 76, 295, 20, 12, 'rgba(235,90,90,.35)', 0);
+@@ -102,7 +108,7 @@
+     set({ pos, wajah = 'santai', kiri = 'turun', kanan = 'turun', jalan = false, s = 0, miring = 0, bicara = 0, lihat = [0, 0], dongak = 0, gerak = null }) {
+       if (pos) grup.position.set(...pos);
+       const bulat = (v) => Math.round(v * 200) / 200;
+-      const st = { wajah, kiri, kanan, jalan, bicara: bulat(bicara), lihat: lihat.map(bulat), dongak: bulat(dongak), langkah: gerak && gerak.langkah !== undefined ? bulat(gerak.langkah) : (jalan ? s * 6.6 : 0), ayun: kiri === 'lambai' || kanan === 'lambai' || kiri === 'tepuk' || kanan === 'tepuk' ? s : 0, miring: bulat(miring), condong: bulat((gerak && gerak.condong) || 0), napas: bulat((gerak && gerak.napas) || 0), kedip: bulat((gerak && gerak.kedip) || 0), kepalaGeser: gerak && gerak.kepalaGeser ? gerak.kepalaGeser.map(bulat) : [0, 0], langkahPanjang: bulat((gerak && gerak.langkahPanjang) || 1), lenganKiri: gerak && gerak.lenganKiri ? gerak.lenganKiri.map((q) => q.map(bulat)) : null, lenganKanan: gerak && gerak.lenganKanan ? gerak.lenganKanan.map((q) => q.map(bulat)) : null };
++      const st = { wajah, kiri, kanan, jalan, bicara: bulat(bicara), lihat: lihat.map(bulat), dongak: bulat(dongak), langkah: gerak && gerak.langkah !== undefined ? bulat(gerak.langkah) : (jalan ? s * 6.6 : 0), ayun: kiri === 'lambai' || kanan === 'lambai' || kiri === 'tepuk' || kanan === 'tepuk' ? s : 0, miring: bulat(miring), condong: bulat((gerak && gerak.condong) || 0), napas: bulat((gerak && gerak.napas) || 0), kedip: bulat((gerak && gerak.kedip) || 0), kepalaGeser: gerak && gerak.kepalaGeser ? gerak.kepalaGeser.map(bulat) : [0, 0], langkahPanjang: bulat((gerak && gerak.langkahPanjang) || 1), lenganKiri: gerak && gerak.lenganKiri ? gerak.lenganKiri.map((q) => q.map(bulat)) : null, lenganKanan: gerak && gerak.lenganKanan ? gerak.lenganKanan.map((q) => q.map(bulat)) : null, mulut: gerak && gerak.mulut ? gerak.mulut.map(bulat) : null };
+       const k = JSON.stringify(st); if (k !== kunci) { kunci = k; lukis(st); } },
+     hadap(cam) { kartu.rotation.y = Math.atan2(cam.position.x - grup.position.x, cam.position.z - grup.position.z); } };
+ }
