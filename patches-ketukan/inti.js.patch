@@ -1,0 +1,13 @@
+diff --git a/inti.js b/inti.js
+index 5506321..ddb1b67 100644
+--- a/inti.js
++++ b/inti.js
+@@ -144,7 +144,7 @@ const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uBayang: {
+   fragmentShader: `uniform sampler2D tDiffuse; uniform vec3 uBayang,uTerang,uKabut; uniform float uSat,uTabir; varying vec2 v;
+   void main(){ vec3 c=texture2D(tDiffuse,v).rgb; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,uSat); c+=(uBayang-.5)*.16*(1.-l)+(uTerang-.5)*.14*l; c=mix(c,c*c*(3.-2.*c),.22); c=mix(c,uKabut,uTabir*smoothstep(.25,.75,v.y)*.55); vec2 d=v-.5; c*=1.-dot(d,d)*.55; gl_FragColor=vec4(c,1.); }` });
+ const komp = new EffectComposer(gl, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+-komp.addPass(new RenderPass(scene, camera)); komp.addPass(dof); komp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.48, 0.55, 1.02)); komp.addPass(new OutputPass()); komp.addPass(grade);
++komp.addPass(new RenderPass(scene, camera)); komp.addPass(dof); komp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.0, 0.25, 1.6)); komp.addPass(new OutputPass()); komp.addPass(grade);
+ 
+ const putih = new THREE.MeshBasicMaterial();
+ window.INFO = { frame: Math.round(film.durasi * 30) };

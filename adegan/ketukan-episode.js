@@ -737,9 +737,8 @@ export function bangun(E) {
     const sh = SHOTS[idx < 0 ? SHOTS.length - 1 : idx];
     const P = posisi(s);
     const prog = Math.min(1, Math.max(0, (s - sh.t[0]) / (sh.t[1] - sh.t[0])));
-    const dorong = 0.045 * (prog * prog * (3 - 2 * prog));
+    const dorong = 0.02 * (prog * prog * (3 - 2 * prog));
     const camPos = sh.cam[0].map((v, i) => v + (sh.cam[1][i] - v) * dorong);
-    camPos[1] += Math.sin(s * 0.9) * 0.008; camPos[0] += Math.sin(s * 0.63) * 0.01;
     return {
       cuaca: 'warkopHororTerang',
       tahap: { bayang: true, pantul: 0, lampu: 1 },
