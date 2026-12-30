@@ -702,7 +702,7 @@ export function bangun(E) {
     { t: [52.74, 55.36], cam: C.gelas2, gelas2: 1, debu: 1 },
     { t: [55.36, 57.68], cam: [[0.62, 1.82, 3.95], [1.48, 1.1, 0.2], 50, 3.9], r: { wajah: 'waspada', miring: 0.06, lihat: [8, 6] }, gelas2: 1, debu: 1 },
     { t: [57.68, 59.66], cam: [[-0.75, 1.12, 2.45], [-0.25, 1.75, -1.3], 47, 4.0], g: { wajah: 'ngeri', lihat: [2, -14] }, gelas2: 1, debu: 1 },
-    { t: [59.66, 62.54], cam: [[-0.58, 1.62, 1.5], [-0.48, 0.42, 0.26], 40, 1.7], telapak: 1, gelas2: 1, debu: 1 },
+    { t: [59.66, 62.54], cam: [[-0.12, 1.78, 1.62], [-0.46, 0.4, 0.26], 40, 1.85], telapak: 1, gelas2: 1, debu: 1 },
     { t: [62.54, 65.58], cam: [[-2.85, 2.0, 4.3], [0.35, 1.75, -1.1], 48, 5.6], g: { wajah: 'ngeri', dongak: 10, lihat: [0, -13] }, l: { wajah: 'panik', kiri: 'kepala', dongak: 9, lihat: [-4, -12] }, r: { wajah: 'kaget', dongak: 9, lihat: [0, -12] }, d: { wajah: 'kaget', dongak: 10, lihat: [0, -13] }, kilat: 0.32, telapak: 1, gelas2: 1 },
     { t: [65.58, 69.06], cam: [[-0.25, 2.55, 2.55], [0.92, 3.02, -1.3], 42, 4.0], sosok: 1, kilat: 0.18, d: { wajah: 'kaget', dongak: 10, lihat: [0, -13] }, g: { wajah: 'ngeri', dongak: 9, lihat: [4, -12] } },
     { t: [69.06, 71.18], cam: [[0.16, 2.34, -1.42], [0.3, 2.3, -2.56], 38, 1.15], g: { wajah: 'kaget', lihat: [8, -6] }, d: { wajah: 'datar', lihat: [8, -6] } },
@@ -772,7 +772,7 @@ export function bangun(E) {
     const push = segReveal ? 0.17 : lebarShot ? 0.055 : 0.095;
     const kPush = easeIO(jepit(prog * 1.25, 0, 1)) * 0.75 + easeIO(jepit((prog - 0.55) / 0.45, 0, 1)) * 0.25;
     const arahPan = (sh.cam[1][0] - sh.cam[0][0]) >= 0 ? 1 : -1;
-    const pan = Math.sin(easeIO(prog) * Math.PI * 0.5) * (segReveal ? 0.24 : 0.09) * arahPan;
+    const pan = Math.sin(easeIO(prog) * Math.PI * 0.5) * (segReveal ? (sh.telapak || sh.cam[2] <= 38 ? 0.05 : 0.24) : 0.09) * arahPan;
     const camPos = sh.cam[0].map((v, i) => v + (sh.cam[1][i] - v) * push * kPush);
     camPos[0] += pan;
     camPos[1] += Math.sin(s * 0.9) * (segReveal ? 0.03 : 0.012) + kPush * (segReveal ? 0.07 : 0.03);
