@@ -32,12 +32,13 @@ export function bangun(E) {
 
   // ---------- bahan kayu ----------
   const papanWarna = ['#5e4030', '#654632', '#54382a', '#6a4a34', '#5a3e2c'];
+  const kayuMatte = (c) => E.std({ color: c, roughness: 1 });
   const kayuTua = E.std({ color: '#453022', roughness: 1 }), kayuMeja = E.std({ color: '#74522f', roughness: 1 }), kayuMeja2 = E.std({ color: '#66482a', roughness: 1 }); // matte: tepi tipis kayu berbump berkilau jadi deretan titik putih di shot lebar
 
   // ---------- lantai papan kayu (pas di bawah bangunan, tidak meluber) ----------
   for (let i = 0; i < 11; i++) {
     const z = 0.72 - i * 0.34;
-    E.box(null, 4.55, 0.06, 0.32, E.kayu(pilih(['#6a452a', '#5f3d24', '#714a2c'])), 0, -0.03, z, 0.005);
+    E.box(null, 4.55, 0.06, 0.32, kayuMatte(pilih(['#6a452a', '#5f3d24', '#714a2c'])), 0, -0.03, z, 0.005);
   }
   // ambang depan: papan penyambung lantai ke paving jalan
   E.box(null, 4.55, 0.09, 0.14, kayuTua, 0, -0.015, 0.93, 0.01);
@@ -46,14 +47,14 @@ export function bangun(E) {
   const dinding = E.grup(null, 0, 0, -2.65);
   for (let i = 0; i < 13; i++) {
     const x = -0.42 + i * 0.21;
-    E.box(dinding, 0.2, 3.1, 0.07, E.kayu(papanWarna[i % papanWarna.length]), x, 1.55, 0, 0.006);
+    E.box(dinding, 0.2, 3.1, 0.07, kayuMatte(papanWarna[i % papanWarna.length]), x, 1.55, 0, 0.006);
   }
   // balok horizontal dinding
   E.box(dinding, 2.85, 0.12, 0.1, kayuTua, 0.85, 2.62, 0.03, 0.01);
   E.box(dinding, 2.85, 0.1, 0.1, kayuTua, 0.85, 0.55, 0.03, 0.01);
   // dinding samping kanan
   const samping = E.grup(null, 2.05, 0, -1.5); samping.rotation.y = -Math.PI / 2 + 0.12;
-  for (let i = 0; i < 11; i++) E.box(samping, 0.2, 3.1, 0.07, E.kayu(papanWarna[(i + 2) % papanWarna.length]), -1.05 + i * 0.21, 1.55, 0, 0.006);
+  for (let i = 0; i < 11; i++) E.box(samping, 0.2, 3.1, 0.07, kayuMatte(papanWarna[(i + 2) % papanWarna.length]), -1.05 + i * 0.21, 1.55, 0, 0.006);
 
   // tiang kayu penyangga atap
   for (const [x, z] of [[-0.52, -2.5], [1.78, -2.5], [-1.55, -0.7]]) {
@@ -121,10 +122,10 @@ export function bangun(E) {
   for (let z = -0.5; z > -13; z -= 1.35) E.box(luar, 0.05, 0.012, 0.45, E.cat('#857e72', 0.85), -3.32, 0.016, z, 0);
 
   const jendelaRumah = (g, x, y, z, nyala) => {
-    E.box(g, 0.46, 0.6, 0.05, E.kayu('#4a3421'), x, y, z, 0.01);
+    E.box(g, 0.46, 0.6, 0.05, kayuMatte('#4a3421'), x, y, z, 0.01);
     E.box(g, 0.38, 0.52, 0.06, nyala ? E.neon('#ffb860', 0.85, 0.4) : E.std({ color: '#1c2740', roughness: 0.15, metalness: 0.5 }), x, y, z, 0.005);
-    E.box(g, 0.035, 0.52, 0.07, E.kayu('#4a3421'), x, y, z, 0.003);
-    E.box(g, 0.38, 0.035, 0.07, E.kayu('#4a3421'), x, y, z, 0.003);
+    E.box(g, 0.035, 0.52, 0.07, kayuMatte('#4a3421'), x, y, z, 0.003);
+    E.box(g, 0.38, 0.035, 0.07, kayuMatte('#4a3421'), x, y, z, 0.003);
     if (nyala) E.halo(g, '#ffab50', 0.85, x, y, z + 0.18, 0.16, 0.7);
   };
 
@@ -149,8 +150,8 @@ export function bangun(E) {
       gab.castShadow = false;
     }
     const px = w * 0.26;
-    E.box(g, 0.56, 1.25, 0.06, E.kayu('#4a3018'), px, 0.63, d / 2 + 0.02, 0.01);
-    E.box(g, 0.46, 1.14, 0.07, E.kayu('#5f3d20'), px, 0.58, d / 2 + 0.03, 0.008);
+    E.box(g, 0.56, 1.25, 0.06, kayuMatte('#4a3018'), px, 0.63, d / 2 + 0.02, 0.01);
+    E.box(g, 0.46, 1.14, 0.07, kayuMatte('#5f3d20'), px, 0.58, d / 2 + 0.03, 0.008);
     const teras = E.box(g, 1.05, 0.05, 0.62, sengTua, px, 1.48, d / 2 + 0.3, 0.01);
     teras.rotation.x = 0.24;
     for (const s of [-1, 1]) E.box(g, 0.06, 1.42, 0.06, kayuTua, px + s * 0.46, 0.71, d / 2 + 0.52, 0.008);
@@ -206,7 +207,7 @@ export function bangun(E) {
   const atapRonda = E.add(ronda, new THREE.ConeGeometry(1.15, 0.62, 4), genteng, 0, 2.16, 0);
   atapRonda.rotation.y = Math.PI / 4; atapRonda.scale.z = 0.82;
   E.box(ronda, 1.25, 0.08, 0.95, kayuMeja2, 0, 0.42, 0, 0.01);
-  E.box(ronda, 1.25, 0.5, 0.07, E.kayu('#6e4a2c'), 0, 0.68, -0.44, 0.01);
+  E.box(ronda, 1.25, 0.5, 0.07, kayuMatte('#6e4a2c'), 0, 0.68, -0.44, 0.01);
   E.bola(ronda, 0.035, E.neon('#ffc478', 1.7, 0.5), 0, 1.68, 0);
   E.halo(ronda, '#ffab50', 0.7, 0, 1.68, 0.1, 0.26, 0.7);
   E.kontak(ronda, 0, 0.012, 0, 1.7, 1.5);
@@ -278,7 +279,7 @@ export function bangun(E) {
   // ---------- pohon di halaman tetangga + pisang + semak ----------
   const pohon = (x, z, tinggi, lebar) => {
     const g = E.grup(luar, x, 0, z);
-    const batang = E.cyl(g, 0.11, tinggi, E.kayu('#46301f'), 0, tinggi / 2, 0, 9);
+    const batang = E.cyl(g, 0.11, tinggi, kayuMatte('#46301f'), 0, tinggi / 2, 0, 9);
     batang.rotation.z = (acak() - 0.5) * 0.09;
     for (let i = 0; i < 8; i++) {
       const s = E.bola(g, lebar * (0.42 + acak() * 0.3), i % 2 ? daunGelap : daunGelap2,
@@ -343,7 +344,7 @@ export function bangun(E) {
   E.kontak(motor, 0, 0.012, 0, 1.7, 0.8);
   // peti kayu + tabung gas di gang samping kanan warkop
   for (const [x, z, y] of [[2.62, -1.55, 0.21], [2.62, -1.55, 0.63], [2.64, -1.08, 0.21]])
-    E.box(luar, 0.44, 0.4, 0.44, E.kayu('#7a5636'), x, y, z, 0.015);
+    E.box(luar, 0.44, 0.4, 0.44, kayuMatte('#7a5636'), x, y, z, 0.015);
   for (const x of [2.56, 2.82]) {
     E.cyl(luar, 0.13, 0.42, E.std({ color: '#2e6a8a', roughness: 0.4, metalness: 0.45 }), x, 0.21, -0.55, 16);
     E.cyl(luar, 0.05, 0.09, E.cat('#8a8e96', 0.4), x, 0.46, -0.55, 10);
@@ -454,7 +455,7 @@ export function bangun(E) {
 
   // peti kayu + karung di bawah meja
   for (const [x, z] of [[-0.38, -1.05], [0.82, -1.1]]) {
-    E.box(null, 0.72, 0.5, 0.42, E.kayu('#7a5230'), x, 0.25, z, 0.01);
+    E.box(null, 0.72, 0.5, 0.42, kayuMatte('#7a5230'), x, 0.25, z, 0.01);
     for (const y of [0.1, 0.25, 0.4]) E.box(null, 0.74, 0.05, 0.44, kayuTua, x, y, z, 0.005);
   }
 
@@ -545,7 +546,7 @@ export function bangun(E) {
     g.strokeStyle = 'rgba(60,44,28,.55)'; g.lineWidth = 5; g.strokeRect(14, 14, W - 28, H - 28);
   });
   const fotoDinding = E.grup(null, 0.3, 2.3, -2.56);
-  E.box(fotoDinding, 0.34, 0.43, 0.035, E.kayu('#3a2818'), 0, 0, 0, 0.008);
+  E.box(fotoDinding, 0.34, 0.43, 0.035, kayuMatte('#3a2818'), 0, 0, 0, 0.008);
   E.add(fotoDinding, new THREE.PlaneGeometry(0.29, 0.38),
     E.std({ map: fotoT, roughness: 0.85, emissive: '#ffffff', emissiveMap: fotoT, emissiveIntensity: 0.14 }), 0, 0, 0.021, false);
 
@@ -562,7 +563,7 @@ export function bangun(E) {
     g.beginPath(); g.ellipse(128, 196, 17, 9, 0, 0, 7); g.fill();
   });
   const fotoBawa = E.grup(null, 0, -5, 0);
-  E.box(fotoBawa, 0.4, 0.52, 0.03, E.kayu('#3a2818'), 0, 0, 0, 0.008);
+  E.box(fotoBawa, 0.4, 0.52, 0.03, kayuMatte('#3a2818'), 0, 0, 0, 0.008);
   E.add(fotoBawa, new THREE.PlaneGeometry(0.35, 0.47),
     E.std({ map: fotoLainT, roughness: 0.85, emissive: '#ffffff', emissiveMap: fotoLainT, emissiveIntensity: 0.12 }), 0, 0, 0.018, false);
   fotoBawa.visible = false;
