@@ -1,0 +1,17 @@
+--- a/karakter.js
++++ b/karakter.js
+@@ -26,11 +26,12 @@
+   for (const [k, pose] of [[-1, s.kiri], [1, s.kanan]]) {
+     const w = Math.sin(s.ayun * 8) * 26;
+     const kontinu = k < 0 ? s.lenganKiri : s.lenganKanan;
+-    const [siku, ujung] = kontinu || { turun: [[122, 455], [118, 535]], pinggang: [[190, 460], [96, 505]], lambai: [[178, 410], [170 + w, 285]], pegang: [[150, 505], [70, 462]], tunjuk: [[160, 430], [232, 380]], bawah: [[140, 500], [108, 612]], kepala: [[205, 340], [128, 235]], tepuk: [[150, 472], [30, 460]], ketuk: [[200, 398], [205, 442]], ketukNaik: [[198, 386], [202, 398]], seruput: [[170, 435], [124, 364]], tuang: [[195, 435], [208, 425]], letak: [[170, 480], [150, 560]], bawa: [[150, 505], [62, 470]], tahan: [[185, 430], [205, 360]] }[pose] || [[122, 455], [118, 535]];
++    const [siku, ujung] = kontinu || { turun: [[122, 455], [118, 535]], pinggang: [[190, 460], [96, 505]], lambai: [[178, 410], [170 + w, 285]], pegang: [[150, 505], [70, 462]], tunjuk: [[160, 430], [232, 380]], bawah: [[140, 500], [108, 612]], kepala: [[205, 340], [128, 235]], tepuk: [[150, 472], [30, 460]], ketuk: [[200, 398], [205, 442]], ketukNaik: [[198, 386], [202, 398]], seruput: [[150, 470], [10, 388]], makan: [[150, 465], [14, 362]], hitung: [[185, 430], [205, 330]], tuang: [[195, 435], [208, 425]], letak: [[170, 480], [150, 560]], bawa: [[150, 505], [62, 470]], tahan: [[185, 430], [205, 360]] }[pose] || [[122, 455], [118, 535]];
+     const ayunJ = s.jalan && pose === 'turun' ? Math.sin(s.langkah) * -k : 0, ux = ujung[0] + ayunJ * 16 + (pose === 'tepuk' ? Math.abs(w) * 0.95 : 0), uy = ujung[1] - Math.abs(ayunJ) * 14 - ayunJ * 16;
+     pipa([[x + condong + k * 74, 394], [x + k * (siku[0] + ayunJ * 8), siku[1]], [x + k * ux, uy]], 40, o.baju); oval(x + k * ux, uy, pose.startsWith('ketuk') ? 31 : 27, pose.startsWith('ketuk') ? 29 : 27, o.kulit);
+     if (pose === 'ketuk') { for (const d of [-16, 0, 16]) lurus([x + k * ux + d, uy - 24], [x + k * ux + d, uy + 8], 6, 'rgba(42,22,28,.65)'); for (const [dx, dy] of [[-52, 34], [0, 46], [52, 34]]) lurus([x + k * ux + dx * 0.55, uy + dy * 0.55], [x + k * ux + dx, uy + dy], 8, '#d7e6ee'); }
+-    if ((pose === 'pegang' || pose === 'seruput' || pose === 'bawa') && o.gelas) { bentuk([[x + k * ujung[0] - 24, ujung[1] - 62], [x + k * ujung[0] + 24, ujung[1] - 62], [x + k * ujung[0] + 18, ujung[1] + 14], [x + k * ujung[0] - 18, ujung[1] + 14]], '#c8792c'); lurus([x + k * ujung[0] + 4, ujung[1] - 62], [x + k * ujung[0] + 18 * k, ujung[1] - 100], 9, '#e8403a'); }
++    if ((pose === 'pegang' || pose === 'seruput' || pose === 'bawa') && o.gelas) { bentuk([[x + k * ujung[0] - 24, ujung[1] - 62], [x + k * ujung[0] + 24, ujung[1] - 62], [x + k * ujung[0] + 18, ujung[1] + 14], [x + k * ujung[0] - 18, ujung[1] + 14]], '#c8792c'); lurus([x + k * ujung[0] - 20, ujung[1] - 54], [x + k * ujung[0] + 20, ujung[1] - 54], 8, '#2a1408'); }
++    if (pose === 'makan') { oval(x + k * ujung[0], ujung[1], 31, 25, '#c8863a'); oval(x + k * ujung[0] - 14, ujung[1] - 14, 15, 12, '#d89a4a', 0); oval(x + k * ujung[0] + 13, ujung[1] - 11, 13, 11, '#b8742e', 0); }
+   }
+   // kepala
+   g.save(); g.translate(x + condong, 362); g.rotate(s.miring); g.translate(-x - condong + (s.kepalaGeser ? s.kepalaGeser[0] : 0), -362 - (s.dongak || 0) + (s.kepalaGeser ? s.kepalaGeser[1] : 0));
