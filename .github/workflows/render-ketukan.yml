@@ -29,7 +29,8 @@ jobs:
         run: |
           cp adegan/ketukan-episode.js proyek/adegan/ketukan-episode.js
           cd proyek
-          for p in ../patches-ketukan/*.patch; do echo "apply $p"; git apply "$p"; done
+          for p in ../patches-ketukan/*.patch; do echo "apply $p"; patch -p1 < "$p"; done
+          grep -q warkopHororTerang cuaca.js && echo "cuaca episode OK"
           ls adegan
       - uses: actions/setup-node@v4
         with:
