@@ -281,18 +281,18 @@ export function bangun(E) {
       [10.38, [-1.0, 1.5, 3.9], [-0.85, 1.05, -0.1], 38],      // Rian mendorong helm biru
       [12.74, [0.12, 1.42, 2.25], [-0.3, 1.0, -0.22], 38],        // insert dua helm kering vs basah
       [13.84, [0.2, 1.7, 5.4], [0.5, 1.02, -0.45], 40],        // Galih keluar counter jalan ke depan
-      [16.02, [0.9, 1.55, 4.0], [0.75, 1.15, 0.0], 38],          // Galih angkat+balik helm
+      [16.02, [1.0, 1.55, 4.0], [0.85, 1.15, 0.0], 38],          // Galih angkat+balik helm
       [17.48, [0.72, 1.58, 2.9], [0.92, 1.32, 0.05], 36],       // insert telinga menempel helm
       [18.28, [0.45, 1.6, 4.9], [0.35, 1.1, -0.1], 40],        // Galih+helm, reaksi Laras/Ucup
-      [21.76, [0.55, 1.42, 2.5], [0.55, 1.2, -0.02], 36],       // insert label dalam helm
-      [23.64, [0.55, 1.4, 2.05], [0.55, 1.2, -0.02], 36],       // label alamat terbaca push
+      [21.76, [0.92, 1.42, 2.6], [0.92, 1.2, -0.02], 36],       // insert label dalam helm
+      [23.64, [0.92, 1.4, 2.15], [0.92, 1.2, -0.02], 36],       // label alamat terbaca push
       [25.2, [0.52, 1.5, 3.7], [0.45, 1.12, 0.08], 38],        // Ucup pucat
       [27.38, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],        // dialog Ucup medium
-      [34.96, [JB - 0.5, 1.9, 6.6], [JB, 1.02, -0.8], 40],      // membawa helm ke jembatan
+      [34.96, [JB - 0.4, 1.85, 5.4], [JB - 0.25, 1.02, -0.7], 40],      // membawa helm ke jembatan
       [37.54, [JB + 0.3, 1.8, 4.6], [JB + 0.05, 1.28, -0.5], 38],// Ucup mengangkat helm
       [39.82, [JB + 0.5, 1.85, 5.4], [JB + 0.55, 1.22, -2.4], 40],// ujung jembatan, kunti muncul
-      [41.76, [JB + 0.55, 1.72, 0.7], [JB + 0.55, 1.28, -2.55], 38],// kuntilanak BESAR menunjuk
-      [43.9, [JB - 0.85, 1.75, 4.3], [JB - 0.95, 1.15, -0.3], 38],// Laras cengkeram lengan Rian
+      [41.76, [JB + 1.3, 1.72, 0.9], [JB + 0.55, 1.28, -2.55], 38],// kuntilanak BESAR menunjuk
+      [43.9, [JB - 0.9, 1.72, 3.7], [JB - 1.05, 1.15, -0.3], 38],// Laras cengkeram lengan Rian
       [45.4, [JB - 0.15, 1.8, 5.2], [JB - 0.1, 1.12, -0.7], 40],// Ucup sembunyi balik Galih, kunti latar
       [46.82, [RM, 1.8, 5.9], [RM, 0.92, -1.1], 40],
       [49.64, [RM + 0.3, 1.55, 4.4], [RM + 0.25, 0.85, -1.9], 40],
@@ -308,7 +308,7 @@ export function bangun(E) {
     const sh = SHOT[si], shAkhir = si < SHOT.length - 1 ? SHOT[si + 1][0] : T.akhir;
     const kamera = { pos: [...sh[1]], lihat: [...sh[2]], fov: sh[3] };
     const kk = Math.min(1, Math.max(0, (s - sh[0]) / Math.max(0.5, shAkhir - sh[0])));
-    const dorong = 0.05 * kk;
+    const dorong = 0.08 * kk;
     kamera.pos = kamera.pos.map((v, i) => v + (kamera.lihat[i] - v) * dorong);
     const dekat = sh[3] <= 38;
     const cuaca = 'warkopHororTerang';
@@ -335,11 +335,11 @@ export function bangun(E) {
           [0, 0.0, 1.02, -0.22], [16.02, 0.0, 1.02, -0.22],
           [16.9, 0.58, 1.3, 0.02], [17.48, 0.58, 1.3, 0.02],
           [17.9, 0.8, 1.46, 0.08], [18.28, 0.8, 1.46, 0.08],
-          [19.0, 0.55, 1.24, -0.02], [26.5, 0.55, 1.24, -0.02],
+          [19.0, 0.92, 1.24, -0.02], [26.5, 0.92, 1.24, -0.02],
           [27.38, 0.0, 1.02, -0.22], [34.96, 0.0, 1.02, -0.22],
-          [35.6, JB + 0.15, 1.28, -0.35], [37.54, JB + 0.15, 1.28, -0.35],
-          [38.4, JB + 0.15, 1.98, -0.4], [39.82, JB + 0.15, 1.98, -0.4],
-          [40.6, JB + 0.15, 1.3, -0.35], [46.82, JB + 0.15, 1.3, -0.35],
+          [35.6, JB + 0.3, 1.28, -0.35], [37.54, JB + 0.3, 1.28, -0.35],
+          [38.4, JB + 0.3, 1.98, -0.4], [39.82, JB + 0.3, 1.98, -0.4],
+          [40.6, JB - 0.22, 1.3, -0.5], [46.82, JB - 0.5, 1.05, -0.85],
           [47.6, RM + 0.55, 0.95, -1.45], [52.92, RM + 0.55, 0.95, -1.45],
           [54.28, RM + 0.18, 0.15, -2.15], [56.96, RM + 0.18, 0.15, -2.15],
           [59.2, RM + 0.1, 0.9, -2.95], [64.94, RM + 0.1, 0.9, -2.95],
@@ -408,8 +408,8 @@ export function bangun(E) {
               mulut: tertutup } });
         } else if (diJembatan) {
           const angkatK = M(37.54, 38.4, s) * (1 - M(39.82, 40.6, s));
-          const sembunyiK = M(43.9, 45.4, s);
-          ucup.set({ pos: [lerp(JB + 0.48, JB - 0.28, sembunyiK), 0.64, lerp(-0.3, -0.72, sembunyiK)], s,
+          const sembunyiK = M(43.9, 45.4, s); const mundurK = M(40.6, 41.76, s);
+          ucup.set({ pos: [lerp(lerp(JB + 0.48, JB - 0.05, mundurK), JB - 0.36, sembunyiK), 0.64, lerp(lerp(-0.3, -0.55, mundurK), -0.8, sembunyiK)], s,
             jalan: s >= 43.9 && s < 45.4, wajah: s < 41.76 ? 'panik' : 'ngeri',
             lihat: s < 41.76 ? [-8, -8] : [12, -6],
             gerak: { ...idle(s, 6.5),
@@ -423,7 +423,7 @@ export function bangun(E) {
             gerak: { ...idle(s, 1.3),
               lenganKiri: campur(TURUN, [[150, 445], [208, 452]], cengkeramK),
               mulut: tertutup } });
-          rian.set({ pos: [JB - 1.52, 0.64, -0.3], s, wajah: s < 41.76 ? 'curiga' : 'panik',
+          rian.set({ pos: [JB - 1.4, 0.64, -0.3], s, wajah: s < 41.76 ? 'curiga' : 'panik',
             lihat: [14, -6], gerak: { ...idle(s, 2.6), mulut: tertutup } });
           kunti.set({ pos: [JB + 0.55 + Math.sin(s * 0.8) * 0.06, 0.92 + Math.sin(s * 1.6) * 0.07, -2.6], s,
             wajah: 'menatap', miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: [-8, 6],
@@ -458,8 +458,8 @@ export function bangun(E) {
         // kaki tetap di bangku/tanah (amplitudo kecil, bukan melompat)
         [[galih, 0], [laras, 1.3], [rian, 2.6], [ucup, 6.5]].forEach(([tokoh, f]) => {
           if (!tokoh.grup.visible) return;
-          tokoh.grup.position.y += (0.5 + 0.5 * Math.sin(s * 1.9 + f)) * 0.026 + Math.max(0, kejut(s)) * 0.012;
-          tokoh.grup.rotation.z = Math.sin(s * 0.83 + f) * 0.014;
+          tokoh.grup.position.y += (0.5 + 0.5 * Math.sin(s * 1.9 + f)) * 0.04 + Math.max(0, kejut(s)) * 0.012;
+          tokoh.grup.rotation.z = Math.sin(s * 0.83 + f) * 0.022;
         });
       } };
   };
