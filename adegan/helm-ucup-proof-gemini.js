@@ -197,10 +197,10 @@ export function bangun(E) {
 
   // ---------- set jembatan (x=26) ----------
   const JB = 26;
-  const beton = E.cat('#5a5e6a', 0.9), besi = E.cat('#23262e', 0.95, 0); // rail matte gelap: garis putih glitch hilang
+  const beton = E.std({ color: '#5a5e6a', roughness: 1 }), besi = new THREE.MeshBasicMaterial({ color: '#171a20' }) // flat cel: nol specular, glitch dotted mati; // tanpa bump: sparkle dotted glitch di rail hilang (Gemini 00:35/00:40)
   E.box(null, 3.2, 0.18, 16, beton, JB, 0.55, -4, 0.02);
   for (let i = 0; i < 13; i++) E.box(null, 3.16, 0.02, 0.09, E.cat(i % 2 ? '#4a4e58' : '#62666e', 0.9), JB, 0.65, 1.6 - i * 1.05, 0.005);
-  for (const sx of [-1.05, 1.05]) E.box(null, 0.1, 0.025, 15.6, E.cat('#8a7a4a', 0.8), JB + sx, 0.655, -4, 0.005);
+  for (const sx of [-1.05, 1.05]) E.box(null, 0.1, 0.025, 15.6, E.std({ color: '#8a7a4a', roughness: 1 }), JB + sx, 0.655, -4, 0.005);
   for (const sx of [-1.5, 1.5]) {
     E.box(null, 0.12, 0.12, 16, besi, JB + sx, 1.5, -4, 0.02);
     E.box(null, 0.09, 0.09, 16, besi, JB + sx, 1.08, -4, 0.02);
@@ -208,25 +208,25 @@ export function bangun(E) {
   }
   for (const z of [-9, -1]) E.box(null, 2.6, 1.1, 0.7, beton, JB, -0.05, z, 0.03);
   const sungai = E.add(null, new THREE.PlaneGeometry(30, 16),
-    E.std({ color: '#14404e', roughness: 0.08, metalness: 0.45 }), JB, -0.55, -4, false);
+    E.std({ color: '#14404e', roughness: 0.4, metalness: 0.05 }), JB, -0.55, -4, false);
   sungai.rotation.x = -Math.PI / 2;
   for (const sx of [-1.5, 1.5]) { E.cyl(null, 0.05, 2.6, besi, JB + sx, 1.9, 2.5, 8); E.bola(null, 0.1, E.neon('#ffd090', 2.6, 0.6), JB + sx, 3.25, 2.5); E.halo(null, '#ffb860', 1.6, JB + sx, 3.25, 2.7, 0.5); }
   const latarJ = E.kanvas(512, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#1c3c56'); gr.addColorStop(0.65, '#142c3e'); gr.addColorStop(1, '#0c2028'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = '#e8ecd8'; g.beginPath(); g.arc(420, 44, 17, 0, 7); g.fill(); g.fillStyle = '#1c3c56'; g.beginPath(); g.arc(411, 38, 14, 0, 7); g.fill(); for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(230,238,240,.75)'; g.fillRect((i * 67) % 512, (i * 31) % 90, 2, 2); } g.fillStyle = '#0e2a22'; for (let i = 0; i < 26; i++) { const x = i * 21 + (i % 3) * 5; g.beginPath(); g.arc(x, 198 - (i % 4) * 18, 36, 0, 7); g.fill(); g.fillRect(x - 3, 196, 6, 60); } for (let i = 0; i < 7; i++) { const x = 30 + i * 72; g.fillStyle = '#10222c'; g.fillRect(x, 168, 44, 62); g.beginPath(); g.moveTo(x - 5, 168); g.lineTo(x + 22, 146); g.lineTo(x + 49, 168); g.fill(); g.fillStyle = '#f0c068'; g.fillRect(x + 8, 184, 9, 11); g.fillRect(x + 27, 196, 9, 11); } });
-  E.add(null, new THREE.PlaneGeometry(26, 10), E.std({ map: latarJ, roughness: 1, emissive: '#ffffff', emissiveMap: latarJ, emissiveIntensity: 0.6 }), JB, 3.4, -10.5, false);
+  E.add(null, new THREE.PlaneGeometry(26, 10), E.std({ map: latarJ, roughness: 1, emissive: '#ffffff', emissiveMap: latarJ, emissiveIntensity: 0.42 }), JB, 3.4, -10.5, false);
   // bulan purnama + halo, kabut rendah, siluet pohon, lampu jalan jauh (Gemini: langit jembatan kosong)
   E.bola(null, 0.55, E.neon('#e8ecd8', 1.6, 0.5), JB + 4.6, 5.6, -9.8);
   E.halo(null, '#cfe0e8', 3.2, JB + 4.6, 5.6, -9.6, 0.35);
   for (let i = 0; i < 6; i++) { const kb = E.halo(null, '#8fb8c8', 4.5, JB - 3 + i * 1.3, 0.15, -6.5 - (i % 3), 0.1, 0.4); kb.scale.set(4.5, 1.1, 1); }
   for (const [px, pz, ph] of [[-3.4, -7.5, 3.4], [3.8, -8, 4], [-4.4, -5.5, 2.8], [4.6, -5, 3]]) {
-    E.cyl(null, 0.09, ph * 0.55, E.cat('#0e1c16', 1), JB + px, ph * 0.27 - 0.4, pz, 7);
-    E.bola(null, ph * 0.34, E.cat('#12261c', 1), JB + px, ph * 0.72, pz).scale.y = 1.25;
+    E.cyl(null, 0.09, ph * 0.55, E.std({ color: '#0e1c16', roughness: 1 }), JB + px, ph * 0.27 - 0.4, pz, 7);
+    E.bola(null, ph * 0.34, E.std({ color: '#12261c', roughness: 1 }), JB + px, ph * 0.72, pz).scale.y = 1.25;
   }
   for (const [lx, lz] of [[-2.6, -6], [2.8, -7.5]]) {
     E.cyl(null, 0.04, 2.4, besi, JB + lx, 0.9, lz, 8);
     E.bola(null, 0.09, E.neon('#ffd090', 2.2, 0.6), JB + lx, 2.15, lz);
     E.halo(null, '#ffb860', 1.3, JB + lx, 2.15, lz + 0.15, 0.4);
   }
-  for (let i = 0; i < 8; i++) { const pantul = E.box(null, 0.5 + (i % 3) * 0.3, 0.012, 0.07, E.std({ color: '#e8a858', roughness: 0.2, transparent: true, opacity: 0.5, emissive: '#c87828', emissiveIntensity: 0.7 }), JB - 2.6 + (i % 4) * 1.7, -0.53, -1.5 - i * 0.85, 0); E.tembus.push(pantul); }
+  // pantulan sungai strip dibuang: sumber garis dotted putih DOF (Gemini glitch)
   E.lampu(null, '#ffb060', 14, JB, 3.1, 2.8, 10);
   E.kontak(null, JB, 0.66, -1, 3.4, 5);
 
@@ -341,7 +341,7 @@ export function bangun(E) {
       [39.82, [JB - 1.45, 1.95, 4.1], [JB + 0.45, 1.3, -2.4], 42],  // over-shoulder kelompok -> kunti ujung sumbu, helm turun
       [41.76, [JB + 1.55, 1.8, 0.35], [JB + 0.5, 1.38, -2.6], 40],// INSERT kuntilanak menunjuk gang: lengan terulur ke arah gang
       [43.9, [JB + 1.5, 1.78, 3.7], [JB - 1.05, 1.12, 0.45], 42],  // cengkeram Laras medium, Rian utuh dalam frame
-      [45.4, [JB + 1.75, 2.0, 0.7], [JB - 0.8, 1.05, 0.25], 42], // sembunyi medium: Ucup intip bahu Galih, helm kecil bawah
+      [45.4, [JB + 2.05, 2.05, 1.3], [JB - 0.85, 1.02, 0.2], 44], // sembunyi medium: Ucup intip bahu Galih, helm kecil bawah
       [46.82, [RM - 2.2, 1.8, 3.6], [RM + 0.2, 0.95, -1.6], 40],     // rumah pagar diagonal foreground
       [49.64, [RM + 2.1, 1.55, 2.9], [RM + 0.3, 0.85, -1.9], 40],
       [52.92, [RM + 1.95, 1.45, 2.2], [RM + 0.55, 0.68, -1.8], 40],
@@ -360,7 +360,7 @@ export function bangun(E) {
     kamera.pos = kamera.pos.map((v, i) => v + (kamera.lihat[i] - v) * dorong);
     const dekat = sh[3] <= 38;
     const cuaca = 'warkopHororTerang';
-    return { cuaca, kamera, fokus: 3.6, lukis: // DOF lembut (Gemini)
+    return { cuaca, kamera, fokus: 3.1, lukis: // DOF lembut (Gemini)
        (g) => subtitle(g, s),
       gerak: (c) => {
         bohlamW.forEach((g, i) => { g.rotation.z = Math.sin(s * 1.4 + i * 2.1) * 0.07 + kejut(s) * 0.02; g.rotation.x = Math.cos(s * 1.1 + i) * 0.04; });
@@ -388,7 +388,7 @@ export function bangun(E) {
           [19.0, 0.8, 1.3, -0.08], [24.8, 0.8, 1.3, -0.08], [25.6, 0.0, 1.02, -0.22], [26.5, 0.0, 1.02, -0.22],
           [27.38, 0.0, 1.02, -0.22], [34.96, 0.0, 1.02, -0.22],
           [35.6, JB + 0.3, 1.28, -0.35], [37.54, JB + 0.3, 1.28, -0.35],
-          [38.4, JB + 1.18, 1.95, -0.42], [39.82, JB + 1.18, 1.95, -0.42], // diangkat di samping kepala Ucup
+          [38.4, JB + 1.02, 1.92, -0.42], [39.82, JB + 1.02, 1.92, -0.42], // diangkat di samping kepala Ucup
           [40.6, JB - 0.28, 1.18, -0.32], [46.82, JB - 0.34, 1.06, -0.18],
           [47.6, RM + 0.55, 0.95, -1.45], [52.92, RM + 0.55, 0.95, -1.45],
           [54.28, RM + 0.18, 0.15, -2.15], [56.96, RM + 0.18, 0.15, -2.15],
@@ -462,7 +462,7 @@ export function bangun(E) {
           // helm tertinggal di jok. Galih/Laras/Rian tidak ada di ingatan ini.
           galih.grup.visible = false; laras.grup.visible = false; rian.grup.visible = false;
           const hilangK = M(30.9, 31.6, s);
-          ucup.set({ pos: [JB - 0.82, 1.02, -1.32], s, wajah: s < 30.9 ? 'datar' : 'kaget',
+          ucup.set({ pos: [JB - 1.0, 1.02, -1.32], s, wajah: s < 30.9 ? 'datar' : 'kaget',
             lihat: s < 30.9 ? [0, 2] : [14, 4],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: tertutup } });
           kunti.set({ pos: [JB - 0.3, 0.82 + Math.sin(s * 1.6) * 0.05, -0.78], s,
