@@ -26,10 +26,10 @@ const CAPTION = [
 export function bangun(E) {
   const M = E.mulus, THREE = E.THREE;
   E.lantai(); // wajib mesin; lantai papan interior di atasnya
-  const galih = E.karakter({ rambut: 'pendek', warnaRambut: '#171210', ikatKepala: true, kancing: true, baju: '#f7f3ea', kulit: '#b97a4e', celana: '#27377a', sepatu: '#2b2730', tinggi: 2.0 });
-  const rian = E.karakter({ rambut: 'keriting', warnaRambut: '#241a16', baju: '#3a6a8a', kulit: '#a86a42', celana: '#3a3a42', sepatu: '#22202a', tinggi: 1.85 });
-  const laras = E.karakter({ rambut: 'kuncir', warnaRambut: '#2a1c16', baju: '#e8a83c', hoodie: '#d1942e', tasSelempang: true, kulit: '#c98a5a', celana: '#40587e', sepatu: '#e8e2d4', tinggi: 1.78, gelas: true });
-  const ucup = E.karakter({ rambut: 'jambul', warnaRambut: '#241a16', gigiRenggang: true, baju: '#2a7a4a', jaket: '#1f5c38', dalaman: '#f06828', celana: '#7a6a48', celanaPendek: true, sandal: true, kulit: '#bd7f50', tinggi: 1.8 });
+  const galih = E.karakter({ rambut: 'pendek', warnaRambut: '#171210', ikatKepala: true, kancing: true, baju: '#f7f3ea', kulit: '#b97a4e', celana: '#27377a', sepatu: '#2b2730', tinggi: 2.0, tepi: '#ffc478' });
+  const rian = E.karakter({ rambut: 'keriting', warnaRambut: '#241a16', baju: '#3a6a8a', kulit: '#a86a42', celana: '#3a3a42', sepatu: '#22202a', tinggi: 1.85, tepi: '#ffc478' });
+  const laras = E.karakter({ rambut: 'kuncir', warnaRambut: '#2a1c16', baju: '#e8a83c', hoodie: '#d1942e', tasSelempang: true, kulit: '#c98a5a', celana: '#40587e', sepatu: '#e8e2d4', tinggi: 1.78, gelas: true, tepi: '#ffc478' });
+  const ucup = E.karakter({ rambut: 'jambul', warnaRambut: '#241a16', gigiRenggang: true, baju: '#2a7a4a', jaket: '#1f5c38', dalaman: '#f06828', celana: '#7a6a48', celanaPendek: true, sandal: true, kulit: '#bd7f50', tinggi: 1.8, tepi: '#ffc478' });
   const kunti = E.karakter({ hantu: 'kuntilanak', tinggi: 2.25, tepi: '#4a7a86' });
 
 
@@ -38,7 +38,7 @@ export function bangun(E) {
   // counter z=-1.45, meja panjang z=-0.58 (atas y=0.875), bangku pelanggan
   // z=0.30, pelanggan duduk z=0.34 menghadap meja/Galih. Atap seng di atas
   // semuanya, bohlam gantung hangat. Bahasa set episode ketukan (referensi 9).
-  const papanWarna = ['#5e4030', '#654632', '#54382a', '#6a4a34', '#5a3e2c'];
+  const papanWarna = ['#46332e', '#4c3830', '#3e2e2c', '#503a30', '#44322c']; // dinding dingin gelap: tokoh hangat terpisah dari latar (Gemini)
   const kayuMatte = (c) => E.std({ color: c, roughness: 1 });
   const kayuTua = E.std({ color: '#453022', roughness: 1 });
   const kayuMeja = E.std({ color: '#74522f', roughness: 1 });
@@ -46,7 +46,7 @@ export function bangun(E) {
   const pilihW = (a, i) => a[i % a.length];
   // lantai papan kayu
   for (let i = 0; i < 11; i++)
-    E.box(null, 6.4, 0.06, 0.32, kayuMatte(pilihW(['#6a452a', '#5f3d24', '#714a2c'], i)), 0, -0.03, 0.72 - i * 0.34, 0.005);
+    E.box(null, 6.4, 0.06, 0.32, kayuMatte(pilihW(['#7a5230', '#6e4828', '#825834'], i)), 0, -0.03, 0.72 - i * 0.34, 0.005);
   E.box(null, 4.55, 0.09, 0.14, kayuTua, 0, -0.015, 0.93, 0.01);
   // dinding belakang papan + balok
   const dindingW = E.grup(null, 0, 0, -2.65);
@@ -93,7 +93,7 @@ export function bangun(E) {
   E.add(null, new THREE.PlaneGeometry(0.92, 0.23),
     E.std({ map: papanT, roughness: 0.8, emissive: '#ffffff', emissiveMap: papanT, emissiveIntensity: 0.06 }), 0.1, 2.42, -2.6, false);
   // tiang + atap seng miring + balok depan
-  for (const [x, z] of [[-1.85, -2.5], [1.85, -2.5], [-1.85, 0.55], [1.85, 0.55]])
+  for (const [x, z] of [[-1.85, -2.5], [1.85, -2.5], [-2.3, 0.55], [2.3, 0.55]]) // tiang depan keluar frame: tidak membelah Galih (Gemini 00:14)
     E.box(null, 0.12, 2.85, 0.12, kayuTua, x, 1.42, z, 0.01);
   const atapW = E.grup(null, 0, 2.9, -1.0); atapW.rotation.x = 0.18;
   const sengW = E.std({ color: '#7a5a44', roughness: 0.9, metalness: 0.05 });
@@ -149,15 +149,21 @@ export function bangun(E) {
   }
   E.lampu(null, '#ffab50', 4.8, 0, 2.1, -0.9, 6.5);
   E.lampu(null, '#ffc070', 2.4, -1.2, 1.9, -0.2, 5);
+  E.lampu(null, '#7ab8d8', 3.2, -2.3, 2.0, 0.6, 7); // rim dingin jendela: separasi dingin vs hangat
+  E.lampu(null, '#ffb060', 2.0, 0.4, 1.7, 1.6, 5); // rim hangat dari arah kamera
 
   // ---------- props helm kuning menangis ----------
   const helm = E.grup(null, 0, 0, 0);
   const cangkang = E.add(helm, new THREE.SphereGeometry(0.21, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
-    E.std({ color: '#f2c230', roughness: 0.25, metalness: 0.15 }), 0, 0, 0);
+    E.std({ color: '#f2c230', roughness: 0.85, metalness: 0 }), 0, 0, 0); // matte cel, bukan glossy (Gemini)
   cangkang.scale.set(1, 0.92, 1.12);
+  const garisHelm = E.add(helm, new THREE.SphereGeometry(0.217, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
+    new THREE.MeshBasicMaterial({ color: '#1a1208', side: THREE.BackSide }), 0, 0, 0, false);
+  garisHelm.scale.set(1, 0.92, 1.12); // outline hitam menyatu gaya 2D
+  const strap = E.box(helm, 0.05, 0.16, 0.012, E.cat('#2a2a30', 0.8), 0.14, -0.13, 0.1, 0.004); strap.rotation.z = 0.25;
   E.cyl(helm, 0.205, 0.035, E.cat('#2a2a30', 0.6), 0, -0.055, 0, 24).scale.z = 1.12;
   const kaca = E.add(helm, new THREE.SphereGeometry(0.2, 20, 12, -0.7, 1.4, Math.PI * 0.3, Math.PI * 0.3),
-    E.std({ color: '#9ad8e8', roughness: 0.05, metalness: 0.4, transparent: true, opacity: 0.55 }), 0, 0.01, 0.02);
+    E.std({ color: '#5a7a8a', roughness: 0.35, metalness: 0, transparent: true, opacity: 0.75 }), 0, 0.01, 0.02);
   kaca.scale.set(1, 0.92, 1.12); E.tembus.push(kaca);
   const label = E.add(helm, new THREE.PlaneGeometry(0.16, 0.07),
     E.std({ map: E.kanvas(256, 112, (g) => { g.fillStyle = '#f4ecd8'; g.fillRect(0, 0, 256, 112); g.fillStyle = '#3a2c1c'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.fillText('SARI', 128, 46); g.font = 'bold 30px sans-serif'; g.fillText('Gg. Kenanga No.7', 128, 88); }), roughness: 0.9 }), 0, -0.02, -0.2, false);
@@ -170,7 +176,7 @@ export function bangun(E) {
 
 
 
-  const labelInsert = E.add(null, new THREE.PlaneGeometry(0.42, 0.19),
+  const labelInsert = E.add(null, new THREE.PlaneGeometry(0.56, 0.25),
     E.std({ map: E.kanvas(512, 232, (g) => { g.fillStyle = '#f4ecd8'; g.fillRect(0, 0, 512, 232);
       g.strokeStyle = '#8a6a44'; g.lineWidth = 8; g.strokeRect(10, 10, 492, 212);
       g.fillStyle = '#3a2c1c'; g.textAlign = 'center';
@@ -181,20 +187,23 @@ export function bangun(E) {
   // helm Rian (biru, kering) untuk uji tukar: berdampingan dengan helm Ucup
   const helmRian = E.grup(null, 0, 0, 0);
   const cangkangR = E.add(helmRian, new THREE.SphereGeometry(0.21, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
-    E.std({ color: '#3a5a8a', roughness: 0.3, metalness: 0.15 }), 0, 0, 0);
+    E.std({ color: '#3a5a8a', roughness: 0.85, metalness: 0 }), 0, 0, 0);
   cangkangR.scale.set(1, 0.92, 1.12);
+  const garisR = E.add(helmRian, new THREE.SphereGeometry(0.217, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
+    new THREE.MeshBasicMaterial({ color: '#10141c', side: THREE.BackSide }), 0, 0, 0, false);
+  garisR.scale.set(1, 0.92, 1.12);
   E.cyl(helmRian, 0.205, 0.035, E.cat('#2a2a30', 0.6), 0, -0.055, 0, 24).scale.z = 1.12;
   helmRian.visible = false;
 
   // ---------- set jembatan (x=26) ----------
   const JB = 26;
-  const beton = E.cat('#5a5e6a', 0.85), besi = E.cat('#2c3038', 0.5, 0.5);
+  const beton = E.cat('#5a5e6a', 0.9), besi = E.cat('#23262e', 0.95, 0); // rail matte gelap: garis putih glitch hilang
   E.box(null, 3.2, 0.18, 16, beton, JB, 0.55, -4, 0.02);
   for (let i = 0; i < 13; i++) E.box(null, 3.16, 0.02, 0.09, E.cat(i % 2 ? '#4a4e58' : '#62666e', 0.9), JB, 0.65, 1.6 - i * 1.05, 0.005);
   for (const sx of [-1.05, 1.05]) E.box(null, 0.1, 0.025, 15.6, E.cat('#8a7a4a', 0.8), JB + sx, 0.655, -4, 0.005);
   for (const sx of [-1.5, 1.5]) {
-    E.box(null, 0.07, 0.07, 16, besi, JB + sx, 1.55, -4, 0.01);
-    E.box(null, 0.05, 0.05, 16, besi, JB + sx, 1.1, -4, 0.01);
+    E.box(null, 0.12, 0.12, 16, besi, JB + sx, 1.5, -4, 0.02);
+    E.box(null, 0.09, 0.09, 16, besi, JB + sx, 1.08, -4, 0.02);
     for (let i = 0; i < 9; i++) E.cyl(null, 0.035, 0.95, besi, JB + sx, 1.1, -11.5 + i * 1.9, 8);
   }
   for (const z of [-9, -1]) E.box(null, 2.6, 1.1, 0.7, beton, JB, -0.05, z, 0.03);
@@ -203,10 +212,37 @@ export function bangun(E) {
   sungai.rotation.x = -Math.PI / 2;
   for (const sx of [-1.5, 1.5]) { E.cyl(null, 0.05, 2.6, besi, JB + sx, 1.9, 2.5, 8); E.bola(null, 0.1, E.neon('#ffd090', 2.6, 0.6), JB + sx, 3.25, 2.5); E.halo(null, '#ffb860', 1.6, JB + sx, 3.25, 2.7, 0.5); }
   const latarJ = E.kanvas(512, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#1c3c56'); gr.addColorStop(0.65, '#142c3e'); gr.addColorStop(1, '#0c2028'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = '#e8ecd8'; g.beginPath(); g.arc(420, 44, 17, 0, 7); g.fill(); g.fillStyle = '#1c3c56'; g.beginPath(); g.arc(411, 38, 14, 0, 7); g.fill(); for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(230,238,240,.75)'; g.fillRect((i * 67) % 512, (i * 31) % 90, 2, 2); } g.fillStyle = '#0e2a22'; for (let i = 0; i < 26; i++) { const x = i * 21 + (i % 3) * 5; g.beginPath(); g.arc(x, 198 - (i % 4) * 18, 36, 0, 7); g.fill(); g.fillRect(x - 3, 196, 6, 60); } for (let i = 0; i < 7; i++) { const x = 30 + i * 72; g.fillStyle = '#10222c'; g.fillRect(x, 168, 44, 62); g.beginPath(); g.moveTo(x - 5, 168); g.lineTo(x + 22, 146); g.lineTo(x + 49, 168); g.fill(); g.fillStyle = '#f0c068'; g.fillRect(x + 8, 184, 9, 11); g.fillRect(x + 27, 196, 9, 11); } });
-  E.add(null, new THREE.PlaneGeometry(26, 10), E.std({ map: latarJ, roughness: 1, emissive: '#ffffff', emissiveMap: latarJ, emissiveIntensity: 0.45 }), JB, 3.4, -10.5, false);
+  E.add(null, new THREE.PlaneGeometry(26, 10), E.std({ map: latarJ, roughness: 1, emissive: '#ffffff', emissiveMap: latarJ, emissiveIntensity: 0.6 }), JB, 3.4, -10.5, false);
+  // bulan purnama + halo, kabut rendah, siluet pohon, lampu jalan jauh (Gemini: langit jembatan kosong)
+  E.bola(null, 0.55, E.neon('#e8ecd8', 1.6, 0.5), JB + 4.6, 5.6, -9.8);
+  E.halo(null, '#cfe0e8', 3.2, JB + 4.6, 5.6, -9.6, 0.35);
+  for (let i = 0; i < 6; i++) { const kb = E.halo(null, '#8fb8c8', 4.5, JB - 3 + i * 1.3, 0.15, -6.5 - (i % 3), 0.1, 0.4); kb.scale.set(4.5, 1.1, 1); }
+  for (const [px, pz, ph] of [[-3.4, -7.5, 3.4], [3.8, -8, 4], [-4.4, -5.5, 2.8], [4.6, -5, 3]]) {
+    E.cyl(null, 0.09, ph * 0.55, E.cat('#0e1c16', 1), JB + px, ph * 0.27 - 0.4, pz, 7);
+    E.bola(null, ph * 0.34, E.cat('#12261c', 1), JB + px, ph * 0.72, pz).scale.y = 1.25;
+  }
+  for (const [lx, lz] of [[-2.6, -6], [2.8, -7.5]]) {
+    E.cyl(null, 0.04, 2.4, besi, JB + lx, 0.9, lz, 8);
+    E.bola(null, 0.09, E.neon('#ffd090', 2.2, 0.6), JB + lx, 2.15, lz);
+    E.halo(null, '#ffb860', 1.3, JB + lx, 2.15, lz + 0.15, 0.4);
+  }
   for (let i = 0; i < 8; i++) { const pantul = E.box(null, 0.5 + (i % 3) * 0.3, 0.012, 0.07, E.std({ color: '#e8a858', roughness: 0.2, transparent: true, opacity: 0.5, emissive: '#c87828', emissiveIntensity: 0.7 }), JB - 2.6 + (i % 4) * 1.7, -0.53, -1.5 - i * 0.85, 0); E.tembus.push(pantul); }
   E.lampu(null, '#ffb060', 14, JB, 3.1, 2.8, 10);
   E.kontak(null, JB, 0.66, -1, 3.4, 5);
+
+  // motor ojek Ucup untuk cutaway kilas balik penumpang (Gemini 00:28-00:34)
+  const motor = E.grup(null, JB - 0.55, 0.64, -1.15);
+  const banM = E.cat('#18181c', 0.9), bodiM = E.std({ color: '#2a6a4a', roughness: 0.8, metalness: 0 });
+  for (const dz of [-0.52, 0.52]) { const ban = E.cyl(motor, 0.27, 0.09, banM, 0, 0.27, dz, 20); ban.rotation.z = Math.PI / 2;
+    const velg = E.cyl(motor, 0.13, 0.1, E.cat('#8a8e96', 0.6), 0, 0.27, dz, 14); velg.rotation.z = Math.PI / 2; }
+  const bodi = E.box(motor, 0.3, 0.34, 1.05, bodiM, 0, 0.52, 0.02, 0.06); bodi.rotation.x = 0.06;
+  const garisMotor = E.box(motor, 0.325, 0.365, 1.075, new THREE.MeshBasicMaterial({ color: '#0e1a12', side: THREE.BackSide }), 0, 0.52, 0.02, 0.06, false); garisMotor.rotation.x = 0.06;
+  E.box(motor, 0.26, 0.09, 0.55, E.cat('#22202a', 0.9), 0, 0.74, 0.18, 0.03); // jok
+  const stang = E.cyl(motor, 0.025, 0.52, E.cat('#3a3e46', 0.6), 0, 0.92, -0.5, 8); stang.rotation.z = Math.PI / 2;
+  const leher = E.cyl(motor, 0.035, 0.5, bodiM, 0, 0.72, -0.5, 8); leher.rotation.x = 0.35;
+  E.bola(motor, 0.075, E.neon('#ffe8b0', 1.8, 0.6), 0, 0.8, -0.62); // lampu depan
+  E.halo(motor, '#ffd090', 0.7, 0, 0.8, -0.72, 0.4);
+  motor.visible = false;
 
   // ---------- set rumah kosong nomor 7 (x=-26) ----------
   const RM = -26;
@@ -240,8 +276,8 @@ export function bangun(E) {
 
   const teks = (g, t, x, y, u, warna) => { g.font = `bold ${u}px Judul, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = u * 0.2; g.strokeStyle = 'rgba(20,10,18,.92)'; g.strokeText(t, x, y); g.fillStyle = warna; g.fillText(t, x, y); };
   const subtitle = (g, s) => { const c = CAPTION.find(([a, b]) => s >= a && s < b); if (!c) return; const t = c[2];
-    let u = 54; g.font = `bold ${u}px Judul`; u = Math.min(u, u * 940 / g.measureText(t.replaceAll('*', '')).width); g.font = `bold ${u}px Judul`;
-    const bg = t.split('*'); let sorot = false; let x = 540 - g.measureText(bg.join('')).width / 2; const y = 1660;
+    let u = 64; g.font = `bold ${u}px Judul`; u = Math.min(u, u * 940 / g.measureText(t.replaceAll('*', '')).width); g.font = `bold ${u}px Judul`;
+    const bg = t.split('*'); let sorot = false; let x = 540 - g.measureText(bg.join('')).width / 2; const y = 1420; // area aman 26% dari bawah, di atas UI Shorts (Gemini)
     bg.forEach((b, k) => { if (k) sorot = !sorot; teks(g, b, x, y, u, sorot ? (t.startsWith('"') ? '#ffd23e' : '#ff5040') : '#ffffff'); g.font = `bold ${u}px Judul`; x += g.measureText(b).width; }); };
   const campur = (a, b, k) => a.map((p, i) => p.map((v, j) => v + (b[i][j] - v) * k));
   const TURUN = [[122, 455], [118, 535]], TUNJUK = [[160, 430], [232, 380]], ANGKAT = [[185, 380], [215, 250]], PEGANG = [[150, 420], [190, 470]];
@@ -266,7 +302,8 @@ export function bangun(E) {
     ? [0.25 + 0.65 * Math.abs(Math.sin(s * 7.3)), 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(s * 3.1))] : tertutup;
 
   return (s) => {
-    const diJembatan = s >= T.n04 && s < T.n04 + 12;
+    const kilasBalik = s >= 28.9 && s < 33.4; // cutaway pengakuan Ucup (Gemini)
+    const diJembatan = kilasBalik || (s >= T.n04 && s < T.n04 + 12);
     const diRumah = s >= T.n04 + 12 && s < T.n06;
     const cx = diJembatan ? JB : diRumah ? RM : 0;
     // Aturan bos: narasi = medium utuh (kamera mundur, tokoh tidak
@@ -280,28 +317,31 @@ export function bangun(E) {
       // [mulai, pos kamera, lihat, fov] BLOCKING: kamera di dalam kelompok,
       // sumbu diagonal >=30 derajat, foreground terpotong sengaja, tokoh
       // bertumpuk beda kedalaman, eyeline menyamping ke target.
-      [0, [-2.18, 1.5, 3.15], [0.12, 1.02, -0.3], 38],        // hook over-shoulder Rian kiri, helm mid, Laras belakang, Ucup kanan ngakak
-      [1.62, [-1.28, 1.52, 2.2], [0.62, 1.08, 0.3], 38],       // reverse bahu Laras -> Ucup ngakak, helm foreground bawah
-      [3.18, [1.88, 1.52, 2.75], [-0.48, 1.05, -0.15], 38],      // over-shoulder Ucup kanan -> helm + Laras menunjuk belakang
-      [5.5, [1.62, 1.52, 2.35], [-0.62, 1.12, 0.05], 38],       // dialog Laras reverse dari bahu Ucup, tatap helm
-      [6.66, [1.72, 2.18, 1.72], [-0.05, 0.95, -0.22], 38],      // insert POV Ucup: tangan masuk bawah frame mengusap helm
-      [8.64, [-1.32, 1.52, 2.25], [0.56, 1.12, 0.3], 38],       // dialog Ucup reverse bahu Laras
+      [0, [-1.95, 1.62, 3.6], [0.18, 1.0, -0.25], 40],        // hook wide bersih: helm utuh di meja, tidak tertutup kepala
+      [1.62, [-1.55, 1.55, 2.9], [0.58, 1.05, 0.25], 40],       // Ucup ngakak medium, helm di meja samping bukan foreground raksasa
+      [3.18, [2.45, 1.72, 3.45], [-0.28, 1.02, -0.18], 42],      // INSERT tetes helm + jari Laras menunjuk dari kiri
+      [5.5, [1.35, 1.55, 2.6], [-0.6, 1.1, 0.05], 40],       // dialog Laras medium reverse, foreground kecil di tepi
+      [6.66, [0.45, 2.35, 2.0], [0.05, 0.96, -0.2], 40],      // INSERT usap: helm besar tengah, tangan Ucup kontak dari kanan
+      [8.64, [-1.5, 1.55, 2.85], [0.56, 1.1, 0.3], 40],       // dialog Ucup medium, helm terlihat di meja kiri
       [10.38, [-2.25, 1.58, 3.05], [-0.15, 1.0, -0.25], 38],    // tukar: counter diagonal, Rian depan-kiri dorong, Ucup foreground kanan
       [12.74, [-1.8, 1.56, 2.05], [-0.3, 0.98, -0.22], 38],    // insert dua helm POV diagonal, bahu Rian foreground
-      [13.84, [3.35, 1.72, 4.6], [1.42, 1.0, -0.78], 40],     // Galih keluar counter berjalan MENDEKATI kamera menyusuri diagonal
-      [16.02, [-1.18, 1.58, 3.25], [0.95, 1.16, 0.02], 38],    // Galih angkat+balik, Laras/Rian lapis foreground kiri
-      [17.48, [2.38, 1.68, 2.4], [0.85, 1.34, 0.05], 36],     // telinga menempel profil 3/4, Ucup foreground bawah
-      [18.28, [2.32, 1.66, 3.65], [0.08, 1.08, -0.3], 40],    // Galih foreground kanan, reaksi Laras/Ucup bertumpuk mid
-      [21.76, [2.52, 1.68, 2.72], [0.92, 1.14, -0.02], 36],    // label diagonal, bahu Ucup foreground
-      [23.64, [2.28, 1.62, 2.38], [0.92, 1.14, -0.02], 36],    // label alamat terbaca push diagonal
-      [25.2, [-1.36, 1.52, 2.35], [0.56, 1.12, 0.3], 38],        // Ucup pucat reverse bahu Laras
-      [27.38, [-1.32, 1.52, 2.25], [0.56, 1.12, 0.3], 38],      // dialog Ucup pengakuan, eyeline turun ke helm foreground
-      [34.96, [JB + 1.28, 1.92, 3.65], [JB - 0.32, 1.05, -1.0], 40], // jembatan menyusuri pagar diagonal, tokoh berurutan kedalaman
-      [37.54, [JB - 1.32, 1.86, 3.15], [JB + 0.35, 1.45, -0.45], 38],// Ucup angkat helm, Galih foreground kiri terpotong
-      [39.82, [JB - 1.18, 1.96, 3.65], [JB + 0.5, 1.35, -2.6], 40],  // over-shoulder kelompok -> kunti ujung sumbu
-      [41.76, [JB + 1.18, 1.82, 0.78], [JB + 0.55, 1.42, -2.6], 38],// kuntilanak besar sisi pagar, kelompok tepi foreground
-      [43.9, [JB + 1.32, 1.76, 3.35], [JB - 1.02, 1.14, 0.5], 38],  // insert cengkeram Laras di lengan Rian dari samping
-      [45.4, [JB + 1.45, 2.18, -0.18], [JB - 0.78, 1.04, 0.28], 40], // sembunyi: kamera sisi kunti, kepala Ucup intip bahu Galih
+      [13.84, [2.9, 1.7, 4.3], [1.35, 1.0, -0.6], 42],     // Galih keluar counter mendekati kamera, tiang sudah keluar frame
+      [16.02, [-0.9, 1.6, 3.5], [0.9, 1.18, 0.02], 40],    // Galih angkat+balik helm di samping wajah, bukan menutupi
+      [17.48, [2.6, 1.66, 3.15], [0.8, 1.34, 0.05], 40],     // INSERT telinga menempel profil, helm samping kepala
+      [18.28, [2.45, 1.68, 3.9], [0.1, 1.06, -0.28], 42],    // reaksi kelompok medium-wide, helm di tangan Galih kanan
+      [21.76, [1.95, 1.42, 2.25], [0.72, 1.14, 0.22], 40],    // INSERT label dipegang: label besar tengah, wajah Galih tepi
+      [23.64, [1.85, 1.4, 2.05], [0.72, 1.14, 0.22], 40],    // INSERT label alamat terbaca penuh
+      [25.2, [-1.5, 1.55, 2.85], [0.56, 1.1, 0.3], 40],        // Ucup pucat medium
+      [27.38, [-1.5, 1.55, 2.85], [0.56, 1.1, 0.3], 40],      // dialog Ucup pengakuan mulai
+      [28.9, [JB + 2.7, 2.05, 3.7], [JB - 0.45, 1.35, -1.15], 44], // CUTAWAY kilas balik: motor di jembatan, kunti penumpang belakang
+      [31.6, [JB - 2.5, 1.95, 2.6], [JB - 0.4, 1.25, -1.3], 44], // kilas balik: jok belakang kosong, helm tertinggal di motor
+      [33.4, [-1.5, 1.55, 2.85], [0.56, 1.1, 0.3], 40],      // kembali Ucup menyelesaikan pengakuan
+      [34.96, [JB + 1.7, 2.05, 4.4], [JB - 0.3, 1.05, -1.2], 44], // jembatan wide establishing: bulan kabut pohon lampu terbaca
+      [37.54, [JB - 1.75, 1.8, 3.3], [JB + 0.42, 1.35, -0.45], 40],// Ucup angkat helm DI SAMPING kepala, tidak jadi topeng
+      [39.82, [JB - 1.45, 1.95, 4.1], [JB + 0.45, 1.3, -2.4], 42],  // over-shoulder kelompok -> kunti ujung sumbu, helm turun
+      [41.76, [JB + 1.55, 1.8, 0.35], [JB + 0.5, 1.38, -2.6], 40],// INSERT kuntilanak menunjuk gang: lengan terulur ke arah gang
+      [43.9, [JB + 1.5, 1.78, 3.7], [JB - 1.05, 1.12, 0.45], 42],  // cengkeram Laras medium, Rian utuh dalam frame
+      [45.4, [JB + 1.75, 2.0, 0.7], [JB - 0.8, 1.05, 0.25], 42], // sembunyi medium: Ucup intip bahu Galih, helm kecil bawah
       [46.82, [RM - 2.2, 1.8, 3.6], [RM + 0.2, 0.95, -1.6], 40],     // rumah pagar diagonal foreground
       [49.64, [RM + 2.1, 1.55, 2.9], [RM + 0.3, 0.85, -1.9], 40],
       [52.92, [RM + 1.95, 1.45, 2.2], [RM + 0.55, 0.68, -1.8], 40],
@@ -320,12 +360,14 @@ export function bangun(E) {
     kamera.pos = kamera.pos.map((v, i) => v + (kamera.lihat[i] - v) * dorong);
     const dekat = sh[3] <= 38;
     const cuaca = 'warkopHororTerang';
-    return { cuaca, kamera, fokus: dekat ? 2.6 : 5.0, lukis: (g) => subtitle(g, s),
+    return { cuaca, kamera, fokus: 3.6, lukis: // DOF lembut (Gemini)
+       (g) => subtitle(g, s),
       gerak: (c) => {
         bohlamW.forEach((g, i) => { g.rotation.z = Math.sin(s * 1.4 + i * 2.1) * 0.07 + kejut(s) * 0.02; g.rotation.x = Math.cos(s * 1.1 + i) * 0.04; });
         const warkop = !diJembatan && !diRumah;
         galih.grup.visible = true; laras.grup.visible = true; ucup.grup.visible = true;
-        rian.grup.visible = true; kunti.grup.visible = (diJembatan && s >= 39.5) || diRumah;
+        rian.grup.visible = true; kunti.grup.visible = kilasBalik || (diJembatan && s >= 39.5) || diRumah;
+        motor.visible = kilasBalik;
         // STATE HELM EKSKLUSIF (verdict bos): satu state pada satu waktu.
         // meja warkop (lepas) -> diusap -> digeser Rian -> diangkat Galih
         // dibalik -> DITARUH lagi di meja (lepas) -> dibawa Ucup jembatan
@@ -341,12 +383,12 @@ export function bangun(E) {
         let menangis = s < T.n05;
         const [hx, hy, hz] = jalur(s, [
           [0, 0.0, 1.02, -0.22], [16.02, 0.0, 1.02, -0.22],
-          [16.9, 0.85, 1.3, 0.02], [17.48, 0.85, 1.3, 0.02],
-          [17.9, 0.8, 1.46, 0.08], [18.28, 0.8, 1.46, 0.08],
-          [19.0, 0.92, 1.24, -0.02], [26.5, 0.92, 1.24, -0.02],
+          [16.9, 0.62, 1.28, 0.3], [17.48, 0.62, 1.28, 0.3], // helm di samping Galih, wajah bersih
+          [17.9, 0.66, 1.44, 0.34], [18.28, 0.66, 1.44, 0.34], // telinga menempel dari samping
+          [19.0, 0.8, 1.3, -0.08], [24.8, 0.8, 1.3, -0.08], [25.6, 0.0, 1.02, -0.22], [26.5, 0.0, 1.02, -0.22],
           [27.38, 0.0, 1.02, -0.22], [34.96, 0.0, 1.02, -0.22],
           [35.6, JB + 0.3, 1.28, -0.35], [37.54, JB + 0.3, 1.28, -0.35],
-          [38.4, JB + 0.3, 1.98, -0.4], [39.82, JB + 0.3, 1.98, -0.4],
+          [38.4, JB + 1.18, 1.95, -0.42], [39.82, JB + 1.18, 1.95, -0.42], // diangkat di samping kepala Ucup
           [40.6, JB - 0.28, 1.18, -0.32], [46.82, JB - 0.34, 1.06, -0.18],
           [47.6, RM + 0.55, 0.95, -1.45], [52.92, RM + 0.55, 0.95, -1.45],
           [54.28, RM + 0.18, 0.15, -2.15], [56.96, RM + 0.18, 0.15, -2.15],
@@ -362,8 +404,9 @@ export function bangun(E) {
         helm.rotation.z = menangis ? Math.sin(s * 9.1) * 0.02 : 0;
         helm.scale.setScalar(warkop ? 1.45 : 1.6);
         helm.visible = !(s >= T.n06);
+        if (kilasBalik) { helm.position.set(JB - 0.55, 1.52, -0.72); helm.rotation.set(0.15, 0.4, 0); helm.scale.setScalar(1.35); } // helm tertinggal di jok motor
         labelInsert.visible = s >= 21.76 && s < 25.2;
-        labelInsert.position.set(hx, hy - 0.08, hz + 0.58);
+        labelInsert.position.set(hx + 0.18, hy - 0.02, hz + 0.5); labelInsert.rotation.y = 0.45;
         labelInsert.rotation.x = -0.18;
         // helm Rian kering: digeser masuk berdampingan, lalu diambil lagi
         const masukR = M(10.9, 12.74, s) * (1 - M(16.5, 17.8, s));
@@ -372,7 +415,7 @@ export function bangun(E) {
         helmRian.rotation.y = 0.5; helmRian.scale.setScalar(1.45);
         genangan.position.set(hx, (diJembatan ? 0.66 : diRumah ? 0.015 : 0.885), hz + 0.15);
         genangan.scale.setScalar(1.25 + Math.sin(s * 3.4) * 0.14);
-        genangan.visible = menangis && ((warkop && s < 16.02) || (diRumah && s >= 54.28));
+        genangan.visible = !kilasBalik && menangis && ((warkop && s < 16.02) || (diRumah && s >= 54.28));
         tetes.forEach((d, i) => {
           const f = ((s * 1.5 + i / 7) % 1);
           d.visible = menangis;
@@ -414,6 +457,19 @@ export function bangun(E) {
             gerak: { ...idle(s, 0),
               lenganKiri: campur(TURUN, [[150, 430], [205, 408]], pegangK),
               mulut: tertutup } });
+        } else if (kilasBalik) {
+          // kilas balik: Ucup di motor, kunti penumpang belakang lalu hilang,
+          // helm tertinggal di jok. Galih/Laras/Rian tidak ada di ingatan ini.
+          galih.grup.visible = false; laras.grup.visible = false; rian.grup.visible = false;
+          const hilangK = M(30.9, 31.6, s);
+          ucup.set({ pos: [JB - 0.82, 1.02, -1.32], s, wajah: s < 30.9 ? 'datar' : 'kaget',
+            lihat: s < 30.9 ? [0, 2] : [14, 4],
+            gerak: { ...idle(s, 6.5), duduk: 1, mulut: tertutup } });
+          kunti.set({ pos: [JB - 0.3, 0.82 + Math.sin(s * 1.6) * 0.05, -0.78], s,
+            wajah: 'menatap', miring: 0.1, lihat: [0, 4],
+            gerak: { melayang: 1, goyang: s * 0.7, mulut: tertutup } });
+          kunti.grup.visible = hilangK < 1;
+          kunti.grup.position.y += hilangK * 0.5;
         } else if (diJembatan) {
           const angkatK = M(37.54, 38.4, s) * (1 - M(39.82, 40.6, s));
           const sembunyiK = M(43.9, 45.4, s); const mundurK = M(40.6, 41.76, s);
@@ -434,9 +490,10 @@ export function bangun(E) {
           rian.set({ pos: [JB - 1.38, 0.64, 0.25], s, wajah: s < 41.76 ? 'curiga' : 'panik',
             lihat: [14, -6], gerak: { ...idle(s, 2.6), mulut: tertutup } });
           kunti.set({ pos: [JB + 0.55 + Math.sin(s * 0.8) * 0.06, 0.92 + Math.sin(s * 1.6) * 0.07, -2.6], s,
-            wajah: 'menatap', miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: [-8, 6],
+            wajah: 'menatap', kanan: s >= 41.76 ? 'tunjuk' : undefined, miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: [-8, 6],
             gerak: { melayang: 1, goyang: s,
-              lenganKanan: campur(TURUN, [[160, 430], [235 + Math.sin(s * 2.6) * 14, 372]], M(41.76, 42.4, s)),
+              lenganKanan: campur(TURUN, [[170, 415], [262 + Math.sin(s * 2.6) * 10, 348]], M(41.76, 42.3, s)), // menunjuk gang tegas terulur
+              lenganKiri: campur(TURUN, [[150, 440], [120, 470]], M(41.76, 42.3, s)),
               mulut: tertutup } });
         } else if (diRumah) {
           const letakK = M(T.n04 + 14.5, T.n04 + 17.5, s);
