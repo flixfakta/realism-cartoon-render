@@ -199,7 +199,7 @@ export function bangun(E) {
   const JB = 26;
   const beton = E.std({ color: '#5a5e6a', roughness: 1 }), besi = new THREE.MeshBasicMaterial({ color: '#171a20' }) // flat cel: nol specular, glitch dotted mati; // tanpa bump: sparkle dotted glitch di rail hilang (Gemini 00:35/00:40)
   E.box(null, 3.2, 0.18, 16, beton, JB, 0.55, -4, 0.02);
-  for (let i = 0; i < 13; i++) E.box(null, 3.16, 0.02, 0.09, E.cat(i % 2 ? '#4a4e58' : '#62666e', 0.9), JB, 0.65, 1.6 - i * 1.05, 0.005);
+  // garis papan dek dibuang: aliasing dotted putih di kejauhan (glitch Gemini)
   for (const sx of [-1.05, 1.05]) E.box(null, 0.1, 0.025, 15.6, E.std({ color: '#8a7a4a', roughness: 1 }), JB + sx, 0.655, -4, 0.005);
   for (const sx of [-1.5, 1.5]) {
     E.box(null, 0.12, 0.12, 16, besi, JB + sx, 1.5, -4, 0.02);
