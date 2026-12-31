@@ -223,7 +223,22 @@ export function bangun(E) {
     bg.forEach((b, k) => { if (k) sorot = !sorot; teks(g, b, x, y, u, sorot ? '#ffb020' : '#ffffff'); g.font = `bold ${u}px Judul`; x += g.measureText(b).width; }); };
   const campur = (a, b, k) => a.map((p, i) => p.map((v, j) => v + (b[i][j] - v) * k));
   const TURUN = [[122, 455], [118, 535]], TUNJUK = [[160, 430], [232, 380]], ANGKAT = [[185, 380], [215, 250]], PEGANG = [[150, 420], [190, 470]];
-  const idle = (s, f) => ({ napas: 0.5 + 0.5 * Math.sin(s * 1.9 + f), kedip: (s + f) % 4.7 < 0.18 ? Math.sin(((s + f) % 4.7) / 0.18 * Math.PI) * 0.95 : 0, condong: Math.sin(s * 0.83 + f) * 3 });
+  // GERAK HIDUP (verdict bos 31 Des malam: animasi diem beda referensi).
+  // Audit: near-still 97,5% vs hikarsa 5,6%. Idle lama condong 3px/napas
+  // 3px di kartu 512 tak terbaca di HP; kamera diam per klip 17 dtk.
+  // Sekarang: condong/kepala/napas besar terbaca, kejut reaksi di kata
+  // bukti, tatapan berpindah antar subjek, kamera push-in terus.
+  const KEJUT = [0.66, 3.62, 5.92, 11.04, 14.92, 23.64, 26.96, 32.44, 38.82, 41.76, 43.9, 45.4, 50.0, 57.66, 61.32, 71.4];
+  const kejut = (s) => { let v = 0; for (const tp of KEJUT) { const d = s - tp; if (d >= 0 && d < 0.6) v = Math.max(v, Math.exp(-d * 6.5) * Math.cos(d * 20)); } return v; };
+  const idle = (s, f) => { const napas = 0.5 + 0.5 * Math.sin(s * 1.9 + f), kj = kejut(s);
+    return { napas, kedip: (s + f * 1.7) % 3.9 < 0.2 ? Math.sin(((s + f * 1.7) % 3.9) / 0.2 * Math.PI) * 0.95 : 0,
+      condong: Math.sin(s * 0.83 + f) * 7.5 + Math.sin(s * 1.71 + f * 2) * 2.5 - kj * 6,
+      kepalaGeser: [Math.sin(s * 1.15 + f * 1.4) * 7 + kj * 3, napas * 5 - kj * 5] }; };
+  // tatapan hidup: sasaran berganti tiap frasa (helm<->lawan bicara<->bahaya),
+  // perpindahan 0,35 dtk ease, bukan diam menatap kamera
+  const tatap = (s, f, sasaran) => { const per = 2.3, i = Math.floor((s + f) / per), k = Math.min(1, Math.max(0, ((s + f) % per) / 0.35));
+    const e = k * k * (3 - 2 * k), a = sasaran[i % sasaran.length], b = sasaran[(i + 1) % sasaran.length];
+    return [a[0] + (b[0] - a[0]) * e + Math.sin(s * 2.3 + f) * 1.5, a[1] + (b[1] - a[1]) * e]; };
   const tertutup = [0, 0.5];
   const lipsync = (s, a, b) => s >= a && s < b
     ? [0.25 + 0.65 * Math.abs(Math.sin(s * 7.3)), 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(s * 3.1))] : tertutup;
@@ -247,10 +262,19 @@ export function bangun(E) {
       : diJembatan ? { pos: [cx, 1.95, 7.3], lihat: [cx, 0.98, -0.9], fov: 40 }
       : diRumah ? { pos: [cx, 1.8, 5.9], lihat: [cx, 0.92, -1.1], fov: 40 }
       : { pos: [0, 1.88, 6.5], lihat: [0, 0.98, -0.7], fov: 40 };
+    // kamera tidak pernah diam: push-in nyata sepanjang shot (subjek
+    // membesar antar frasa seperti referensi) + sway napas halus.
+    const BATAS = [0, T.f01, T.n02, T.m01, T.n03, T.m02, T.n04, T.m03, T.n05, T.f02, T.n06, T.m04, T.n07, T.akhir];
+    let sa = 0, sb = T.akhir; for (let i = 0; i < BATAS.length - 1; i++) if (s >= BATAS[i] && s < BATAS[i + 1]) { sa = BATAS[i]; sb = BATAS[i + 1]; }
+    const kk = Math.min(1, Math.max(0, (s - sa) / Math.max(0.5, sb - sa)));
+    const dorong = (dekat ? 0.07 : 0.11) * (kk * kk * (3 - 2 * kk) * 0.6 + kk * 0.4);
+    kamera.pos = kamera.pos.map((v, i) => v + (kamera.lihat[i] - v) * dorong);
+    kamera.pos[0] += Math.sin(s * 0.9) * 0.035; kamera.pos[1] += Math.sin(s * 1.27 + 1) * 0.022;
+    kamera.lihat = [...kamera.lihat]; kamera.lihat[0] += Math.sin(s * 0.62) * 0.03;
     const cuaca = 'warkopHororTerang';
     return { cuaca, kamera, fokus: dekat ? 2.6 : 5.0, lukis: (g) => subtitle(g, s),
       gerak: (c) => {
-        bohlamW.forEach((g, i) => { g.rotation.z = Math.sin(s * 1.4 + i * 2.1) * 0.03; });
+        bohlamW.forEach((g, i) => { g.rotation.z = Math.sin(s * 1.4 + i * 2.1) * 0.07 + kejut(s) * 0.02; g.rotation.x = Math.cos(s * 1.1 + i) * 0.04; });
         const warkop = !diJembatan && !diRumah;
         galih.grup.visible = true; laras.grup.visible = true; ucup.grup.visible = true;
         rian.grup.visible = warkop; kunti.grup.visible = diJembatan || diRumah;
@@ -283,12 +307,12 @@ export function bangun(E) {
           }
         }
         if (s >= T.n06) { menangis = false; }
-        helm.position.set(hx, hy, hz); helm.rotation.y = putar; helm.rotation.x = miringX; helm.scale.setScalar(warkop ? 1.32 : 1.6);
+        helm.position.set(hx, hy + (menangis ? Math.abs(Math.sin(s * 7.3)) * 0.006 : 0), hz); helm.rotation.y = putar; helm.rotation.x = miringX; helm.rotation.z = menangis ? Math.sin(s * 9.1) * 0.02 : 0; helm.scale.setScalar(warkop ? 1.32 : 1.6);
         helm.visible = !(s >= T.n06);
         genangan.position.set(hx, (diJembatan ? 0.66 : diRumah ? 0.015 : 0.885), hz + 0.15);
-        genangan.visible = menangis && ((warkop && s < T.n03 + 10) || (diRumah && s >= T.n04 + 17.5));
+        genangan.scale.setScalar(1 + Math.sin(s * 3.4) * 0.12); genangan.visible = menangis && ((warkop && s < T.n03 + 10) || (diRumah && s >= T.n04 + 17.5));
         tetes.forEach((d, i) => {
-          const f = ((s * 0.9 + i / 7) % 1);
+          const f = ((s * 1.5 + i / 7) % 1);
           d.visible = menangis;
           d.position.set(Math.sin(i * 2.4) * 0.16, -0.08 - f * 0.34, Math.cos(i * 2.4) * 0.17);
           d.material.opacity = 0.85 * (1 - f * 0.5);
@@ -297,48 +321,55 @@ export function bangun(E) {
         if (warkop && s < T.n04) {
           // hook: Ucup ngakak, Laras menunjuk helm, Galih belakang, Rian samping
           const tunjukK = M(T.n01 + 1.2, T.n01 + 1.7, s);
-          ucup.set({ pos: [0.2, 0, 0.34], s, wajah: s < T.m02 ? 'ngakak' : 'panik', kanan: 'tunjuk',
-            gerak: { ...idle(s, 6.5), duduk: 1, lenganKanan: campur(TURUN, [[150, 430], [196, 452]], M(T.n02 + 0.2, T.n02 + 0.7, s) * (1 - M(T.m01 + 0.4, T.m01 + 1.0, s))), mulut: lipsync(s, T.m01, T.n03) } });
+          ucup.set({ pos: [0.2, 0, 0.34], s, wajah: s < 14.92 ? 'ngakak' : s < 23.64 ? 'kaget' : 'panik', kanan: 'tunjuk', lihat: tatap(s, 0.4, [[-12, 8], [10, 2], [-14, 10], [0, -6]]),
+            gerak: { ...idle(s, 6.5), duduk: 1, lenganKanan: campur(TURUN, [[150 + Math.sin(s * 7.5) * 16, 430], [196 + Math.sin(s * 7.5) * 34, 452 + Math.cos(s * 7.5) * 10]], M(T.n02 + 0.2, T.n02 + 0.7, s) * (1 - M(T.m01 + 0.4, T.m01 + 1.0, s))), mulut: lipsync(s, T.m01, T.n03) } });
           if (s >= T.m02) ucup.set({ pos: [0.2, 0, 0.34], s, wajah: 'panik', lihat: [-6, 6],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m02, T.n04) } });
-          laras.set({ pos: [-0.52, 0, 0.34], s, wajah: s < T.n03 ? 'panik' : 'curiga', kanan: 'tunjuk', lihat: [14, 4],
-            gerak: { ...idle(s, 1.3), duduk: 1, lenganKanan: campur(TURUN, TUNJUK, tunjukK * (1 - M(T.n03, T.n03 + 1, s))), mulut: lipsync(s, T.f01, T.n02) } });
-          rian.set({ pos: [-0.94, 0, 0.34], s, wajah: 'datar', kanan: 'tunjuk', lihat: [16, 4],
-            gerak: { ...idle(s, 2.6), duduk: 1, lenganKanan: campur(TURUN, [[150, 430], [205, 455]], M(T.n03 + 0.8, T.n03 + 1.6, s) * (1 - M(T.n03 + 8.2, T.n03 + 9.2, s))), mulut: tertutup } });
-          galih.set({ pos: [0.98, 0, -1.28], s, wajah: s < T.n03 + 10 ? 'bingung' : 'panik', kanan: 'pegang', lihat: [8, 6],
+          laras.set({ pos: [-0.52, 0, 0.34], s, wajah: s < T.n03 ? 'panik' : s < 14.92 ? 'curiga' : 'panik', kanan: 'tunjuk', lihat: tatap(s, 1.1, [[14, 6], [16, 10], [4, 0], [14, 8]]),
+            gerak: { ...idle(s, 1.3), duduk: 1, lenganKanan: campur(TURUN, [[160, 430], [232 + Math.sin(s * 5.2) * 13, 380 + Math.cos(s * 5.2) * 9]], tunjukK * (1 - M(T.n03, T.n03 + 1, s))), mulut: lipsync(s, T.f01, T.n02) } });
+          rian.set({ pos: [-0.94, 0, 0.34], s, wajah: s < 13.2 ? 'datar' : s < 21.76 ? 'curiga' : 'waspada', kanan: 'tunjuk', lihat: tatap(s, 2.2, [[16, 6], [18, 10], [8, 2], [16, 8]]),
+            gerak: { ...idle(s, 2.6), duduk: 1, lenganKanan: campur(TURUN, [[150, 430], [205 + Math.sin(s * 3.1) * 22, 455]], M(T.n03 + 0.8, T.n03 + 1.6, s) * (1 - M(T.n03 + 8.2, T.n03 + 9.2, s))), mulut: tertutup } });
+          galih.set({ pos: [0.98, 0, -1.28], s, wajah: s < 14.92 ? 'bingung' : s < 23.64 ? 'waspada' : 'panik', kanan: 'pegang', lihat: tatap(s, 3.3, [[-10, 8], [-14, 4], [-6, 10], [0, 0]]),
             gerak: { ...idle(s, 0), lenganKanan: campur(TURUN, [[160, 420], [215, 430]], M(T.n03 + 10.2, T.n03 + 11.2, s) * (1 - M(T.m02 - 1.2, T.m02 - 0.2, s))), mulut: tertutup } });
         } else if (diJembatan) {
           const angkatK = M(T.n04 + 2, T.n04 + 3.2, s);
-          ucup.set({ pos: [JB - 0.35, 0.64, -0.6], s, wajah: 'panik', kanan: 'tunjuk', lihat: [10, -8],
+          ucup.set({ pos: [JB - 0.35, 0.64, -0.6], s, wajah: s < 41.76 ? 'panik' : 'ngeri', kanan: 'tunjuk', lihat: tatap(s, 0.4, [[10, -6], [14, -10], [4, 6], [12, -8]]),
             gerak: { ...idle(s, 6.5), lenganKanan: campur(PEGANG, ANGKAT, angkatK), mulut: tertutup } });
-          galih.set({ pos: [JB - 1.05, 0.64, -0.2], s, wajah: 'panik', kanan: 'turun', lihat: [12, -4],
+          galih.set({ pos: [JB - 1.05, 0.64, -0.2], s, wajah: s < 41.76 ? 'waspada' : 'panik', kanan: 'turun', lihat: tatap(s, 3.3, [[12, -4], [14, -8], [6, 4], [12, -6]]),
             gerak: { ...idle(s, 0), mulut: tertutup } });
-          laras.set({ pos: [JB + 0.95, 0.64, -0.1], s, wajah: 'panik', kiri: 'pegang', lihat: [-10, -4],
+          laras.set({ pos: [JB + 0.95, 0.64, -0.1], s, wajah: s < 43.9 ? 'panik' : 'ngeri', kiri: 'pegang', lihat: tatap(s, 1.1, [[-12, -4], [-14, -8], [-4, 6], [-12, -6]]),
             gerak: { ...idle(s, 1.3), mulut: tertutup } });
-          kunti.set({ pos: [JB + 0.8, 1.0, -3.3], s, wajah: 'menatap', kanan: 'tunjuk', miring: 0.14, lihat: [-8, 4],
-            gerak: { melayang: 1, goyang: s, lenganKanan: campur(TURUN, TUNJUK, M(T.n04 + 7, T.n04 + 8, s)), mulut: tertutup } });
+          kunti.set({ pos: [JB + 0.8 + Math.sin(s * 0.8) * 0.08, 1.0 + Math.sin(s * 1.6) * 0.07, -3.3], s, wajah: 'menatap', kanan: 'tunjuk', miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: tatap(s, 4.4, [[-8, 4], [-12, 8], [0, 10], [-8, 6]]),
+            gerak: { melayang: 1, goyang: s, lenganKanan: campur(TURUN, [[160, 430], [232 + Math.sin(s * 2.6) * 16, 380]], M(T.n04 + 7, T.n04 + 8, s)), mulut: tertutup } });
         } else if (diRumah) {
           const letakK = M(T.n04 + 14.5, T.n04 + 17.5, s);
           const lepasK = M(T.n04 + 17.8, T.n04 + 18.8, s);
           ucup.set({ pos: [RM + 0.88 + lepasK * 0.12, -0.2 * (M(T.n04 + 14, T.n04 + 15.5, s) * (1 - M(T.n04 + 18.2, T.n04 + 19.4, s))), -1.45 + lepasK * 0.2], s, wajah: s < T.n05 ? 'panik' : 'lega', kanan: 'pegang', lihat: [-8, 8],
             gerak: { ...idle(s, 6.5), jongkok: M(T.n04 + 14, T.n04 + 15.5, s) * (1 - M(T.n04 + 18.2, T.n04 + 19.4, s)), lenganKanan: campur(campur(PEGANG, [[170, 480], [150, 560]], letakK), TURUN, lepasK), mulut: lipsync(s, T.m03, T.n05) } });
-          galih.set({ pos: [RM - 0.85, 0, -1.35], s, wajah: 'panik', lihat: [10, 2],
+          galih.set({ pos: [RM - 0.85, 0, -1.35], s, wajah: s < T.n05 ? 'panik' : 'lega', lihat: tatap(s, 3.3, [[12, 4], [14, 8], [6, 0], [12, 6]]),
             gerak: { ...idle(s, 0), mulut: tertutup } });
-          laras.set({ pos: [RM - 1.45, 0, -1.1], s, wajah: 'panik', kiri: 'pegang', lihat: [12, 0],
+          laras.set({ pos: [RM - 1.45, 0, -1.1], s, wajah: s < T.n05 ? 'panik' : 'lega', kiri: 'pegang', lihat: tatap(s, 1.1, [[14, 4], [16, 8], [8, 0], [14, 6]]),
             gerak: { ...idle(s, 1.3), mulut: tertutup } });
-          kunti.set({ pos: [RM + 0.1, s < T.n05 ? 0.5 : 0.35, -3.35], s, wajah: s < T.n05 ? 'menatap' : 'senyumSeram', miring: 0.12, lihat: [0, 4],
+          kunti.set({ pos: [RM + 0.1 + Math.sin(s * 0.7) * 0.06, (s < T.n05 ? 0.5 : 0.35) + Math.sin(s * 1.5) * 0.06, -3.35], s, wajah: s < T.n05 ? 'menatap' : 'senyumSeram', miring: 0.12 + Math.sin(s * 1.2) * 0.08, lihat: tatap(s, 4.4, [[0, 6], [-6, 10], [6, 8], [0, 6]]),
             gerak: { melayang: 1, goyang: s * 0.7, lenganKanan: campur(TURUN, PEGANG, M(T.n05 + 1, T.n05 + 2.2, s)), mulut: lipsync(s, T.f02, T.n06) } });
         } else {
           // kembali warkop: bangku kering, Ucup seruput kopi humor penutup
-          ucup.set({ pos: [0.2, 0, 0.34], s, wajah: s < T.m04 ? 'lega' : 'sokYakin', kanan: 'seruput',
+          ucup.set({ pos: [0.2, 0, 0.34], s, wajah: s < T.m04 ? 'lega' : 'sokYakin', kanan: 'seruput', lihat: tatap(s, 0.4, [[-8, 4], [0, -4], [-10, 6], [6, 0]]),
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m04, T.n07) } });
-          laras.set({ pos: [-0.52, 0, 0.34], s, wajah: 'lega', kanan: 'pegang',
+          laras.set({ pos: [-0.52, 0, 0.34], s, wajah: 'lega', kanan: 'pegang', lihat: tatap(s, 1.1, [[12, 4], [4, 8], [14, 6], [0, 0]]),
             gerak: { ...idle(s, 1.3), duduk: 1, mulut: tertutup } });
-          rian.set({ pos: [-0.94, 0, 0.34], s, wajah: 'datar',
+          rian.set({ pos: [-0.94, 0, 0.34], s, wajah: s < T.m04 ? 'datar' : 'tawa', lihat: tatap(s, 2.2, [[14, 4], [6, 8], [16, 6], [0, 0]]),
             gerak: { ...idle(s, 2.6), duduk: 1, mulut: tertutup } });
-          galih.set({ pos: [0.98, 0, -1.28], s, wajah: 'senyum', kanan: 'pegang',
+          galih.set({ pos: [0.98, 0, -1.28], s, wajah: s < T.n07 ? 'senyum' : 'sokYakin', kanan: 'pegang', lihat: tatap(s, 3.3, [[-10, 4], [-4, 8], [0, 0], [-12, 6]]),
             gerak: { ...idle(s, 0), mulut: tertutup } });
         }
+        // napas skala badan: bob + miring halus tiap tokoh beda fase,
+        // kaki tetap di bangku/tanah (amplitudo kecil, bukan melompat)
+        [[galih, 0], [laras, 1.3], [rian, 2.6], [ucup, 6.5]].forEach(([tokoh, f]) => {
+          if (!tokoh.grup.visible) return;
+          tokoh.grup.position.y += (0.5 + 0.5 * Math.sin(s * 1.9 + f)) * 0.018 + Math.max(0, kejut(s)) * 0.012;
+          tokoh.grup.rotation.z = Math.sin(s * 0.83 + f) * 0.014;
+        });
       } };
   };
 }
