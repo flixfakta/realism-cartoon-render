@@ -6,24 +6,22 @@ export const durasi = 82;
 // batas klip (detik) hasil rakit VO; diperbarui dari timing terukur
 const T = { n01: 0, f01: 5.5, n02: 6.66, m01: 8.64, n03: 10.38, m02: 27.38, n04: 34.96, m03: 54.28, n05: 56.96, f02: 63.26, n06: 64.94, m04: 73.64, n07: 77.35, akhir: 81.35 };
 const CAPTION = [
-  [T.n01, T.n01 + 2.2, 'HELM UCUP *MENANGIS*'],
-  [T.n01 + 2.2, T.f01, 'UCUPNYA MALAH *NGAKAK*'],
-  [T.f01, T.n02, '"ITU SUARA *NANGIS*!"'],
-  [T.n02, T.m01, 'UCUP *MENGUSAP* HELMNYA'],
-  [T.m01, T.n03, '"HELMKU LAGI LATIHAN *DRAMA*"'],
-  [T.n03, T.n03 + 5, 'RIAN *MENUKAR* HELM UCUP'],
-  [T.n03 + 5, T.n03 + 10, 'HELM UCUP TETAP *MENETES*'],
-  [T.n03 + 10, T.m02, 'LABEL: SARI, GANG KENANGA *NOMOR TUJUH*'],
-  [T.m02, T.n04, '"DI TENGAH JEMBATAN, DIA *HILANG*"'],
-  [T.n04, T.n04 + 6, 'TANGISNYA MAKIN *KERAS*'],
-  [T.n04 + 6, T.n04 + 12, 'KUNTILANAK *MENUNJUK* GANG GELAP'],
-  [T.n04 + 12, T.m03, 'UCUP *MELETAKKAN* HELM DI PAGAR'],
-  [T.m03, T.n05, '"SAYA ANTAR SAMPAI *RUMAH*"'],
-  [T.n05, T.f02, 'KUNTILANAK *MENGAMBIL* HELMNYA'],
-  [T.f02, T.n06, '"TERIMA *KASIH*"'],
-  [T.n06, T.m04, 'DIA MENUNGGU HELMNYA *DIANTAR PULANG*'],
-  [T.m04, T.n07, '"ALAMATNYA SAYA TANYA *DULU*"'],
-  [T.n07, T.akhir, 'KAMU *ANTAR* ATAU TINGGAL?'],
+  [0, 1.62, 'Helm Ucup *menangis*'], [1.62, 3.18, 'Ucupnya malah ngakak'],
+  [3.18, 5.5, 'Laras menunjuk tetesannya'], [5.5, 6.66, '"Itu suara *nangis*!"'],
+  [6.66, 8.64, 'Ucup mengusap helmnya'], [8.64, 10.38, '"Helmku lagi latihan drama"'],
+  [10.38, 12.74, 'Rian menukar helmnya'], [12.74, 13.84, 'Helm Rian kering'],
+  [13.84, 16.02, 'Helm Ucup tetap *menetes*'], [16.02, 17.48, 'Aku membalik helm itu'],
+  [17.48, 18.28, 'menempelkan telinga'], [18.28, 21.76, 'Tangisnya mengikuti helmnya'],
+  [21.76, 23.64, 'Di lapisan dalamnya'], [23.64, 25.2, 'Sari, Gang Kenanga nomor tujuh'],
+  [25.2, 27.38, 'Wajah Ucup langsung pucat'], [27.38, 30.74, '"Kemarin dia penumpangku"'],
+  [30.74, 34.96, '"Di jembatan dia hilang"'], [34.96, 37.54, 'Kami membawa helm itu'],
+  [37.54, 39.82, 'Tangisnya makin keras'], [39.82, 41.76, 'Di ujung jembatan'],
+  [41.76, 43.9, '*Kuntilanak* menunjuk gang gelap'], [43.9, 45.4, 'Laras mencengkeram lengan Rian'],
+  [45.4, 46.82, 'Ucup bersembunyi di belakangku'], [46.82, 49.64, 'mengikuti arah jarinya'],
+  [49.64, 52.92, 'rumah kosong nomor tujuh'], [52.92, T.m03, 'Ucup meletakkan helmnya'],
+  [T.m03, T.n05, '"Saya antar sampai rumah"'], [T.n05, T.f02, 'Kuntilanak mengambil helmnya'],
+  [T.f02, T.n06, '"Terima kasih"'], [T.n06, T.m04, 'menunggu helmnya diantar pulang'],
+  [T.m04, T.n07, '"Alamatnya saya tanya dulu"'], [T.n07, T.akhir, 'Kamu antar atau tinggal?'],
 ];
 export function bangun(E) {
   const M = E.mulus, THREE = E.THREE;
@@ -32,7 +30,7 @@ export function bangun(E) {
   const rian = E.karakter({ rambut: 'keriting', warnaRambut: '#241a16', baju: '#3a6a8a', kulit: '#a86a42', celana: '#3a3a42', sepatu: '#22202a', tinggi: 1.85 });
   const laras = E.karakter({ rambut: 'kuncir', warnaRambut: '#2a1c16', baju: '#e8a83c', hoodie: '#d1942e', tasSelempang: true, kulit: '#c98a5a', celana: '#40587e', sepatu: '#e8e2d4', tinggi: 1.78, gelas: true });
   const ucup = E.karakter({ rambut: 'jambul', warnaRambut: '#241a16', gigiRenggang: true, baju: '#2a7a4a', jaket: '#1f5c38', dalaman: '#f06828', celana: '#7a6a48', celanaPendek: true, sandal: true, kulit: '#bd7f50', tinggi: 1.8 });
-  const kunti = E.karakter({ hantu: 'kuntilanak', tinggi: 1.9, tepi: '#4a7a86' });
+  const kunti = E.karakter({ hantu: 'kuntilanak', tinggi: 2.25, tepi: '#4a7a86' });
 
 
   // ---------- interior warkop (revisi verdict bos: kumpul di DALAM) ----------
@@ -62,9 +60,9 @@ export function bangun(E) {
   // rak dinding + toples/kaleng di belakang Galih
   for (const y of [1.55, 1.95]) {
     E.box(null, 2.6, 0.045, 0.3, kayuMeja, 0.1, y, -2.48, 0.008);
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 5; i++) {
       const c = pilihW(['#6a3418', '#a8843c', '#44543a', '#6a2a20', '#8a6a34', '#36444e'], i + (y > 1.7 ? 3 : 0));
-      const h = 0.2 + ((i * 37) % 10) / 130, x = -0.95 + i * 0.265;
+      const h = 0.2 + ((i * 37) % 10) / 130, x = -0.85 + i * 0.48;
       const isi = E.cyl(null, 0.058, h, E.std({ color: c, roughness: 0.7 }), x, y + 0.025 + h / 2, -2.48, 14);
       const kacaT = E.cyl(null, 0.066, h + 0.045, E.std({ color: '#cfe0e4', roughness: 0.08, transparent: true, opacity: 0.13 }), x, y + 0.025 + (h + 0.045) / 2, -2.48, 14);
       E.tembus.push(kacaT);
@@ -159,10 +157,28 @@ export function bangun(E) {
     E.std({ map: E.kanvas(256, 112, (g) => { g.fillStyle = '#f4ecd8'; g.fillRect(0, 0, 256, 112); g.fillStyle = '#3a2c1c'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.fillText('SARI', 128, 46); g.font = 'bold 30px sans-serif'; g.fillText('Gg. Kenanga No.7', 128, 88); }), roughness: 0.9 }), 0, -0.02, -0.2, false);
   label.rotation.y = Math.PI;
   const tetes = [];
-  for (let i = 0; i < 7; i++) { const d = E.bola(helm, 0.02, E.std({ color: '#bfe4f4', roughness: 0.05, transparent: true, opacity: 0.85 }), 0, 0, 0); d.scale.y = 1.7; E.tembus.push(d); tetes.push(d); }
+  for (let i = 0; i < 7; i++) { const d = E.bola(helm, 0.011, E.std({ color: '#8fcbe8', roughness: 0.05, transparent: true, opacity: 0.55 }), 0, 0, 0); d.scale.y = 1.7; E.tembus.push(d); tetes.push(d); }
   const genangan = E.add(null, new THREE.CircleGeometry(0.3, 24),
     E.std({ color: '#7ab8d4', roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.6 }), 0, 0.015, 0, false);
   genangan.rotation.x = -Math.PI / 2; E.tembus.push(genangan);
+
+
+
+  const labelInsert = E.add(null, new THREE.PlaneGeometry(0.42, 0.19),
+    E.std({ map: E.kanvas(512, 232, (g) => { g.fillStyle = '#f4ecd8'; g.fillRect(0, 0, 512, 232);
+      g.strokeStyle = '#8a6a44'; g.lineWidth = 8; g.strokeRect(10, 10, 492, 212);
+      g.fillStyle = '#3a2c1c'; g.textAlign = 'center';
+      g.font = 'bold 92px sans-serif'; g.fillText('SARI', 256, 104);
+      g.font = 'bold 56px sans-serif'; g.fillText('Gg. Kenanga No.7', 256, 188); }),
+      roughness: 0.9, emissive: '#ffffff', emissiveIntensity: 0.12 }), 0, 0, 0, false);
+  labelInsert.visible = false;
+  // helm Rian (biru, kering) untuk uji tukar: berdampingan dengan helm Ucup
+  const helmRian = E.grup(null, 0, 0, 0);
+  const cangkangR = E.add(helmRian, new THREE.SphereGeometry(0.21, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62),
+    E.std({ color: '#3a5a8a', roughness: 0.3, metalness: 0.15 }), 0, 0, 0);
+  cangkangR.scale.set(1, 0.92, 1.12);
+  E.cyl(helmRian, 0.205, 0.035, E.cat('#2a2a30', 0.6), 0, -0.055, 0, 24).scale.z = 1.12;
+  helmRian.visible = false;
 
   // ---------- set jembatan (x=26) ----------
   const JB = 26;
@@ -218,9 +234,9 @@ export function bangun(E) {
 
   const teks = (g, t, x, y, u, warna) => { g.font = `bold ${u}px Judul, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = u * 0.2; g.strokeStyle = 'rgba(20,10,18,.92)'; g.strokeText(t, x, y); g.fillStyle = warna; g.fillText(t, x, y); };
   const subtitle = (g, s) => { const c = CAPTION.find(([a, b]) => s >= a && s < b); if (!c) return; const t = c[2];
-    let u = 66; g.font = `bold ${u}px Judul`; u = Math.min(u, u * 940 / g.measureText(t.replaceAll('*', '')).width); g.font = `bold ${u}px Judul`;
+    let u = 54; g.font = `bold ${u}px Judul`; u = Math.min(u, u * 940 / g.measureText(t.replaceAll('*', '')).width); g.font = `bold ${u}px Judul`;
     const bg = t.split('*'); let sorot = false; let x = 540 - g.measureText(bg.join('')).width / 2; const y = 1660;
-    bg.forEach((b, k) => { if (k) sorot = !sorot; teks(g, b, x, y, u, sorot ? '#ffb020' : '#ffffff'); g.font = `bold ${u}px Judul`; x += g.measureText(b).width; }); };
+    bg.forEach((b, k) => { if (k) sorot = !sorot; teks(g, b, x, y, u, sorot ? (t.startsWith('"') ? '#ffd23e' : '#ff5040') : '#ffffff'); g.font = `bold ${u}px Judul`; x += g.measureText(b).width; }); };
   const campur = (a, b, k) => a.map((p, i) => p.map((v, j) => v + (b[i][j] - v) * k));
   const TURUN = [[122, 455], [118, 535]], TUNJUK = [[160, 430], [232, 380]], ANGKAT = [[185, 380], [215, 250]], PEGANG = [[150, 420], [190, 470]];
   // GERAK HIDUP (verdict bos 31 Des malam: animasi diem beda referensi).
@@ -250,122 +266,170 @@ export function bangun(E) {
     // Aturan bos: narasi = medium utuh (kamera mundur, tokoh tidak
     // tertutup meja/pelanggan, interior terbaca); dialog = close-up
     // ke karakter yang ngomong (lipsync terbaca).
-    const dialogLaras = s >= T.f01 && s < T.n02;
-    const dialogUcupWarkop = (s >= T.m01 && s < T.n03) || (s >= T.m02 && s < T.n04) || (s >= T.m04 && s < T.n07);
-    const dialogUcupRumah = s >= T.m03 && s < T.n05;
-    const dialogKunti = s >= T.f02 && s < T.n06;
-    const dekat = dialogLaras || dialogUcupWarkop || dialogUcupRumah || dialogKunti;
-    const kamera = dialogLaras ? { pos: [-0.52, 1.5, 2.35], lihat: [-0.52, 1.18, 0.3], fov: 36 }
-      : dialogUcupWarkop ? { pos: [0.2, 1.5, 2.35], lihat: [0.2, 1.18, 0.3], fov: 36 }
-      : dialogUcupRumah ? { pos: [RM + 1.0, 1.4, 0.95], lihat: [RM + 1.0, 1.02, -1.25], fov: 36 }
-      : dialogKunti ? { pos: [RM + 0.1, 1.35, -0.55], lihat: [RM + 0.1, 1.05, -3.3], fov: 34 }
-      : diJembatan ? { pos: [cx, 1.95, 7.3], lihat: [cx, 0.98, -0.9], fov: 40 }
-      : diRumah ? { pos: [cx, 1.8, 5.9], lihat: [cx, 0.92, -1.1], fov: 40 }
-      : { pos: [0, 1.88, 6.5], lihat: [0, 0.98, -0.7], fov: 40 };
-    // kamera tidak pernah diam: push-in nyata sepanjang shot (subjek
-    // membesar antar frasa seperti referensi) + sway napas halus.
-    const BATAS = [0, T.f01, T.n02, T.m01, T.n03, T.m02, T.n04, T.m03, T.n05, T.f02, T.n06, T.m04, T.n07, T.akhir];
-    let sa = 0, sb = T.akhir; for (let i = 0; i < BATAS.length - 1; i++) if (s >= BATAS[i] && s < BATAS[i + 1]) { sa = BATAS[i]; sb = BATAS[i + 1]; }
-    // kamera berpindah subjek per frasa (aturan subject framing bos):
-    // pan 0,5 dtk ke tokoh/objek yang disebut narasi, lalu push-in.
-    // Tanpa ini satu klip narasi 17 dtk = satu foto diam.
-    const CAM = [
-      [0, [0, 1.88, 6.5], [0, 0.98, -0.7]], [2.28, [0.35, 1.7, 4.6], [0.1, 1.05, -0.2]],
-      [3.62, [-0.45, 1.62, 4.2], [-0.3, 1.02, -0.25]], [6.66, [0.3, 1.66, 4.0], [0.05, 1.0, -0.2]],
-      [10.38, [-0.7, 1.66, 4.3], [-0.55, 1.0, -0.3]], [13.2, [-0.25, 1.5, 3.1], [-0.35, 0.95, -0.3]],
-      [16.02, [0.75, 1.78, 4.4], [0.55, 1.15, -0.8]], [18.28, [0.45, 1.6, 3.4], [0.4, 1.1, -0.7]],
-      [21.76, [0.55, 1.55, 2.9], [0.5, 1.18, -0.75]], [26.06, [0.3, 1.66, 3.6], [0.2, 1.1, 0.1]],
-      [34.96, [JB, 1.95, 7.3], [JB, 0.98, -0.9]], [38.82, [JB - 0.2, 1.8, 5.2], [JB, 1.15, -0.6]],
-      [41.76, [JB + 0.7, 1.9, 4.6], [JB + 0.75, 1.25, -2.6]], [43.9, [JB + 0.55, 1.75, 5.0], [JB + 0.4, 1.05, -0.3]],
-      [45.9, [JB - 0.7, 1.8, 5.2], [JB - 0.6, 1.05, -0.4]], [46.82, [RM, 1.8, 5.9], [RM, 0.92, -1.1]],
-      [49.64, [RM + 0.3, 1.55, 4.4], [RM + 0.25, 0.85, -1.9]], [52.92, [RM + 0.75, 1.45, 3.6], [RM + 0.55, 0.7, -1.7]],
-      [57.66, [RM + 0.15, 1.6, 3.8], [RM + 0.1, 0.95, -2.8]], [64.94, [0, 1.88, 6.5], [0, 0.98, -0.7]],
-      [69.36, [-0.3, 1.72, 4.8], [-0.15, 1.02, -0.3]], [71.62, [0.3, 1.66, 4.0], [0.15, 1.05, -0.1]],
-      [77.35, [0.45, 1.78, 5.0], [0.35, 1.05, -0.4]],
+    // SHOT PER FRASA (perbaikan prioritas vs referensi): cut keras tiap
+    // subjek/kata kerja 1,5-3,5 dtk, satu subjek besar, kamera diam +
+    // push pelan 5% saja. Pan/sway pengisi gerak proof lama dibuang;
+    // gerak dari badan, tangan, helm, tetes, wajah.
+    const SHOT = [
+      // [mulai, pos kamera, lihat, fov]
+      [0, [-0.18, 1.38, 2.05], [0.02, 1.02, -0.22], 38],        // insert helm menangis, Ucup ngakak tepi
+      [1.62, [0.5, 1.5, 3.8], [0.42, 1.1, 0.05], 38],          // Ucup ngakak medium, helm foreground
+      [3.18, [-0.8, 1.48, 3.6], [-0.5, 1.08, -0.05], 38],      // Laras menunjuk tetes
+      [5.5, [-0.72, 1.48, 3.9], [-0.66, 1.12, 0.1], 38],        // dialog Laras medium
+      [6.66, [0.18, 1.38, 2.1], [0.05, 1.0, -0.2], 38],         // insert tangan mengusap helm
+      [8.64, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],         // dialog Ucup medium
+      [10.38, [-1.0, 1.5, 3.9], [-0.85, 1.05, -0.1], 38],      // Rian mendorong helm biru
+      [12.74, [0.12, 1.42, 2.25], [-0.3, 1.0, -0.22], 38],        // insert dua helm kering vs basah
+      [13.84, [0.2, 1.7, 5.4], [0.5, 1.02, -0.45], 40],        // Galih keluar counter jalan ke depan
+      [16.02, [0.9, 1.55, 4.0], [0.75, 1.15, 0.0], 38],          // Galih angkat+balik helm
+      [17.48, [0.72, 1.58, 2.9], [0.92, 1.32, 0.05], 36],       // insert telinga menempel helm
+      [18.28, [0.45, 1.6, 4.9], [0.35, 1.1, -0.1], 40],        // Galih+helm, reaksi Laras/Ucup
+      [21.76, [0.55, 1.42, 2.5], [0.55, 1.2, -0.02], 36],       // insert label dalam helm
+      [23.64, [0.55, 1.4, 2.05], [0.55, 1.2, -0.02], 36],       // label alamat terbaca push
+      [25.2, [0.52, 1.5, 3.7], [0.45, 1.12, 0.08], 38],        // Ucup pucat
+      [27.38, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],        // dialog Ucup medium
+      [34.96, [JB - 0.5, 1.9, 6.6], [JB, 1.02, -0.8], 40],      // membawa helm ke jembatan
+      [37.54, [JB + 0.3, 1.8, 4.6], [JB + 0.05, 1.28, -0.5], 38],// Ucup mengangkat helm
+      [39.82, [JB + 0.5, 1.85, 5.4], [JB + 0.55, 1.22, -2.4], 40],// ujung jembatan, kunti muncul
+      [41.76, [JB + 0.55, 1.72, 0.7], [JB + 0.55, 1.28, -2.55], 38],// kuntilanak BESAR menunjuk
+      [43.9, [JB - 0.85, 1.75, 4.3], [JB - 0.95, 1.15, -0.3], 38],// Laras cengkeram lengan Rian
+      [45.4, [JB - 0.15, 1.8, 5.2], [JB - 0.1, 1.12, -0.7], 40],// Ucup sembunyi balik Galih, kunti latar
+      [46.82, [RM, 1.8, 5.9], [RM, 0.92, -1.1], 40],
+      [49.64, [RM + 0.3, 1.55, 4.4], [RM + 0.25, 0.85, -1.9], 40],
+      [52.92, [RM + 0.75, 1.45, 3.6], [RM + 0.55, 0.7, -1.7], 40],
+      [54.28, [RM + 1.0, 1.5, 3.2], [RM + 0.95, 1.02, -1.2], 38], // dialog Ucup rumah medium
+      [56.96, [RM + 0.15, 1.6, 3.8], [RM + 0.1, 0.95, -2.8], 40],
+      [63.26, [RM + 0.1, 1.5, 1.3], [RM + 0.1, 1.12, -3.0], 38],  // dialog kunti medium besar
+      [64.94, [0.35, 1.62, 4.8], [0.3, 1.05, -0.3], 40],
+      [73.64, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],
+      [77.35, [0.55, 1.55, 3.6], [0.35, 1.1, -0.2], 40],
     ];
-    if (!dekat) {
-      let i = 0; while (i < CAM.length - 1 && s >= CAM[i + 1][0]) i++;
-      const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
-      const kp = Math.min(1, Math.max(0, (s - (b[0] - 0.55)) / 0.55)), ep = kp * kp * (3 - 2 * kp);
-      kamera.pos = a[1].map((v, j) => v + (b[1][j] - v) * ep);
-      kamera.lihat = a[2].map((v, j) => v + (b[2][j] - v) * ep);
-      sa = a[0]; sb = b[0];
-    }
-    const kk = Math.min(1, Math.max(0, (s - sa) / Math.max(0.5, sb - sa)));
-    const dorong = (dekat ? 0.13 : 0.16) * (kk * kk * (3 - 2 * kk) * 0.6 + kk * 0.4);
+    let si = 0; while (si < SHOT.length - 1 && s >= SHOT[si + 1][0]) si++;
+    const sh = SHOT[si], shAkhir = si < SHOT.length - 1 ? SHOT[si + 1][0] : T.akhir;
+    const kamera = { pos: [...sh[1]], lihat: [...sh[2]], fov: sh[3] };
+    const kk = Math.min(1, Math.max(0, (s - sh[0]) / Math.max(0.5, shAkhir - sh[0])));
+    const dorong = 0.05 * kk;
     kamera.pos = kamera.pos.map((v, i) => v + (kamera.lihat[i] - v) * dorong);
-    kamera.pos[0] += Math.sin(s * 0.9) * 0.035; kamera.pos[1] += Math.sin(s * 1.27 + 1) * 0.022;
-    kamera.lihat = [...kamera.lihat]; kamera.lihat[0] += Math.sin(s * 0.62) * 0.03;
+    const dekat = sh[3] <= 38;
     const cuaca = 'warkopHororTerang';
     return { cuaca, kamera, fokus: dekat ? 2.6 : 5.0, lukis: (g) => subtitle(g, s),
       gerak: (c) => {
         bohlamW.forEach((g, i) => { g.rotation.z = Math.sin(s * 1.4 + i * 2.1) * 0.07 + kejut(s) * 0.02; g.rotation.x = Math.cos(s * 1.1 + i) * 0.04; });
         const warkop = !diJembatan && !diRumah;
         galih.grup.visible = true; laras.grup.visible = true; ucup.grup.visible = true;
-        rian.grup.visible = warkop; kunti.grup.visible = diJembatan || diRumah;
+        rian.grup.visible = true; kunti.grup.visible = (diJembatan && s >= 39.5) || diRumah;
         // STATE HELM EKSKLUSIF (verdict bos): satu state pada satu waktu.
         // meja warkop (lepas) -> diusap -> digeser Rian -> diangkat Galih
         // dibalik -> DITARUH lagi di meja (lepas) -> dibawa Ucup jembatan
         // -> diangkat -> dibawa ke rumah -> DITARUH di tanah depan pagar
         // (turun terlihat, tangan lepas, Ucup mundur) -> diambil kunti.
         const lerp = (a, b, k) => a + (b - a) * k;
-        let hx = -0.12, hy = 1.02, hz = -0.28, putar = 0.4, miringX = 0, menangis = s < T.n05;
-        if (warkop && s < T.n04) {
-          const geser = M(T.n03 + 1.2, T.n03 + 2.6, s) * (1 - M(T.n03 + 6.5, T.n03 + 8, s));
-          hx = lerp(-0.12, -0.78, geser);
-          const angkatG = M(T.n03 + 10.5, T.n03 + 12, s) * (1 - M(T.m02 - 1.6, T.m02 - 0.3, s));
-          hx = lerp(hx, 0.55, angkatG); hy = lerp(1.02, 1.36, angkatG); hz = lerp(-0.28, -0.75, angkatG);
-          miringX = angkatG * 0.85; putar = lerp(0.4, Math.PI, angkatG);
-          const usap = M(T.n02 + 0.2, T.n02 + 0.7, s) * (1 - M(T.m01 + 0.4, T.m01 + 1.0, s));
-          miringX += Math.sin(s * 6) * 0.07 * usap;
-        }
-        if (diJembatan) {
-          const angkatK2 = M(T.n04 + 2, T.n04 + 3.2, s);
-          hx = JB + 0.1; hy = lerp(1.18, 1.8, angkatK2); hz = -0.42;
-        }
-        if (diRumah) {
-          const letak = M(T.n04 + 14.5, T.n04 + 17.5, s);
-          hx = lerp(RM + 0.55, RM + 0.18, letak); hy = lerp(0.9, 0.15, letak); hz = lerp(-1.45, -2.15, letak);
-          if (s >= T.n05) {
-            const ambil = M(T.n05 + 1, T.n05 + 2.2, s);
-            hx = lerp(RM + 0.18, RM + 0.1, ambil); hy = lerp(0.15, 0.85, ambil); hz = lerp(-2.15, -3.0, ambil); menangis = false;
-          }
-        }
-        if (s >= T.n06) { menangis = false; }
-        helm.position.set(hx, hy + (menangis ? Math.abs(Math.sin(s * 7.3)) * 0.006 : 0), hz); helm.rotation.y = putar; helm.rotation.x = miringX; helm.rotation.z = menangis ? Math.sin(s * 9.1) * 0.02 : 0; helm.scale.setScalar(warkop ? 1.32 : 1.6);
+        // jalur helm per kata kerja: meja -> diangkat Galih -> telinga ->
+        // label -> ditaruh lagi -> dibawa/di angkat jembatan -> pagar -> kunti
+        const jalur = (s, titik) => { let i = 0; while (i < titik.length - 1 && s >= titik[i + 1][0]) i++;
+          if (i >= titik.length - 1) return titik[titik.length - 1].slice(1);
+          const [t0, ...p0] = titik[i], [t1, ...p1] = titik[i + 1];
+          const k = M(t0, t1, s); return p0.map((v, j) => v + (p1[j] - v) * k); };
+        let menangis = s < T.n05;
+        const [hx, hy, hz] = jalur(s, [
+          [0, 0.0, 1.02, -0.22], [16.02, 0.0, 1.02, -0.22],
+          [16.9, 0.58, 1.3, 0.02], [17.48, 0.58, 1.3, 0.02],
+          [17.9, 0.8, 1.46, 0.08], [18.28, 0.8, 1.46, 0.08],
+          [19.0, 0.55, 1.24, -0.02], [26.5, 0.55, 1.24, -0.02],
+          [27.38, 0.0, 1.02, -0.22], [34.96, 0.0, 1.02, -0.22],
+          [35.6, JB + 0.15, 1.28, -0.35], [37.54, JB + 0.15, 1.28, -0.35],
+          [38.4, JB + 0.15, 1.98, -0.4], [39.82, JB + 0.15, 1.98, -0.4],
+          [40.6, JB + 0.15, 1.3, -0.35], [46.82, JB + 0.15, 1.3, -0.35],
+          [47.6, RM + 0.55, 0.95, -1.45], [52.92, RM + 0.55, 0.95, -1.45],
+          [54.28, RM + 0.18, 0.15, -2.15], [56.96, RM + 0.18, 0.15, -2.15],
+          [59.2, RM + 0.1, 0.9, -2.95], [64.94, RM + 0.1, 0.9, -2.95],
+        ]);
+        const dibalik = M(16.32, 17.2, s) * (1 - M(26.5, 27.38, s));
+        let miringX = dibalik * 0.95, putar = lerp(0.4, Math.PI, dibalik);
+        const usapK = M(6.66, 7.1, s) * (1 - M(8.3, 8.64, s));
+        miringX += Math.sin(s * 6) * 0.07 * usapK;
+        if (s >= T.n05) menangis = false;
+        helm.position.set(hx, hy + (menangis ? Math.abs(Math.sin(s * 7.3)) * 0.006 : 0), hz);
+        helm.rotation.y = putar; helm.rotation.x = miringX;
+        helm.rotation.z = menangis ? Math.sin(s * 9.1) * 0.02 : 0;
+        helm.scale.setScalar(s >= 21.76 && s < 25.2 ? 1.85 : warkop ? 1.45 : 1.6);
         helm.visible = !(s >= T.n06);
+        labelInsert.visible = s >= 21.76 && s < 25.2;
+        labelInsert.position.set(hx, hy - 0.05, hz + 0.3);
+        labelInsert.rotation.x = -0.18;
+        // helm Rian kering: digeser masuk berdampingan, lalu diambil lagi
+        const masukR = M(10.9, 12.74, s) * (1 - M(16.5, 17.8, s));
+        helmRian.visible = s >= 10.38 && s < 17.8;
+        helmRian.position.set(lerp(-1.08, -0.58, masukR), 1.02, -0.22);
+        helmRian.rotation.y = 0.5; helmRian.scale.setScalar(1.45);
         genangan.position.set(hx, (diJembatan ? 0.66 : diRumah ? 0.015 : 0.885), hz + 0.15);
-        genangan.scale.setScalar(1 + Math.sin(s * 3.4) * 0.12); genangan.visible = menangis && ((warkop && s < T.n03 + 10) || (diRumah && s >= T.n04 + 17.5));
+        genangan.scale.setScalar(1.25 + Math.sin(s * 3.4) * 0.14);
+        genangan.visible = menangis && ((warkop && s < 16.02) || (diRumah && s >= 54.28));
         tetes.forEach((d, i) => {
           const f = ((s * 1.5 + i / 7) % 1);
           d.visible = menangis;
-          d.position.set(Math.sin(i * 2.4) * 0.16, -0.08 - f * 0.34, Math.cos(i * 2.4) * 0.17);
+          d.position.set(Math.sin(i * 2.4) * 0.1, -0.08 - f * 0.3, 0.19);
           d.material.opacity = 0.85 * (1 - f * 0.5);
         });
 
         if (warkop && s < T.n04) {
-          // hook: Ucup ngakak, Laras menunjuk helm, Galih belakang, Rian samping
-          const tunjukK = M(T.n01 + 1.2, T.n01 + 1.7, s);
-          ucup.set({ pos: [0.2, 0, 0.34], s, wajah: s < 14.92 ? 'ngakak' : s < 23.64 ? 'kaget' : 'panik', kanan: 'tunjuk', lihat: tatap(s, 0.4, [[-12, 8], [10, 2], [-14, 10], [0, -6]]),
-            gerak: { ...idle(s, 6.5), duduk: 1, lenganKanan: campur(TURUN, [[150 + Math.sin(s * 7.5) * 16, 430], [196 + Math.sin(s * 7.5) * 34, 452 + Math.cos(s * 7.5) * 10]], M(T.n02 + 0.2, T.n02 + 0.7, s) * (1 - M(T.m01 + 0.4, T.m01 + 1.0, s))), mulut: lipsync(s, T.m01, T.n03) } });
-          if (s >= T.m02) ucup.set({ pos: [0.2, 0, 0.34], s, wajah: 'panik', lihat: [-6, 6],
+          // berhadapan mengelilingi helm di meja: Laras kiri menunjuk,
+          // Ucup kanan mengusap, Rian kiri jauh menukar, Galih keluar
+          // counter menguji sendiri. Tatapan ke helm/lawan, bukan kamera.
+          const tunjukK = M(3.18, 3.62, s) * (1 - M(6.66, 7.2, s));
+          ucup.set({ pos: [0.48, 0, 0.34], s, wajah: s < 8.64 ? 'ngakak' : s < 10.38 ? 'sokYakin' : s < 13.84 ? 'curiga' : s < 21.76 ? 'kaget' : 'panik',
+            lihat: s < 8.64 ? [-14, 8] : s < 16.02 ? [-16, 10] : [10, 2],
+            gerak: { ...idle(s, 6.5), duduk: 1,
+              lenganKiri: campur(TURUN, [[150, 445], [212 + Math.sin(s * 7.5) * 20, 428 + Math.cos(s * 7.5) * 9]], usapK),
+              mulut: s < 8.64 ? null : lipsync(s, T.m01, T.n03) } });
+          if (s >= T.m02) ucup.set({ pos: [0.48, 0, 0.34], s, wajah: 'panik', lihat: [-8, 6],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m02, T.n04) } });
-          laras.set({ pos: [-0.52, 0, 0.34], s, wajah: s < T.n03 ? 'panik' : s < 14.92 ? 'curiga' : 'panik', kanan: 'tunjuk', lihat: tatap(s, 1.1, [[14, 6], [16, 10], [4, 0], [14, 8]]),
-            gerak: { ...idle(s, 1.3), duduk: 1, lenganKanan: campur(TURUN, [[160, 430], [232 + Math.sin(s * 5.2) * 13, 380 + Math.cos(s * 5.2) * 9]], tunjukK * (1 - M(T.n03, T.n03 + 1, s))), mulut: lipsync(s, T.f01, T.n02) } });
-          rian.set({ pos: [-0.94, 0, 0.34], s, wajah: s < 13.2 ? 'datar' : s < 21.76 ? 'curiga' : 'waspada', kanan: 'tunjuk', lihat: tatap(s, 2.2, [[16, 6], [18, 10], [8, 2], [16, 8]]),
-            gerak: { ...idle(s, 2.6), duduk: 1, lenganKanan: campur(TURUN, [[150, 430], [205 + Math.sin(s * 3.1) * 22, 455]], M(T.n03 + 0.8, T.n03 + 1.6, s) * (1 - M(T.n03 + 8.2, T.n03 + 9.2, s))), mulut: tertutup } });
-          galih.set({ pos: [0.98, 0, -1.28], s, wajah: s < 14.92 ? 'bingung' : s < 23.64 ? 'waspada' : 'panik', kanan: 'pegang', lihat: tatap(s, 3.3, [[-10, 8], [-14, 4], [-6, 10], [0, 0]]),
-            gerak: { ...idle(s, 0), lenganKanan: campur(TURUN, [[160, 420], [215, 430]], M(T.n03 + 10.2, T.n03 + 11.2, s) * (1 - M(T.m02 - 1.2, T.m02 - 0.2, s))), mulut: tertutup } });
+          laras.set({ pos: [-0.72, 0, 0.34], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
+            lihat: [15, 9],
+            gerak: { ...idle(s, 1.3), duduk: 1,
+              lenganKanan: campur(TURUN, [[152, 438], [218 + Math.sin(s * 5.2) * 12, 415 + Math.cos(s * 5.2) * 8]], tunjukK),
+              mulut: lipsync(s, T.f01, T.n02) } });
+          const dorongK = M(10.9, 11.6, s) * (1 - M(12.9, 13.6, s));
+          rian.set({ pos: [-1.24, 0, 0.34], s, wajah: s < 12.74 ? 'datar' : s < 16.02 ? 'curiga' : 'waspada',
+            lihat: [16, 9],
+            gerak: { ...idle(s, 2.6), duduk: 1,
+              lenganKanan: campur(TURUN, [[152, 442], [222 + Math.sin(s * 3.1) * 14, 432]], dorongK),
+              mulut: tertutup } });
+          // Galih keluar dari belakang counter (13,84-16,02) mengelilingi
+          // ujung meja, lalu berdiri di depan samping Ucup menguji helm
+          const [gx, gz] = jalur(s, [[0, 0.95, -1.28], [13.84, 0.95, -1.28],
+            [14.6, 1.66, -0.8], [15.4, 1.66, 0.32], [16.02, 1.04, 0.18], [34.96, 1.04, 0.18]]);
+          const pegangK = M(16.02, 16.7, s) * (1 - M(26.5, 27.38, s));
+          galih.set({ pos: [gx, 0, gz], s, jalan: s >= 13.84 && s < 16.02,
+            wajah: s < 12.74 ? 'bingung' : s < 21.76 ? 'waspada' : s < 27.38 ? 'panik' : 'waspada',
+            lihat: s < 16.02 ? [-14, 8] : [-10, 10],
+            gerak: { ...idle(s, 0),
+              lenganKiri: campur(TURUN, [[150, 430], [205, 408]], pegangK),
+              mulut: tertutup } });
         } else if (diJembatan) {
-          const angkatK = M(T.n04 + 2, T.n04 + 3.2, s);
-          ucup.set({ pos: [JB - 0.35, 0.64, -0.6], s, wajah: s < 41.76 ? 'panik' : 'ngeri', kanan: 'tunjuk', lihat: tatap(s, 0.4, [[10, -6], [14, -10], [4, 6], [12, -8]]),
-            gerak: { ...idle(s, 6.5), lenganKanan: campur(PEGANG, ANGKAT, angkatK), mulut: tertutup } });
-          galih.set({ pos: [JB - 1.05, 0.64, -0.2], s, wajah: s < 41.76 ? 'waspada' : 'panik', kanan: 'turun', lihat: tatap(s, 3.3, [[12, -4], [14, -8], [6, 4], [12, -6]]),
-            gerak: { ...idle(s, 0), mulut: tertutup } });
-          laras.set({ pos: [JB + 0.95, 0.64, -0.1], s, wajah: s < 43.9 ? 'panik' : 'ngeri', kiri: 'pegang', lihat: tatap(s, 1.1, [[-12, -4], [-14, -8], [-4, 6], [-12, -6]]),
-            gerak: { ...idle(s, 1.3), mulut: tertutup } });
-          kunti.set({ pos: [JB + 0.8 + Math.sin(s * 0.8) * 0.08, 1.0 + Math.sin(s * 1.6) * 0.07, -3.3], s, wajah: 'menatap', kanan: 'tunjuk', miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: tatap(s, 4.4, [[-8, 4], [-12, 8], [0, 10], [-8, 6]]),
-            gerak: { melayang: 1, goyang: s, lenganKanan: campur(TURUN, [[160, 430], [232 + Math.sin(s * 2.6) * 16, 380]], M(T.n04 + 7, T.n04 + 8, s)), mulut: tertutup } });
+          const angkatK = M(37.54, 38.4, s) * (1 - M(39.82, 40.6, s));
+          const sembunyiK = M(43.9, 45.4, s);
+          ucup.set({ pos: [lerp(JB + 0.48, JB - 0.28, sembunyiK), 0.64, lerp(-0.3, -0.72, sembunyiK)], s,
+            jalan: s >= 43.9 && s < 45.4, wajah: s < 41.76 ? 'panik' : 'ngeri',
+            lihat: s < 41.76 ? [-8, -8] : [12, -6],
+            gerak: { ...idle(s, 6.5),
+              lenganKiri: campur(campur(TURUN, [[150, 440], [195, 430]], M(34.96, 35.6, s)), [[160, 400], [215, 300]], angkatK),
+              mulut: tertutup } });
+          galih.set({ pos: [JB - 0.55, 0.64, -0.35], s, wajah: s < 41.76 ? 'waspada' : 'panik',
+            lihat: [12, -6], gerak: { ...idle(s, 0), mulut: tertutup } });
+          const cengkeramK = M(43.9, 44.4, s);
+          laras.set({ pos: [JB - 1.02, 0.64, -0.15], s, wajah: s < 41.76 ? 'panik' : 'ngeri',
+            lihat: [14, -6],
+            gerak: { ...idle(s, 1.3),
+              lenganKiri: campur(TURUN, [[150, 445], [208, 452]], cengkeramK),
+              mulut: tertutup } });
+          rian.set({ pos: [JB - 1.52, 0.64, -0.3], s, wajah: s < 41.76 ? 'curiga' : 'panik',
+            lihat: [14, -6], gerak: { ...idle(s, 2.6), mulut: tertutup } });
+          kunti.set({ pos: [JB + 0.55 + Math.sin(s * 0.8) * 0.06, 0.92 + Math.sin(s * 1.6) * 0.07, -2.6], s,
+            wajah: 'menatap', miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: [-8, 6],
+            gerak: { melayang: 1, goyang: s,
+              lenganKanan: campur(TURUN, [[160, 430], [235 + Math.sin(s * 2.6) * 14, 372]], M(41.76, 42.4, s)),
+              mulut: tertutup } });
         } else if (diRumah) {
           const letakK = M(T.n04 + 14.5, T.n04 + 17.5, s);
           const lepasK = M(T.n04 + 17.8, T.n04 + 18.8, s);
@@ -375,17 +439,19 @@ export function bangun(E) {
             gerak: { ...idle(s, 0), mulut: tertutup } });
           laras.set({ pos: [RM - 1.45, 0, -1.1], s, wajah: s < T.n05 ? 'panik' : 'lega', kiri: 'pegang', lihat: tatap(s, 1.1, [[14, 4], [16, 8], [8, 0], [14, 6]]),
             gerak: { ...idle(s, 1.3), mulut: tertutup } });
-          kunti.set({ pos: [RM + 0.1 + Math.sin(s * 0.7) * 0.06, (s < T.n05 ? 0.5 : 0.35) + Math.sin(s * 1.5) * 0.06, -3.35], s, wajah: s < T.n05 ? 'menatap' : 'senyumSeram', miring: 0.12 + Math.sin(s * 1.2) * 0.08, lihat: tatap(s, 4.4, [[0, 6], [-6, 10], [6, 8], [0, 6]]),
+          rian.set({ pos: [RM - 1.95, 0, -1.25], s, wajah: s < T.n05 ? 'panik' : 'lega', lihat: [14, 6],
+            gerak: { ...idle(s, 2.6), mulut: tertutup } });
+          kunti.set({ pos: [RM + 0.1 + Math.sin(s * 0.7) * 0.06, (s < T.n05 ? 0.42 : 0.3) + Math.sin(s * 1.5) * 0.06, -3.0], s, wajah: s < T.n05 ? 'menatap' : 'senyumSeram', miring: 0.12 + Math.sin(s * 1.2) * 0.08, lihat: tatap(s, 4.4, [[0, 6], [-6, 10], [6, 8], [0, 6]]),
             gerak: { melayang: 1, goyang: s * 0.7, lenganKanan: campur(TURUN, PEGANG, M(T.n05 + 1, T.n05 + 2.2, s)), mulut: lipsync(s, T.f02, T.n06) } });
         } else {
           // kembali warkop: bangku kering, Ucup seruput kopi humor penutup
-          ucup.set({ pos: [0.2, 0, 0.34], s, wajah: s < T.m04 ? 'lega' : 'sokYakin', kanan: 'seruput', lihat: tatap(s, 0.4, [[-8, 4], [0, -4], [-10, 6], [6, 0]]),
+          ucup.set({ pos: [0.48, 0, 0.34], s, wajah: s < T.m04 ? 'lega' : 'sokYakin', kanan: 'seruput', lihat: tatap(s, 0.4, [[-8, 4], [0, -4], [-10, 6], [6, 0]]),
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m04, T.n07) } });
-          laras.set({ pos: [-0.52, 0, 0.34], s, wajah: 'lega', kanan: 'pegang', lihat: tatap(s, 1.1, [[12, 4], [4, 8], [14, 6], [0, 0]]),
+          laras.set({ pos: [-0.72, 0, 0.34], s, wajah: 'lega', kanan: 'pegang', lihat: tatap(s, 1.1, [[12, 4], [4, 8], [14, 6], [0, 0]]),
             gerak: { ...idle(s, 1.3), duduk: 1, mulut: tertutup } });
-          rian.set({ pos: [-0.94, 0, 0.34], s, wajah: s < T.m04 ? 'datar' : 'tawa', lihat: tatap(s, 2.2, [[14, 4], [6, 8], [16, 6], [0, 0]]),
+          rian.set({ pos: [-1.24, 0, 0.34], s, wajah: s < T.m04 ? 'datar' : 'tawa', lihat: tatap(s, 2.2, [[14, 4], [6, 8], [16, 6], [0, 0]]),
             gerak: { ...idle(s, 2.6), duduk: 1, mulut: tertutup } });
-          galih.set({ pos: [0.98, 0, -1.28], s, wajah: s < T.n07 ? 'senyum' : 'sokYakin', kanan: 'pegang', lihat: tatap(s, 3.3, [[-10, 4], [-4, 8], [0, 0], [-12, 6]]),
+          galih.set({ pos: [1.04, 0, 0.18], s, wajah: s < T.n07 ? 'senyum' : 'sokYakin', kanan: 'pegang', lihat: tatap(s, 3.3, [[-10, 4], [-4, 8], [0, 0], [-12, 6]]),
             gerak: { ...idle(s, 0), mulut: tertutup } });
         }
         // napas skala badan: bob + miring halus tiap tokoh beda fase,
