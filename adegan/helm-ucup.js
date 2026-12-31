@@ -291,7 +291,7 @@ export function bangun(E) {
       [34.96, [JB - 0.4, 1.85, 5.4], [JB - 0.25, 1.02, -0.7], 40],      // membawa helm ke jembatan
       [37.54, [JB + 0.3, 1.8, 4.6], [JB + 0.05, 1.28, -0.5], 38],// Ucup mengangkat helm
       [39.82, [JB + 0.5, 1.85, 5.4], [JB + 0.55, 1.22, -2.4], 40],// ujung jembatan, kunti muncul
-      [41.76, [JB + 1.3, 1.72, 0.9], [JB + 0.55, 1.28, -2.55], 38],// kuntilanak BESAR menunjuk
+      [41.76, [JB + 1.35, 1.78, 1.6], [JB + 0.55, 1.32, -2.55], 38],// kuntilanak BESAR menunjuk
       [43.9, [JB - 0.9, 1.72, 3.7], [JB - 1.05, 1.15, -0.3], 38],// Laras cengkeram lengan Rian
       [45.4, [JB - 0.15, 1.8, 5.2], [JB - 0.1, 1.12, -0.7], 40],// Ucup sembunyi balik Galih, kunti latar
       [46.82, [RM, 1.8, 5.9], [RM, 0.92, -1.1], 40],
@@ -333,7 +333,7 @@ export function bangun(E) {
         let menangis = s < T.n05;
         const [hx, hy, hz] = jalur(s, [
           [0, 0.0, 1.02, -0.22], [16.02, 0.0, 1.02, -0.22],
-          [16.9, 0.58, 1.3, 0.02], [17.48, 0.58, 1.3, 0.02],
+          [16.9, 0.85, 1.3, 0.02], [17.48, 0.85, 1.3, 0.02],
           [17.9, 0.8, 1.46, 0.08], [18.28, 0.8, 1.46, 0.08],
           [19.0, 0.92, 1.24, -0.02], [26.5, 0.92, 1.24, -0.02],
           [27.38, 0.0, 1.02, -0.22], [34.96, 0.0, 1.02, -0.22],
@@ -352,10 +352,10 @@ export function bangun(E) {
         helm.position.set(hx, hy + (menangis ? Math.abs(Math.sin(s * 7.3)) * 0.006 : 0), hz);
         helm.rotation.y = putar; helm.rotation.x = miringX;
         helm.rotation.z = menangis ? Math.sin(s * 9.1) * 0.02 : 0;
-        helm.scale.setScalar(s >= 21.76 && s < 25.2 ? 1.85 : warkop ? 1.45 : 1.6);
+        helm.scale.setScalar(warkop ? 1.45 : 1.6);
         helm.visible = !(s >= T.n06);
         labelInsert.visible = s >= 21.76 && s < 25.2;
-        labelInsert.position.set(hx, hy - 0.05, hz + 0.3);
+        labelInsert.position.set(hx, hy - 0.08, hz + 0.58);
         labelInsert.rotation.x = -0.18;
         // helm Rian kering: digeser masuk berdampingan, lalu diambil lagi
         const masukR = M(10.9, 12.74, s) * (1 - M(16.5, 17.8, s));
