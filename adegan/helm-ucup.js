@@ -46,17 +46,23 @@ export function bangun(E) {
   const pilihW = (a, i) => a[i % a.length];
   // lantai papan kayu
   for (let i = 0; i < 11; i++)
-    E.box(null, 4.55, 0.06, 0.32, kayuMatte(pilihW(['#6a452a', '#5f3d24', '#714a2c'], i)), 0, -0.03, 0.72 - i * 0.34, 0.005);
+    E.box(null, 6.4, 0.06, 0.32, kayuMatte(pilihW(['#6a452a', '#5f3d24', '#714a2c'], i)), 0, -0.03, 0.72 - i * 0.34, 0.005);
   E.box(null, 4.55, 0.09, 0.14, kayuTua, 0, -0.015, 0.93, 0.01);
   // dinding belakang papan + balok
   const dindingW = E.grup(null, 0, 0, -2.65);
-  for (let i = 0; i < 17; i++)
-    E.box(dindingW, 0.2, 3.1, 0.07, kayuMatte(papanWarna[i % papanWarna.length]), -1.68 + i * 0.21, 1.55, 0, 0.006);
+  for (let i = 0; i < 27; i++)
+    E.box(dindingW, 0.2, 3.1, 0.07, kayuMatte(papanWarna[i % papanWarna.length]), -2.73 + i * 0.21, 1.55, 0, 0.006);
   E.box(dindingW, 3.6, 0.12, 0.1, kayuTua, 0, 2.62, 0.03, 0.01);
   E.box(dindingW, 3.6, 0.1, 0.1, kayuTua, 0, 0.55, 0.03, 0.01);
-  // dinding samping kanan
-  const sampingW = E.grup(null, 2.05, 0, -1.5); sampingW.rotation.y = -Math.PI / 2 + 0.12;
-  for (let i = 0; i < 11; i++) E.box(sampingW, 0.2, 3.1, 0.07, kayuMatte(papanWarna[(i + 2) % papanWarna.length]), -1.05 + i * 0.21, 1.55, 0, 0.006);
+  // dinding samping kanan + kiri (kamera diagonal di dalam kelompok
+  // tidak boleh melihat void di sisi terbuka)
+  const sampingW = E.grup(null, 2.35, 0, -1.5); sampingW.rotation.y = -Math.PI / 2 + 0.12;
+  for (let i = 0; i < 13; i++) E.box(sampingW, 0.2, 3.1, 0.07, kayuMatte(papanWarna[(i + 2) % papanWarna.length]), -1.26 + i * 0.21, 1.55, 0, 0.006);
+  const sampingK = E.grup(null, -2.45, 0, -1.5); sampingK.rotation.y = Math.PI / 2 - 0.12;
+  for (let i = 0; i < 13; i++) E.box(sampingK, 0.2, 3.1, 0.07, kayuMatte(papanWarna[(i + 4) % papanWarna.length]), -1.26 + i * 0.21, 1.55, 0, 0.006);
+  // jendela kecil dinding kiri + kalender: latar dalam saat kamera dari kanan
+  E.box(sampingK, 0.62, 0.8, 0.05, E.cat('#6a5a44', 0.9), 0.3, 1.85, 0.05, 0.01);
+  E.box(sampingK, 0.5, 0.68, 0.05, E.std({ color: '#16283a', roughness: 0.15, metalness: 0.4 }), 0.3, 1.85, 0.07, 0.01);
   // rak dinding + toples/kaleng di belakang Galih
   for (const y of [1.55, 1.95]) {
     E.box(null, 2.6, 0.045, 0.3, kayuMeja, 0.1, y, -2.48, 0.008);
@@ -107,7 +113,7 @@ export function bangun(E) {
     E.box(meja, 0.09, 0.82, 0.09, kayuTua, x, 0.41, z, 0.01);
   E.box(meja, 2.75, 0.07, 0.05, kayuTua, 0, 0.18, 0.34, 0.008);
   E.kontak(meja, 0, 0.015, 0, 3.1, 1.15);
-  E.box(null, 2.5, 0.06, 0.3, kayuMeja2, 0, 0.34, 0.30, 0.008);
+  E.box(null, 2.5, 0.06, 0.72, kayuMeja2, 0, 0.34, 0.34, 0.008);
   for (const x of [-1.1, 0, 1.1]) E.box(null, 0.08, 0.32, 0.24, kayuTua, x, 0.16, 0.30, 0.01);
   E.kontak(null, 0, 0.015, 0.30, 2.7, 0.55);
   // di atas meja: gelas kopi pelanggan, piring gorengan, ketel dekat Galih
@@ -271,38 +277,40 @@ export function bangun(E) {
     // push pelan 5% saja. Pan/sway pengisi gerak proof lama dibuang;
     // gerak dari badan, tangan, helm, tetes, wajah.
     const SHOT = [
-      // [mulai, pos kamera, lihat, fov]
-      [0, [-0.18, 1.38, 2.05], [0.02, 1.02, -0.22], 38],        // insert helm menangis, Ucup ngakak tepi
-      [1.62, [0.5, 1.5, 3.8], [0.42, 1.1, 0.05], 38],          // Ucup ngakak medium, helm foreground
-      [3.18, [-0.8, 1.48, 3.6], [-0.5, 1.08, -0.05], 38],      // Laras menunjuk tetes
-      [5.5, [-0.72, 1.48, 3.9], [-0.66, 1.12, 0.1], 38],        // dialog Laras medium
-      [6.66, [0.18, 1.38, 2.1], [0.05, 1.0, -0.2], 38],         // insert tangan mengusap helm
-      [8.64, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],         // dialog Ucup medium
-      [10.38, [-1.0, 1.5, 3.9], [-0.85, 1.05, -0.1], 38],      // Rian mendorong helm biru
-      [12.74, [0.12, 1.42, 2.25], [-0.3, 1.0, -0.22], 38],        // insert dua helm kering vs basah
-      [13.84, [0.2, 1.7, 5.4], [0.5, 1.02, -0.45], 40],        // Galih keluar counter jalan ke depan
-      [16.02, [1.0, 1.55, 4.0], [0.85, 1.15, 0.0], 38],          // Galih angkat+balik helm
-      [17.48, [0.72, 1.58, 2.9], [0.92, 1.32, 0.05], 36],       // insert telinga menempel helm
-      [18.28, [0.45, 1.6, 4.9], [0.35, 1.1, -0.1], 40],        // Galih+helm, reaksi Laras/Ucup
-      [21.76, [0.92, 1.42, 2.6], [0.92, 1.2, -0.02], 36],       // insert label dalam helm
-      [23.64, [0.92, 1.4, 2.15], [0.92, 1.2, -0.02], 36],       // label alamat terbaca push
-      [25.2, [0.52, 1.5, 3.7], [0.45, 1.12, 0.08], 38],        // Ucup pucat
-      [27.38, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],        // dialog Ucup medium
-      [34.96, [JB - 0.4, 1.85, 5.4], [JB - 0.25, 1.02, -0.7], 40],      // membawa helm ke jembatan
-      [37.54, [JB + 0.3, 1.8, 4.6], [JB + 0.05, 1.28, -0.5], 38],// Ucup mengangkat helm
-      [39.82, [JB + 0.5, 1.85, 5.4], [JB + 0.55, 1.22, -2.4], 40],// ujung jembatan, kunti muncul
-      [41.76, [JB + 1.35, 1.78, 1.6], [JB + 0.55, 1.32, -2.55], 38],// kuntilanak BESAR menunjuk
-      [43.9, [JB - 0.9, 1.72, 3.7], [JB - 1.05, 1.15, -0.3], 38],// Laras cengkeram lengan Rian
-      [45.4, [JB - 0.15, 1.8, 5.2], [JB - 0.1, 1.12, -0.7], 40],// Ucup sembunyi balik Galih, kunti latar
-      [46.82, [RM, 1.8, 5.9], [RM, 0.92, -1.1], 40],
-      [49.64, [RM + 0.3, 1.55, 4.4], [RM + 0.25, 0.85, -1.9], 40],
-      [52.92, [RM + 0.75, 1.45, 3.6], [RM + 0.55, 0.7, -1.7], 40],
-      [54.28, [RM + 1.0, 1.5, 3.2], [RM + 0.95, 1.02, -1.2], 38], // dialog Ucup rumah medium
-      [56.96, [RM + 0.15, 1.6, 3.8], [RM + 0.1, 0.95, -2.8], 40],
-      [63.26, [RM + 0.1, 1.5, 1.3], [RM + 0.1, 1.12, -3.0], 38],  // dialog kunti medium besar
-      [64.94, [0.35, 1.62, 4.8], [0.3, 1.05, -0.3], 40],
-      [73.64, [0.58, 1.5, 3.9], [0.42, 1.12, 0.08], 38],
-      [77.35, [0.55, 1.55, 3.6], [0.35, 1.1, -0.2], 40],
+      // [mulai, pos kamera, lihat, fov] BLOCKING: kamera di dalam kelompok,
+      // sumbu diagonal >=30 derajat, foreground terpotong sengaja, tokoh
+      // bertumpuk beda kedalaman, eyeline menyamping ke target.
+      [0, [-2.18, 1.5, 3.15], [0.12, 1.02, -0.3], 38],        // hook over-shoulder Rian kiri, helm mid, Laras belakang, Ucup kanan ngakak
+      [1.62, [-1.28, 1.52, 2.2], [0.62, 1.08, 0.3], 38],       // reverse bahu Laras -> Ucup ngakak, helm foreground bawah
+      [3.18, [1.88, 1.52, 2.75], [-0.48, 1.05, -0.15], 38],      // over-shoulder Ucup kanan -> helm + Laras menunjuk belakang
+      [5.5, [1.62, 1.52, 2.35], [-0.62, 1.12, 0.05], 38],       // dialog Laras reverse dari bahu Ucup, tatap helm
+      [6.66, [1.72, 2.18, 1.72], [-0.05, 0.95, -0.22], 38],      // insert POV Ucup: tangan masuk bawah frame mengusap helm
+      [8.64, [-1.32, 1.52, 2.25], [0.56, 1.12, 0.3], 38],       // dialog Ucup reverse bahu Laras
+      [10.38, [-2.25, 1.58, 3.05], [-0.15, 1.0, -0.25], 38],    // tukar: counter diagonal, Rian depan-kiri dorong, Ucup foreground kanan
+      [12.74, [-1.8, 1.56, 2.05], [-0.3, 0.98, -0.22], 38],    // insert dua helm POV diagonal, bahu Rian foreground
+      [13.84, [3.35, 1.72, 4.6], [1.42, 1.0, -0.78], 40],     // Galih keluar counter berjalan MENDEKATI kamera menyusuri diagonal
+      [16.02, [-1.18, 1.58, 3.25], [0.95, 1.16, 0.02], 38],    // Galih angkat+balik, Laras/Rian lapis foreground kiri
+      [17.48, [2.38, 1.68, 2.4], [0.85, 1.34, 0.05], 36],     // telinga menempel profil 3/4, Ucup foreground bawah
+      [18.28, [2.32, 1.66, 3.65], [0.08, 1.08, -0.3], 40],    // Galih foreground kanan, reaksi Laras/Ucup bertumpuk mid
+      [21.76, [2.52, 1.68, 2.72], [0.92, 1.14, -0.02], 36],    // label diagonal, bahu Ucup foreground
+      [23.64, [2.28, 1.62, 2.38], [0.92, 1.14, -0.02], 36],    // label alamat terbaca push diagonal
+      [25.2, [-1.36, 1.52, 2.35], [0.56, 1.12, 0.3], 38],        // Ucup pucat reverse bahu Laras
+      [27.38, [-1.32, 1.52, 2.25], [0.56, 1.12, 0.3], 38],      // dialog Ucup pengakuan, eyeline turun ke helm foreground
+      [34.96, [JB + 1.28, 1.92, 3.65], [JB - 0.32, 1.05, -1.0], 40], // jembatan menyusuri pagar diagonal, tokoh berurutan kedalaman
+      [37.54, [JB - 1.32, 1.86, 3.15], [JB + 0.35, 1.45, -0.45], 38],// Ucup angkat helm, Galih foreground kiri terpotong
+      [39.82, [JB - 1.18, 1.96, 3.65], [JB + 0.5, 1.35, -2.6], 40],  // over-shoulder kelompok -> kunti ujung sumbu
+      [41.76, [JB + 1.18, 1.82, 0.78], [JB + 0.55, 1.42, -2.6], 38],// kuntilanak besar sisi pagar, kelompok tepi foreground
+      [43.9, [JB + 1.32, 1.76, 3.35], [JB - 1.02, 1.14, 0.5], 38],  // insert cengkeram Laras di lengan Rian dari samping
+      [45.4, [JB + 1.45, 2.18, -0.18], [JB - 0.78, 1.04, 0.28], 40], // sembunyi: kamera sisi kunti, kepala Ucup intip bahu Galih
+      [46.82, [RM - 2.2, 1.8, 3.6], [RM + 0.2, 0.95, -1.6], 40],     // rumah pagar diagonal foreground
+      [49.64, [RM + 2.1, 1.55, 2.9], [RM + 0.3, 0.85, -1.9], 40],
+      [52.92, [RM + 1.95, 1.45, 2.2], [RM + 0.55, 0.68, -1.8], 40],
+      [54.28, [RM - 0.6, 1.5, 2.3], [RM + 0.95, 1.0, -1.25], 38],    // dialog Ucup reverse bahu Galih
+      [56.96, [RM - 1.7, 1.6, 2.6], [RM + 0.15, 0.95, -2.8], 40],
+      [63.26, [RM + 1.35, 1.5, 0.6], [RM + 0.1, 1.12, -3.0], 38],    // terima kasih reverse over-shoulder Ucup
+      [64.94, [2.32, 1.66, 3.65], [0.08, 1.08, -0.3], 40],
+      [73.64, [-1.32, 1.52, 2.25], [0.56, 1.12, 0.3], 38],
+      [77.35, [1.55, 1.55, 2.6], [0.1, 1.08, -0.2], 40],
     ];
     let si = 0; while (si < SHOT.length - 1 && s >= SHOT[si + 1][0]) si++;
     const sh = SHOT[si], shAkhir = si < SHOT.length - 1 ? SHOT[si + 1][0] : T.akhir;
@@ -339,7 +347,7 @@ export function bangun(E) {
           [27.38, 0.0, 1.02, -0.22], [34.96, 0.0, 1.02, -0.22],
           [35.6, JB + 0.3, 1.28, -0.35], [37.54, JB + 0.3, 1.28, -0.35],
           [38.4, JB + 0.3, 1.98, -0.4], [39.82, JB + 0.3, 1.98, -0.4],
-          [40.6, JB - 0.22, 1.3, -0.5], [46.82, JB - 0.5, 1.05, -0.85],
+          [40.6, JB - 0.28, 1.18, -0.32], [46.82, JB - 0.34, 1.06, -0.18],
           [47.6, RM + 0.55, 0.95, -1.45], [52.92, RM + 0.55, 0.95, -1.45],
           [54.28, RM + 0.18, 0.15, -2.15], [56.96, RM + 0.18, 0.15, -2.15],
           [59.2, RM + 0.1, 0.9, -2.95], [64.94, RM + 0.1, 0.9, -2.95],
@@ -377,20 +385,20 @@ export function bangun(E) {
           // Ucup kanan mengusap, Rian kiri jauh menukar, Galih keluar
           // counter menguji sendiri. Tatapan ke helm/lawan, bukan kamera.
           const tunjukK = M(3.18, 3.62, s) * (1 - M(6.66, 7.2, s));
-          ucup.set({ pos: [0.48, 0, 0.34], s, wajah: s < 8.64 ? 'ngakak' : s < 10.38 ? 'sokYakin' : s < 13.84 ? 'curiga' : s < 21.76 ? 'kaget' : 'panik',
+          ucup.set({ pos: [0.58, 0, 0.52], s, wajah: s < 8.64 ? 'ngakak' : s < 10.38 ? 'sokYakin' : s < 13.84 ? 'curiga' : s < 21.76 ? 'kaget' : 'panik',
             lihat: s < 8.64 ? [-14, 8] : s < 16.02 ? [-16, 10] : [10, 2],
             gerak: { ...idle(s, 6.5), duduk: 1,
               lenganKiri: campur(TURUN, [[150, 445], [212 + Math.sin(s * 7.5) * 20, 428 + Math.cos(s * 7.5) * 9]], usapK),
               mulut: s < 8.64 ? null : lipsync(s, T.m01, T.n03) } });
-          if (s >= T.m02) ucup.set({ pos: [0.48, 0, 0.34], s, wajah: 'panik', lihat: [-8, 6],
+          if (s >= T.m02) ucup.set({ pos: [0.58, 0, 0.52], s, wajah: 'panik', lihat: [-8, 6],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m02, T.n04) } });
-          laras.set({ pos: [-0.72, 0, 0.34], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
+          laras.set({ pos: [-0.66, 0, 0.08], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
             lihat: [15, 9],
             gerak: { ...idle(s, 1.3), duduk: 1,
               lenganKanan: campur(TURUN, [[152, 438], [218 + Math.sin(s * 5.2) * 12, 415 + Math.cos(s * 5.2) * 8]], tunjukK),
               mulut: lipsync(s, T.f01, T.n02) } });
           const dorongK = M(10.9, 11.6, s) * (1 - M(12.9, 13.6, s));
-          rian.set({ pos: [-1.24, 0, 0.34], s, wajah: s < 12.74 ? 'datar' : s < 16.02 ? 'curiga' : 'waspada',
+          rian.set({ pos: [-1.32, 0, 0.72], s, wajah: s < 12.74 ? 'datar' : s < 16.02 ? 'curiga' : 'waspada',
             lihat: [16, 9],
             gerak: { ...idle(s, 2.6), duduk: 1,
               lenganKanan: campur(TURUN, [[152, 442], [222 + Math.sin(s * 3.1) * 14, 432]], dorongK),
@@ -409,21 +417,21 @@ export function bangun(E) {
         } else if (diJembatan) {
           const angkatK = M(37.54, 38.4, s) * (1 - M(39.82, 40.6, s));
           const sembunyiK = M(43.9, 45.4, s); const mundurK = M(40.6, 41.76, s);
-          ucup.set({ pos: [lerp(lerp(JB + 0.48, JB - 0.05, mundurK), JB - 0.36, sembunyiK), 0.64, lerp(lerp(-0.3, -0.55, mundurK), -0.8, sembunyiK)], s,
+          ucup.set({ pos: [lerp(lerp(JB + 0.42, JB - 0.02, mundurK), JB - 1.02, sembunyiK), 0.64, lerp(lerp(-0.42, -0.6, mundurK), 0.32, sembunyiK)], s,
             jalan: s >= 43.9 && s < 45.4, wajah: s < 41.76 ? 'panik' : 'ngeri',
             lihat: s < 41.76 ? [-8, -8] : [12, -6],
             gerak: { ...idle(s, 6.5),
               lenganKiri: campur(campur(TURUN, [[150, 440], [195, 430]], M(34.96, 35.6, s)), [[160, 400], [215, 300]], angkatK),
               mulut: tertutup } });
-          galih.set({ pos: [JB - 0.55, 0.64, -0.35], s, wajah: s < 41.76 ? 'waspada' : 'panik',
+          galih.set({ pos: [JB - 0.5, 0.64, -0.05], s, wajah: s < 41.76 ? 'waspada' : 'panik',
             lihat: [12, -6], gerak: { ...idle(s, 0), mulut: tertutup } });
           const cengkeramK = M(43.9, 44.4, s);
-          laras.set({ pos: [JB - 1.02, 0.64, -0.15], s, wajah: s < 41.76 ? 'panik' : 'ngeri',
+          laras.set({ pos: [JB - 1.0, 0.64, 0.85], s, wajah: s < 41.76 ? 'panik' : 'ngeri',
             lihat: [14, -6],
             gerak: { ...idle(s, 1.3),
               lenganKiri: campur(TURUN, [[150, 445], [208, 452]], cengkeramK),
               mulut: tertutup } });
-          rian.set({ pos: [JB - 1.4, 0.64, -0.3], s, wajah: s < 41.76 ? 'curiga' : 'panik',
+          rian.set({ pos: [JB - 1.38, 0.64, 0.25], s, wajah: s < 41.76 ? 'curiga' : 'panik',
             lihat: [14, -6], gerak: { ...idle(s, 2.6), mulut: tertutup } });
           kunti.set({ pos: [JB + 0.55 + Math.sin(s * 0.8) * 0.06, 0.92 + Math.sin(s * 1.6) * 0.07, -2.6], s,
             wajah: 'menatap', miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: [-8, 6],
@@ -445,11 +453,11 @@ export function bangun(E) {
             gerak: { melayang: 1, goyang: s * 0.7, lenganKanan: campur(TURUN, PEGANG, M(T.n05 + 1, T.n05 + 2.2, s)), mulut: lipsync(s, T.f02, T.n06) } });
         } else {
           // kembali warkop: bangku kering, Ucup seruput kopi humor penutup
-          ucup.set({ pos: [0.48, 0, 0.34], s, wajah: s < T.m04 ? 'lega' : 'sokYakin', kanan: 'seruput', lihat: tatap(s, 0.4, [[-8, 4], [0, -4], [-10, 6], [6, 0]]),
+          ucup.set({ pos: [0.58, 0, 0.52], s, wajah: s < T.m04 ? 'lega' : 'sokYakin', kanan: 'seruput', lihat: tatap(s, 0.4, [[-8, 4], [0, -4], [-10, 6], [6, 0]]),
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m04, T.n07) } });
-          laras.set({ pos: [-0.72, 0, 0.34], s, wajah: 'lega', kanan: 'pegang', lihat: tatap(s, 1.1, [[12, 4], [4, 8], [14, 6], [0, 0]]),
+          laras.set({ pos: [-0.66, 0, 0.08], s, wajah: 'lega', kanan: 'pegang', lihat: tatap(s, 1.1, [[12, 4], [4, 8], [14, 6], [0, 0]]),
             gerak: { ...idle(s, 1.3), duduk: 1, mulut: tertutup } });
-          rian.set({ pos: [-1.24, 0, 0.34], s, wajah: s < T.m04 ? 'datar' : 'tawa', lihat: tatap(s, 2.2, [[14, 4], [6, 8], [16, 6], [0, 0]]),
+          rian.set({ pos: [-1.32, 0, 0.72], s, wajah: s < T.m04 ? 'datar' : 'tawa', lihat: tatap(s, 2.2, [[14, 4], [6, 8], [16, 6], [0, 0]]),
             gerak: { ...idle(s, 2.6), duduk: 1, mulut: tertutup } });
           galih.set({ pos: [1.04, 0, 0.18], s, wajah: s < T.n07 ? 'senyum' : 'sokYakin', kanan: 'pegang', lihat: tatap(s, 3.3, [[-10, 4], [-4, 8], [0, 0], [-12, 6]]),
             gerak: { ...idle(s, 0), mulut: tertutup } });
