@@ -232,8 +232,8 @@ export function bangun(E) {
   const kejut = (s) => { let v = 0; for (const tp of KEJUT) { const d = s - tp; if (d >= 0 && d < 0.6) v = Math.max(v, Math.exp(-d * 6.5) * Math.cos(d * 20)); } return v; };
   const idle = (s, f) => { const napas = 0.5 + 0.5 * Math.sin(s * 1.9 + f), kj = kejut(s);
     return { napas, kedip: (s + f * 1.7) % 3.9 < 0.2 ? Math.sin(((s + f * 1.7) % 3.9) / 0.2 * Math.PI) * 0.95 : 0,
-      condong: Math.sin(s * 0.83 + f) * 7.5 + Math.sin(s * 1.71 + f * 2) * 2.5 - kj * 6,
-      kepalaGeser: [Math.sin(s * 1.15 + f * 1.4) * 7 + kj * 3, napas * 5 - kj * 5] }; };
+      condong: Math.sin(s * 0.83 + f) * 10 + Math.sin(s * 1.71 + f * 2) * 3.5 - kj * 7,
+      kepalaGeser: [Math.sin(s * 1.15 + f * 1.4) * 9 + kj * 3, napas * 6.5 - kj * 5] }; };
   // tatapan hidup: sasaran berganti tiap frasa (helm<->lawan bicara<->bahaya),
   // perpindahan 0,35 dtk ease, bukan diam menatap kamera
   const tatap = (s, f, sasaran) => { const per = 2.3, i = Math.floor((s + f) / per), k = Math.min(1, Math.max(0, ((s + f) % per) / 0.35));
@@ -266,8 +266,33 @@ export function bangun(E) {
     // membesar antar frasa seperti referensi) + sway napas halus.
     const BATAS = [0, T.f01, T.n02, T.m01, T.n03, T.m02, T.n04, T.m03, T.n05, T.f02, T.n06, T.m04, T.n07, T.akhir];
     let sa = 0, sb = T.akhir; for (let i = 0; i < BATAS.length - 1; i++) if (s >= BATAS[i] && s < BATAS[i + 1]) { sa = BATAS[i]; sb = BATAS[i + 1]; }
+    // kamera berpindah subjek per frasa (aturan subject framing bos):
+    // pan 0,5 dtk ke tokoh/objek yang disebut narasi, lalu push-in.
+    // Tanpa ini satu klip narasi 17 dtk = satu foto diam.
+    const CAM = [
+      [0, [0, 1.88, 6.5], [0, 0.98, -0.7]], [2.28, [0.35, 1.7, 4.6], [0.1, 1.05, -0.2]],
+      [3.62, [-0.45, 1.62, 4.2], [-0.3, 1.02, -0.25]], [6.66, [0.3, 1.66, 4.0], [0.05, 1.0, -0.2]],
+      [10.38, [-0.7, 1.66, 4.3], [-0.55, 1.0, -0.3]], [13.2, [-0.25, 1.5, 3.1], [-0.35, 0.95, -0.3]],
+      [16.02, [0.75, 1.78, 4.4], [0.55, 1.15, -0.8]], [18.28, [0.45, 1.6, 3.4], [0.4, 1.1, -0.7]],
+      [21.76, [0.55, 1.55, 2.9], [0.5, 1.18, -0.75]], [26.06, [0.3, 1.66, 3.6], [0.2, 1.1, 0.1]],
+      [34.96, [JB, 1.95, 7.3], [JB, 0.98, -0.9]], [38.82, [JB - 0.2, 1.8, 5.2], [JB, 1.15, -0.6]],
+      [41.76, [JB + 0.7, 1.9, 4.6], [JB + 0.75, 1.25, -2.6]], [43.9, [JB + 0.55, 1.75, 5.0], [JB + 0.4, 1.05, -0.3]],
+      [45.9, [JB - 0.7, 1.8, 5.2], [JB - 0.6, 1.05, -0.4]], [46.82, [RM, 1.8, 5.9], [RM, 0.92, -1.1]],
+      [49.64, [RM + 0.3, 1.55, 4.4], [RM + 0.25, 0.85, -1.9]], [52.92, [RM + 0.75, 1.45, 3.6], [RM + 0.55, 0.7, -1.7]],
+      [57.66, [RM + 0.15, 1.6, 3.8], [RM + 0.1, 0.95, -2.8]], [64.94, [0, 1.88, 6.5], [0, 0.98, -0.7]],
+      [69.36, [-0.3, 1.72, 4.8], [-0.15, 1.02, -0.3]], [71.62, [0.3, 1.66, 4.0], [0.15, 1.05, -0.1]],
+      [77.35, [0.45, 1.78, 5.0], [0.35, 1.05, -0.4]],
+    ];
+    if (!dekat) {
+      let i = 0; while (i < CAM.length - 1 && s >= CAM[i + 1][0]) i++;
+      const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
+      const kp = Math.min(1, Math.max(0, (s - (b[0] - 0.55)) / 0.55)), ep = kp * kp * (3 - 2 * kp);
+      kamera.pos = a[1].map((v, j) => v + (b[1][j] - v) * ep);
+      kamera.lihat = a[2].map((v, j) => v + (b[2][j] - v) * ep);
+      sa = a[0]; sb = b[0];
+    }
     const kk = Math.min(1, Math.max(0, (s - sa) / Math.max(0.5, sb - sa)));
-    const dorong = (dekat ? 0.07 : 0.11) * (kk * kk * (3 - 2 * kk) * 0.6 + kk * 0.4);
+    const dorong = (dekat ? 0.13 : 0.16) * (kk * kk * (3 - 2 * kk) * 0.6 + kk * 0.4);
     kamera.pos = kamera.pos.map((v, i) => v + (kamera.lihat[i] - v) * dorong);
     kamera.pos[0] += Math.sin(s * 0.9) * 0.035; kamera.pos[1] += Math.sin(s * 1.27 + 1) * 0.022;
     kamera.lihat = [...kamera.lihat]; kamera.lihat[0] += Math.sin(s * 0.62) * 0.03;
@@ -367,7 +392,7 @@ export function bangun(E) {
         // kaki tetap di bangku/tanah (amplitudo kecil, bukan melompat)
         [[galih, 0], [laras, 1.3], [rian, 2.6], [ucup, 6.5]].forEach(([tokoh, f]) => {
           if (!tokoh.grup.visible) return;
-          tokoh.grup.position.y += (0.5 + 0.5 * Math.sin(s * 1.9 + f)) * 0.018 + Math.max(0, kejut(s)) * 0.012;
+          tokoh.grup.position.y += (0.5 + 0.5 * Math.sin(s * 1.9 + f)) * 0.026 + Math.max(0, kejut(s)) * 0.012;
           tokoh.grup.rotation.z = Math.sin(s * 0.83 + f) * 0.014;
         });
       } };
