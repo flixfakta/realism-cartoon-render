@@ -542,7 +542,7 @@ export function bangun(E) {
             gerak: { ...idle(s, 1.3), sudut: 0.85, arah: 0.95, tanganBesar: true,
               lenganKanan: campur(TURUN, [[185, 420], [268, 425]], cengkeramK),
               mulut: tertutup } });
-          rian.set({ pos: [JB - 1.34, 0.64, 0.28], s, wajah: s < 41.76 ? 'curiga' : 'panik',
+          rian.set({ pos: s >= 42.86 ? [JB - 0.48, 0.64, 0.3] : [JB - 1.34, 0.64, 0.28], // di samping Laras saat dicengkeram, lengan terjangkau s, wajah: s < 41.76 ? 'curiga' : 'panik',
             lihat: [14, -6], gerak: { ...idle(s, 2.6), sudut: 0.8, arah: 0.6, mulut: tertutup } });
           kunti.set({ pos: [JB + 0.55 + Math.sin(s * 0.8) * 0.06, 0.92 + Math.sin(s * 1.6) * 0.07, -2.6], s,
             wajah: 'menatap', kanan: s >= 41.76 ? 'tunjuk' : undefined, miring: 0.14 + Math.sin(s * 1.3) * 0.09, lihat: [-8, 6],
