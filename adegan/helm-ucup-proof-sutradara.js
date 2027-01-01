@@ -324,7 +324,7 @@ export function bangun(E) {
       [1.62, [-0.1, 1.2, 2.05], [0.58, 1.0, 0.52], 36],    // ECU Ucup ngakak profil, tatap helm di luar frame kiri
       [3.18, [-0.05, 1.3, 2.35], [-0.28, 0.98, -0.1], 40],   // Laras sendiri profil menunjuk, helm di depannya
       [6.66, [0.35, 1.35, 1.95], [0.18, 0.95, -0.15], 38],     // INSERT usap: helm besar + tangan Ucup kontak
-      [10.38, [-0.45, 1.35, 2.75], [-0.42, 0.9, -0.2], 40],   // Rian sendiri menukar dua helm di meja
+      [10.38, [-0.55, 1.35, 2.85], [-0.5, 0.9, -0.2], 40],   // Rian sendiri menukar dua helm di meja
       [12.74, [-1.8, 1.56, 2.05], [-0.3, 0.98, -0.22], 38],    // insert dua helm POV diagonal, bahu Rian foreground
       [13.84, [2.9, 1.7, 4.3], [1.35, 1.0, -0.6], 42],     // Galih keluar counter mendekati kamera, tiang sudah keluar frame
       [16.02, [-0.9, 1.6, 3.5], [0.9, 1.18, 0.02], 40],    // Galih angkat+balik helm di samping wajah, bukan menutupi
@@ -432,14 +432,14 @@ export function bangun(E) {
           ucup.set({ pos: [0.58, 0, 0.52], s, miring: s < 3.18 ? Math.sin(s * 9) * 0.07 : 0, wajah: s < 8.64 ? 'ngakak' : s < 10.38 ? 'sokYakin' : s < 13.84 ? 'curiga' : s < 21.76 ? 'kaget' : 'panik',
             lihat: s < 8.64 ? [-14, 8] : s < 16.02 ? [-16, 10] : [10, 2],
             gerak: { ...idle(s, 6.5), duduk: 1, sudut: -0.85, arah: -0.95, tanganBesar: true,
-              lenganKiri: campur(TURUN, [[165, 355], [245 + Math.sin(s * 7.5) * 38, 215 + Math.cos(s * 7.5) * 14]], usapK),
+              lenganKiri: campur(TURUN, [[165, 355], [230 + Math.sin(s * 7.5) * 72, 228 + Math.cos(s * 7.5) * 22]], usapK),
               mulut: s < 8.64 ? null : lipsync(s, T.m01, T.n03) } });
           if (s >= T.m02) ucup.set({ pos: [0.58, 0, 0.52], s, wajah: 'panik', lihat: [-8, 6],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m02, T.n04) } });
           laras.set({ pos: [-0.45, 0, 0.18], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
             lihat: [15, 9],
             gerak: { ...idle(s, 1.3), duduk: 1, sudut: 0.85, arah: 0.85, tanganBesar: true,
-              lenganKanan: campur(TURUN, [[170, 360], [205 + Math.sin(s * 5.2) * 8, 292 + Math.cos(s * 5.2) * 6]], tunjukK),
+              lenganKiri: campur(TURUN, [[-60, 380], [-215 + Math.sin(s * 5.2) * 10, 285 + Math.cos(s * 5.2) * 8]], tunjukK),
               mulut: lipsync(s, T.f01, T.n02) } });
           const dorongK = M(10.55, 11.04, s) * (1 - M(12.2, 12.74, s));
           rian.set({ pos: [-0.85, 0, 0.35], s, wajah: s < 12.74 ? 'datar' : s < 16.02 ? 'curiga' : 'waspada',
@@ -526,6 +526,7 @@ export function bangun(E) {
           laras.grup.visible = s >= 3.18 && s < 5.5;
           rian.grup.visible = s >= 10.38;
           if (s >= 6.66 && s < 8.64) ucup.grup.position.set(0.42, 0, 0.28);
+          if (s >= 3.18 && s < 5.5) laras.grup.position.x += M(3.18, 3.62, s) * 0.14;
         }
         // napas skala badan: bob + miring halus tiap tokoh beda fase,
         // kaki tetap di bangku/tanah (amplitudo kecil, bukan melompat)
