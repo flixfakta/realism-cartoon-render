@@ -439,7 +439,7 @@ export function bangun(E) {
           laras.set({ pos: [-0.45, 0, 0.18], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
             lihat: [15, 9],
             gerak: { ...idle(s, 1.3), duduk: 1, sudut: 0.85, arah: 0.85, tanganBesar: true,
-              lenganKiri: campur(TURUN, [[-60, 380], [-215 + Math.sin(s * 5.2) * 10, 285 + Math.cos(s * 5.2) * 8]], tunjukK),
+              lenganKiri: campur(TURUN, [[-60, 380], [-150 + Math.sin(s * 5.2) * 10, 362 + Math.cos(s * 5.2) * 8]], tunjukK),
               mulut: lipsync(s, T.f01, T.n02) } });
           const dorongK = M(10.55, 11.04, s) * (1 - M(12.2, 12.74, s));
           rian.set({ pos: [-0.85, 0, 0.35], s, wajah: s < 12.74 ? 'datar' : s < 16.02 ? 'curiga' : 'waspada',
