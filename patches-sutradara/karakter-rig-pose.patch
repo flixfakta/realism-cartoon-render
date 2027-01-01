@@ -1,0 +1,57 @@
+--- a/karakter.js
++++ b/karakter.js
+@@ -12,6 +12,10 @@
+   const lurus = (a, b, w, c) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.stroke(); };
+   const x = 256, naik = Math.abs(Math.sin(s.langkah)) * 12 * (s.jalan ? 1 : 0), ay = s.jalan ? Math.sin(s.langkah) : 0;
+   const condong = s.condong || 0, napas = s.napas || 0, kedip = s.kedip || 0, duduk = s.duduk || 0;
++  // RIG POSE (keputusan sutradara 1 Jan): s.sudut -1..1 = arah badan
++  // (kiri profil .. frontal .. kanan profil). Badan menyempit + bergeser
++  // ke arah hadap, jadi tokoh tidak lagi selalu frontal ke kamera.
++  if (s.sudut) { g.translate(x + s.sudut * 14, 0); g.scale(1 - 0.36 * Math.abs(s.sudut), 1); g.translate(-x, 0); }
+   // HANTU UTAMA warkop hub (keputusan bos 31 Des): pocong + kuntilanak.
+   // Pose lewat gerak: jongkok 0..1 (badan memampat ke tanah), melayang
+   // 0..1 (naik + bergoyang pelan), goyang = fase detik untuk ayunan.
+@@ -196,7 +200,7 @@
+     const kontinu = k < 0 ? s.lenganKiri : s.lenganKanan;
+     const [siku, ujung] = kontinu || { turun: [[122, 455], [118, 535]], pinggang: [[190, 460], [96, 505]], lambai: [[178, 410], [170 + w, 285]], pegang: [[150, 505], [70, 462]], tunjuk: [[160, 430], [232, 380]], bawah: [[140, 500], [108, 612]], kepala: [[205, 340], [128, 235]], tepuk: [[150, 472], [30, 460]], ketuk: [[200, 398], [205, 442]], ketukNaik: [[198, 386], [202, 398]], seruput: [[150, 470], [10, 388]], makan: [[150, 465], [14, 362]], hitung: [[185, 430], [205, 330]], tuang: [[195, 435], [208, 425]], letak: [[170, 480], [150, 560]], bawa: [[150, 505], [62, 470]], tahan: [[185, 430], [205, 360]] }[pose] || [[122, 455], [118, 535]];
+     const ayunJ = s.jalan && pose === 'turun' ? Math.sin(s.langkah) * -k : 0, ux = ujung[0] + ayunJ * 16 + (pose === 'tepuk' ? Math.abs(w) * 0.95 : 0), uy = ujung[1] - Math.abs(ayunJ) * 14 - ayunJ * 16;
+-    pipa([[x + condong + k * 74, 394], [x + k * (siku[0] + ayunJ * 8), siku[1]], [x + k * ux, uy]], 40, o.baju); oval(x + k * ux, uy, pose.startsWith('ketuk') ? 31 : 27, pose.startsWith('ketuk') ? 29 : 27, o.kulit);
++    pipa([[x + condong + k * 74, 394], [x + k * (siku[0] + ayunJ * 8), siku[1]], [x + k * ux, uy]], s.tanganBesar ? 52 : 40, o.baju); oval(x + k * ux, uy, s.tanganBesar ? 42 : pose.startsWith('ketuk') ? 31 : 27, s.tanganBesar ? 40 : pose.startsWith('ketuk') ? 29 : 27, o.kulit);
+     if (pose === 'ketuk') { for (const d of [-16, 0, 16]) lurus([x + k * ux + d, uy - 24], [x + k * ux + d, uy + 8], 6, 'rgba(42,22,28,.65)'); for (const [dx, dy] of [[-52, 34], [0, 46], [52, 34]]) lurus([x + k * ux + dx * 0.55, uy + dy * 0.55], [x + k * ux + dx, uy + dy], 8, '#d7e6ee'); }
+     if ((pose === 'pegang' || pose === 'bawa') && o.gelas) { bentuk([[x + k * ujung[0] - 24, ujung[1] - 62], [x + k * ujung[0] + 24, ujung[1] - 62], [x + k * ujung[0] + 18, ujung[1] + 14], [x + k * ujung[0] - 18, ujung[1] + 14]], '#c8792c'); lurus([x + k * ujung[0] - 20, ujung[1] - 54], [x + k * ujung[0] + 20, ujung[1] - 54], 8, '#2a1408'); }
+     // Senter: badan+lensa saja di kartu. Berkas cahaya = mesh 3D aditif
+@@ -285,6 +289,8 @@
+   if (o.rambut === 'botak') for (const k of [-1, 1]) oval(x + k * 108, 232, 20, 34, R);
+   if (o.rambut === 'helm') { g.beginPath(); g.ellipse(x, 218, 136, 126, 0, Math.PI, Math.PI * 2); g.closePath(); g.fillStyle = o.kerudung; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); lurus([x - 130, 200], [x + 130, 200], 18, '#f4f0ea'); }
+   if (s.kiri === 'kepala' && s.kanan === 'kepala') { g.save(); g.translate(x + 122, 228); g.rotate(0.1); bentuk([[-27, -48], [27, -48], [27, 48], [-27, 48]], '#1c1a24'); bentuk([[-19, -40], [19, -40], [19, 34], [-19, 34]], '#7fb8d8'); oval(0, 41, 5, 5, '#e8e4dc', 0); g.restore(); }
++  if (s.belakang) { oval(x, 252, 122, 128, o.warnaRambut); oval(x, 372, 62, 34, o.warnaRambut);
++    for (const dx of [-70, -35, 0, 35, 70]) lurus([x + dx, 150], [x + dx * 1.15, 350], 6, 'rgba(0,0,0,.35)'); }
+   g.restore();
+   if (propDepan) { const { jenis, cx, cy } = propDepan, py = cy;
+     if (jenis === 'gelas') { bentuk([[cx - 33, py - 66], [cx + 33, py - 66], [cx + 26, py + 20], [cx - 26, py + 20]], '#c8792c');
+@@ -304,7 +310,7 @@
+   const geo = new THREE.PlaneGeometry(o.tinggi * L / T, o.tinggi, NX, NY); geo.translate(0, o.tinggi * (0.5 - (T - 738) / T), 0);
+   const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, roughness: 0.9, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: o.hantu ? 0.1 : o.halus ? 0.08 : 0.12 });
+   const kartu = new THREE.Mesh(geo, mat); kartu.castShadow = true; kartu.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+-  const grup = new THREE.Group(); grup.add(kartu); let kunci = '';
++  const grup = new THREE.Group(); grup.add(kartu); let kunci = '', arahTetap = null;
+   // Berkas senter 3D: kerucut aditif bergradasi (terang di lensa, pudar ke
+   // ujung, tepi siluet lembut), debu di dalam berkas, kolam cahaya terang
+   // di target, SpotLight hangat yang benar-benar menyinari set.
+@@ -376,7 +382,8 @@
+     set({ pos, wajah = 'santai', kiri = 'turun', kanan = 'turun', jalan = false, s = 0, miring = 0, bicara = 0, lihat = [0, 0], dongak = 0, gerak = null }) {
+       if (pos) grup.position.set(...pos);
+       const bulat = (v) => Math.round(v * 200) / 200;
+-      const st = { wajah, kiri, kanan, jalan, bicara: bulat(bicara), lihat: lihat.map(bulat), dongak: bulat(dongak), langkah: gerak && gerak.langkah !== undefined ? bulat(gerak.langkah) : (jalan ? s * 6.6 : 0), ayun: kiri === 'lambai' || kanan === 'lambai' || kiri === 'tepuk' || kanan === 'tepuk' ? s : 0, miring: bulat(miring), condong: bulat((gerak && gerak.condong) || 0), napas: bulat((gerak && gerak.napas) || 0), kedip: bulat((gerak && gerak.kedip) || 0), kepalaGeser: gerak && gerak.kepalaGeser ? gerak.kepalaGeser.map(bulat) : [0, 0], langkahPanjang: bulat((gerak && gerak.langkahPanjang) || 1), duduk: bulat((gerak && gerak.duduk) || 0), jongkok: bulat((gerak && gerak.jongkok) || 0), melayang: bulat((gerak && gerak.melayang) || 0), goyang: bulat((gerak && gerak.goyang) || 0), lenganKiri: gerak && gerak.lenganKiri ? gerak.lenganKiri.map((q) => q.map(bulat)) : null, lenganKanan: gerak && gerak.lenganKanan ? gerak.lenganKanan.map((q) => q.map(bulat)) : null, mulut: gerak && gerak.mulut ? gerak.mulut.map(bulat) : null };
++      const st = { wajah, kiri, kanan, jalan, bicara: bulat(bicara), lihat: lihat.map(bulat), dongak: bulat(dongak), langkah: gerak && gerak.langkah !== undefined ? bulat(gerak.langkah) : (jalan ? s * 6.6 : 0), ayun: kiri === 'lambai' || kanan === 'lambai' || kiri === 'tepuk' || kanan === 'tepuk' ? s : 0, miring: bulat(miring), condong: bulat((gerak && gerak.condong) || 0), napas: bulat((gerak && gerak.napas) || 0), kedip: bulat((gerak && gerak.kedip) || 0), kepalaGeser: gerak && gerak.kepalaGeser ? gerak.kepalaGeser.map(bulat) : [0, 0], langkahPanjang: bulat((gerak && gerak.langkahPanjang) || 1), duduk: bulat((gerak && gerak.duduk) || 0), jongkok: bulat((gerak && gerak.jongkok) || 0), melayang: bulat((gerak && gerak.melayang) || 0), goyang: bulat((gerak && gerak.goyang) || 0), lenganKiri: gerak && gerak.lenganKiri ? gerak.lenganKiri.map((q) => q.map(bulat)) : null, lenganKanan: gerak && gerak.lenganKanan ? gerak.lenganKanan.map((q) => q.map(bulat)) : null, mulut: gerak && gerak.mulut ? gerak.mulut.map(bulat) : null, sudut: bulat((gerak && gerak.sudut) || 0), belakang: !!(gerak && gerak.belakang), tanganBesar: !!(gerak && gerak.tanganBesar) };
++      arahTetap = gerak && gerak.arah !== undefined ? gerak.arah : null;
+       const k = JSON.stringify(st); if (k !== kunci) { kunci = k; lukis(st); }
+       if (berkas) { // senter menyala saat pose tunjuk (ke atap) / pegang (ke depan-bawah)
+         const nyala = kanan === 'tunjuk' || kanan === 'pegang';
+@@ -404,5 +411,5 @@
+           berkas.sorot.intensity = 10 * kedip;
+         } else berkas.sorot.intensity = 0;
+       } },
+-    hadap(cam) { kartu.rotation.y = Math.atan2(cam.position.x - grup.position.x, cam.position.z - grup.position.z); } };
++    hadap(cam) { kartu.rotation.y = arahTetap !== null ? arahTetap : Math.atan2(cam.position.x - grup.position.x, cam.position.z - grup.position.z); } };
+ }
