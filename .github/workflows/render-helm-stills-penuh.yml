@@ -1,0 +1,81 @@
+name: Stills audit Helm Ucup episode penuh 37 shot (realism-cartoon, clone dari sumber)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UPSTREAM: https://github.com/Jhonsescobar/realism-cartoon-by-jhonsescobar
+  UPSTREAM_COMMIT: 6221b2a7042e0ef79b10a6ab05cfce71598d02e5
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone mesin dari repo asli penulis (commit terpaku)
+        run: |
+          git clone --quiet "$UPSTREAM" upstream
+          git -C upstream checkout --quiet "$UPSTREAM_COMMIT"
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+          echo "upstream commit: $(git -C upstream rev-parse HEAD)"
+          mkdir -p proyek
+          cp -r upstream/skills/realism-cartoon/template/. proyek/
+          rm -rf upstream
+      - name: Terapkan adegan dan patch kami
+        run: |
+          cp adegan/helm-ucup-sutradara-penuh.js proyek/adegan/helm-ucup-sutradara-penuh.js
+          cd proyek
+          for p in ../patches-ketukan/*.patch ../patches-proof/*.patch ../patches-lipsync/*.patch ../patches-verb/*.patch ../patches-helm/*.patch ../patches-sutradara/*.patch; do echo "apply $p"; patch -p1 < "$p"; done
+          grep -q warkopHororTerang cuaca.js && echo "cuaca episode OK"
+          ls adegan
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: proyek
+        run: npm install --no-audit --no-fund
+      - name: Locate or install Chrome
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null; then
+            echo "CHROME=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2
+            npx -y @puppeteer/browsers install chrome@stable --path "$HOME/.cache/puppeteer"
+            echo "CHROME=$(find "$HOME/.cache/puppeteer" -name chrome -type f | head -1)" >> "$GITHUB_ENV"
+          fi
+      - name: Render stills audit shard ini (720x1280)
+        working-directory: proyek
+        run: |
+          SEMUA="24,72,92,100,106,113,121,130,182,203,211,217,224,230,232,241,285,315,322,329,336,343,347,352,399,448,473,481,487,494,498,502,505,511,512,514,519,526,535,601,681,733,789,872,955,1018,1088,1152,1232,1236,1244,1250,1257,1265,1274,1300,1308,1315,1320,1322,1329,1338,1346,1353,1360,1366,1374,1380,1383,1447,1508,1552,1583,1591,1597,1604,1612,1621,1669,1748,1813,1823,1831,1837,1844,1852,1861,1865,1869,1873,1879,1886,1894,1903,1923,2009,2096,2149,2168,2176,2182,2189,2192,2197,2206,2265,2380"
+          PILIH=$(python3 -c "import sys; f='$SEMUA'.split(','); print(','.join(x for i,x in enumerate(f) if i%8==${{ matrix.shard }}))")
+          echo "frame shard ini: $PILIH"
+          time node render.mjs helm-ucup-sutradara-penuh --cek "$PILIH" --s 0.6667
+          ls cek/helm-ucup-sutradara-penuh | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helm-penuh-stills-shard-${{ matrix.shard }}
+          path: proyek/cek/helm-ucup-sutradara-penuh/*.jpg
+          if-no-files-found: error
+  combine:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: helm-penuh-stills-shard-*
+          path: stills-penuh
+          merge-multiple: true
+      - run: ls stills-penuh | wc -l && ls stills-penuh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helm-ucup-stills-penuh
+          path: stills-penuh/*.jpg
+          if-no-files-found: error
