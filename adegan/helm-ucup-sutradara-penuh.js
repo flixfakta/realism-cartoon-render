@@ -387,7 +387,7 @@ export function bangun(E) {
       [34.96, [JB + 1.7, 2.05, 4.4], [JB - 0.3, 1.05, -1.2], 44],   // 18 wide jembatan, Ucup bawa helm masuk
       [37.54, [JB - 1.75, 1.8, 3.3], [JB + 0.42, 1.35, -0.45], 40], // 19 Ucup mengangkat helm
       [39.26, [JB + 1.7, 1.85, 1.15], [JB + 0.5, 1.3, -2.6], 42],  // 20 kuntilanak sendiri menunjuk gang
-      [42.86, [JB + 0.45, 1.65, 2.35], [JB - 1.15, 1.12, 0.42], 40],   // 21 insert cengkeram lengan
+      [42.86, [JB + 1.05, 1.72, 3.05], [JB - 1.2, 1.1, 0.42], 42],   // 21 insert cengkeram lengan
       [45.16, [JB + 2.05, 2.05, 1.3], [JB - 0.85, 1.02, 0.2], 44],  // 22 Ucup sembunyi belakang Galih
       [46.82, [RM - 2.2, 1.8, 3.6], [RM + 0.2, 0.95, -1.6], 40],    // 23 POV gang ke rumah tujuh
       [49.64, [RM + 1.5, 1.3, 0.2], [RM + 0.45, 0.95, -2.55], 38],  // 24 insert gembok pagar
@@ -459,7 +459,7 @@ export function bangun(E) {
         helm.rotation.z = menangis ? Math.sin(s * 9.1) * 0.02 : 0;
         helm.scale.setScalar(s >= 77.35 ? 1.35 : warkop ? 1.18 : 1.6);
         helm.visible = (s < 46.82 || (s >= 52.62 && s < 68.98) || s >= 77.35); // dibawa masuk kunti, lalu ECU bangku penutup
-        if (kilasBalik) { helm.position.set(JB - 0.55, 1.52, -0.72); helm.rotation.set(0.15, 0.4, 0); helm.scale.setScalar(1.35); } // helm tertinggal di jok motor
+        if (kilasBalik) { helm.position.set(JB - 0.3, 1.78, -0.3); helm.rotation.set(0.15, 0.4, 0); helm.scale.setScalar(1.5); } // helm tertinggal di jok motor
         labelInsert.visible = s >= 22.86 && s < 25.2; labelInsert.scale.setScalar(s < 23.64 ? 0.72 : 1); // ECU label 1,56 dtk, tidak menutup wajah
         labelInsert.position.set(hx + 0.18, hy - 0.02, hz + 0.5); labelInsert.rotation.y = 0.45;
         labelInsert.rotation.x = -0.18;
@@ -517,7 +517,7 @@ export function bangun(E) {
           // helm tertinggal di jok. Galih/Laras/Rian tidak ada di ingatan ini.
           galih.grup.visible = false; laras.grup.visible = false; rian.grup.visible = false;
           const hilangK = M(30.9, 31.6, s);
-          ucup.set({ pos: [JB - 1.05, 1.18, -1.55], s, wajah: s < 30.9 ? 'datar' : 'kaget',
+          ucup.set({ pos: [JB - 1.42, 1.18, -1.55], s, wajah: s < 30.9 ? 'datar' : 'kaget',
             lihat: s < 30.9 ? [0, 2] : [14, 4],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: tertutup } });
           kunti.set({ pos: [JB - 0.15, 0.95 + Math.sin(s * 1.6) * 0.05, -0.55], s,
@@ -536,11 +536,11 @@ export function bangun(E) {
               mulut: tertutup } });
           galih.set({ pos: [JB - 0.5, 0.64, -0.05], s, wajah: s < 41.76 ? 'waspada' : 'panik',
             lihat: [12, -6], gerak: { ...idle(s, 0), sudut: 0, arah: 1.05, belakang: s >= 45.16, mulut: tertutup } });
-          const cengkeramK = M(43.9, 44.4, s);
+          const cengkeramK = M(43.55, 43.9, s); // kontak tepat di kata mencengkeram
           laras.set({ pos: [JB - 1.02, 0.64, 0.52], s, wajah: s < 41.76 ? 'panik' : 'ngeri',
             lihat: [14, -6],
             gerak: { ...idle(s, 1.3), sudut: 0.85, arah: 0.95, tanganBesar: true,
-              lenganKanan: campur(TURUN, [[175, 430], [252, 438]], cengkeramK),
+              lenganKanan: campur(TURUN, [[185, 420], [268, 425]], cengkeramK),
               mulut: tertutup } });
           rian.set({ pos: [JB - 1.34, 0.64, 0.28], s, wajah: s < 41.76 ? 'curiga' : 'panik',
             lihat: [14, -6], gerak: { ...idle(s, 2.6), sudut: 0.8, arah: 0.6, mulut: tertutup } });
