@@ -322,7 +322,7 @@ export function bangun(E) {
       // bertumpuk beda kedalaman, eyeline menyamping ke target.
       [0, [0.95, 1.35, 1.55], [0, 0.95, -0.22], 38],           // ECU helm saja: bukti menangis, nol tokoh menumpuk
       [1.62, [-0.1, 1.2, 2.05], [0.58, 1.0, 0.52], 36],    // ECU Ucup ngakak profil, tatap helm di luar frame kiri
-      [3.18, [-0.05, 1.3, 2.35], [-0.28, 0.98, -0.1], 40],   // Laras sendiri profil menunjuk, helm di depannya
+      [3.18, [-0.05, 1.3, 2.6], [-0.2, 0.98, -0.1], 40],   // Laras sendiri profil menunjuk, helm di depannya
       [6.66, [0.35, 1.35, 1.95], [0.18, 0.95, -0.15], 38],     // INSERT usap: helm besar + tangan Ucup kontak
       [10.38, [-0.55, 1.35, 2.85], [-0.5, 0.9, -0.2], 40],   // Rian sendiri menukar dua helm di meja
       [12.74, [-1.8, 1.56, 2.05], [-0.3, 0.98, -0.22], 38],    // insert dua helm POV diagonal, bahu Rian foreground
@@ -436,10 +436,10 @@ export function bangun(E) {
               mulut: s < 8.64 ? null : lipsync(s, T.m01, T.n03) } });
           if (s >= T.m02) ucup.set({ pos: [0.58, 0, 0.52], s, wajah: 'panik', lihat: [-8, 6],
             gerak: { ...idle(s, 6.5), duduk: 1, mulut: lipsync(s, T.m02, T.n04) } });
-          laras.set({ pos: [-0.45, 0, 0.18], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
+          laras.set({ pos: [-0.45, 0, 0.42], s, wajah: s < 10.38 ? 'panik' : s < 13.84 ? 'curiga' : 'panik',
             lihat: [15, 9],
-            gerak: { ...idle(s, 1.3), duduk: 1, sudut: 0.85, arah: 0.85, tanganBesar: true,
-              lenganKiri: campur(TURUN, [[-60, 380], [-150 + Math.sin(s * 5.2) * 10, 362 + Math.cos(s * 5.2) * 8]], tunjukK),
+            gerak: { ...idle(s, 1.3), duduk: 1, sudut: 0.6, arah: 0.45, tanganBesar: true,
+              lenganKiri: campur(TURUN, [[-60, 380], [-170 + Math.sin(s * 5.2) * 10, 335 + Math.cos(s * 5.2) * 8]], tunjukK),
               mulut: lipsync(s, T.f01, T.n02) } });
           const dorongK = M(10.55, 11.04, s) * (1 - M(12.2, 12.74, s));
           rian.set({ pos: [-0.85, 0, 0.35], s, wajah: s < 12.74 ? 'datar' : s < 16.02 ? 'curiga' : 'waspada',
